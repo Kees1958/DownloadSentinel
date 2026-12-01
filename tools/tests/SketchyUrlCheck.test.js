@@ -166,3 +166,22 @@ describe("SketchyUrlCheck — blob: URLs (trusted-domain / hostname extraction f
         assert.ok(r.score > 0);
     });
 });
+
+// v3.6.1 (from 3P Matrix 5.1.3, missed until now; URLhaus: www-featherwallet.com, a fake wallet) — check 7.
+describe("SketchyUrlCheck — registered domain starting with \"www-\"", () => {
+    const FAKE_WWW_DASH   = "https://www-featherwallet.com/download/files/release.exe";
+    const WWW_DASH_SUBDOM = "https://www-01.ibm.com/support/";          // registered domain is ibm.com
+    const TRANSLATE_PROXY = "https://www-scribd-com.translate.goog/doc/1"; // exempt proxy naming
+
+    test("a \"www-\" registered domain is flagged", () => {
+        const r = SketchyUrlCheck.check(FAKE_WWW_DASH);
+        assert.ok(r.score > 0);
+        assert.ok(r.signals.some(s => s.includes("www-")));
+    });
+    test("a \"www-\" SUBDOMAIN of a real site is not this pattern", () => {
+        assert.ok(!SketchyUrlCheck.check(WWW_DASH_SUBDOM).signals.some(s => s.includes("www-")));
+    });
+    test("Google Translate's proxy host is exempt", () => {
+        assert.ok(!SketchyUrlCheck.check(TRANSLATE_PROXY).signals.some(s => s.includes("www-")));
+    });
+});

@@ -7,6 +7,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "0000004.xyz": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "000a.de": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -15,11 +19,19 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "000nethost.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "000space.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "000webapp.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "000webhost.fr": {
+  "000webhost.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -28,22 +40,22 @@
     "source": "HaGeZi-Hoster"
   },
   "000webhostapp.com": {
-    "score": 65,
-    "source": "HaGeZi-Hoster+Kees-Suspicious"
-  },
-  "000webhotapp.com": {
-    "score": 65,
-    "source": "HaGeZi-Hoster"
-  },
-  "000worldwide.com": {
-    "score": 65,
-    "source": "HaGeZi-Hoster"
+    "score": 50,
+    "source": "Kees-Suspicious"
   },
   "001www.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "00author.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "00freehost.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "00freeweb.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -79,7 +91,15 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "0catch.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "0fees.net": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "0fees.us": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -87,17 +107,21 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "0pe.kr": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "0pi.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "0rg.us": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
-  },
   "0x.no": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "0x0.st": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "1.vg": {
     "score": 65,
@@ -107,9 +131,17 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "100freemb.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "100mountain.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "100webspace.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "10dv.com": {
     "score": 60,
@@ -119,15 +151,11 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "10h.us": {
-    "score": 65,
-    "source": "HaGeZi-Hoster"
-  },
   "10x.es": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "110.vg": {
+  "110mb.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -143,7 +171,15 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "123freehost.co.uk": {
+  "123ddns.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "125mb.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "126.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -161,19 +197,31 @@
   },
   "1337.cx": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "135.it": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "1366.co": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "13e.de": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "150m.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "16-b.it": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "16mb.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "178.at": {
     "score": 65,
@@ -183,6 +231,10 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "1866.co": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "193.at": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -191,13 +243,17 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "1asphost.com": {
+  "1accesshost.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "1colony.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "1cooldns.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "1dumb.com": {
     "score": 60,
@@ -218,6 +274,10 @@
   "1pt.co": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "1qw.us": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "1shop.de": {
     "score": 65,
@@ -256,6 +316,30 @@
     "source": "HaGeZi-Hoster"
   },
   "204.at": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "208-115-225-138.cprapid.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "20fr.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "20m.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "20m.us": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "2288.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "22web.org": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -309,7 +393,7 @@
   },
   "25u.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "270.at": {
     "score": 65,
@@ -323,6 +407,10 @@
     "score": 50,
     "source": "Kees-Suspicious"
   },
+  "2dons.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "2fh.co": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -332,10 +420,6 @@
     "source": "HaGeZi-DynDNS"
   },
   "2h.ae": {
-    "score": 65,
-    "source": "HaGeZi-Hoster"
-  },
-  "2itb.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -355,9 +439,13 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "2vanx.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "2waky.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "3-89-181-9.cprapid.com": {
     "score": 65,
@@ -365,13 +453,21 @@
   },
   "3-a.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "310.at": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "32-b.it": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "320.io": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "3322.la": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -395,9 +491,17 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "3bbddns.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "3blogger.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "3d-game.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "3dxtras.com": {
     "score": 60,
@@ -425,9 +529,13 @@
   },
   "404.mn": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "4040.idv.tw": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "416nvr.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -435,21 +543,29 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "42web.io": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "433.at": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "4cloud.click": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
-  },
   "4dq.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "4everland.app": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "4everland.io": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "4irc.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "4khdcamera.com": {
     "score": 60,
@@ -463,9 +579,13 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "4nmn.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "4pu.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "4twenty.us": {
     "score": 60,
@@ -479,7 +599,39 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "50webs.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "5122.co": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "5155.co": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "5166.info": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "51mypc.cn": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "51mypc.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "51vip.biz": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "530.at": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "5gbfree.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -499,7 +651,23 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "6.je": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "64-b.it": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "64bit.kr": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "6600.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "6655.la": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -511,6 +679,18 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "6bc.us": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "6te.net": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "7.je": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "741.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -519,13 +699,33 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "7766.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "77uam.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "7dns.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "7m.pl": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "8.je": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "8005566.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "8005566.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "81x.com": {
     "score": 65,
@@ -534,6 +734,14 @@
   "85d.de": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "8800.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "8866.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "88zkt.com": {
     "score": 60,
@@ -551,9 +759,17 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "911domain.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "989.at": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "9966.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "9down.com": {
     "score": 65,
@@ -572,6 +788,10 @@
     "source": "HaGeZi-Hoster"
   },
   "a.gp": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "a0001.net": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -596,6 +816,10 @@
     "source": "HaGeZi-Hoster"
   },
   "aba.ae": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "aba.vg": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -643,6 +867,10 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "abledns.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "abmetalmecanica.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -653,7 +881,7 @@
   },
   "abrdns.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "absichern.eu": {
     "score": 65,
@@ -675,6 +903,10 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "ac-page.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "ac6.de": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -685,13 +917,21 @@
   },
   "accesscam.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "acmetoy.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "activewaiting.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "adagio.tw": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "addns.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -703,13 +943,17 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "adultdns.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "aeza.network": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "afraid.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "ag.gp": {
     "score": 65,
@@ -720,6 +964,10 @@
     "source": "HaGeZi-Hoster"
   },
   "agropeople.ru": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "aidyn.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -747,6 +995,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "alboompro.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "all.co.uk": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -771,13 +1023,21 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "almondbrady.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "almostmy.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "als-geschenk.de": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "alwaraqoon.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "am-geilsten.de": {
     "score": 65,
@@ -793,7 +1053,11 @@
   },
   "americanunfinished.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "amurt.org.uk": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "amz.run": {
     "score": 65,
@@ -831,6 +1095,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "angelfire.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "anondns.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -855,6 +1123,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "apac.orbitor.dev": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "api64.de": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -862,6 +1134,10 @@
   "appbitly.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "apps.dj": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "apptechservices.com": {
     "score": 60,
@@ -875,7 +1151,15 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "architecturevogue.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "arenaceballos.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "aressco.tv": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -893,13 +1177,21 @@
   },
   "as19557.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "as29997.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "asegzawal.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "asenov.ru": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "ashaliamore.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -923,7 +1215,15 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "aspiregroup.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "astrabus.ru": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "astraltech.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -933,7 +1233,7 @@
   },
   "at-band-camp.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "at.cr": {
     "score": 65,
@@ -947,9 +1247,13 @@
     "score": 50,
     "source": "Kees-Suspicious"
   },
+  "atd.hk": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "ath.cx": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "atholdinginc.com": {
     "score": 60,
@@ -960,6 +1264,22 @@
     "source": "HaGeZi-DynDNS"
   },
   "atsnx.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "atspace.biz": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "atspace.co.uk": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "atspace.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "atspace.org": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -987,19 +1307,11 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "australia.ai": {
+  "authorizeddns.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "authorizeddns.net": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
-  },
   "authorizeddns.org": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
-  },
-  "authorizeddns.us": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -1011,7 +1323,23 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "autumnhillsapts.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "avandns.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "avrupa-atakoy.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "avrupa-koru.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "avrupaatakoy.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -1019,13 +1347,9 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "awi.za.com": {
-    "score": 65,
-    "source": "HaGeZi-Hoster"
-  },
   "awiki.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "ax.lt": {
     "score": 60,
@@ -1055,9 +1379,17 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "b0b.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "b0ne.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "b0tnet.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "b12sites.com": {
     "score": 65,
@@ -1069,13 +1401,21 @@
   },
   "b33r.us": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "b3ta.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "bad.mn": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "baden.ru": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "badfriend.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -1099,27 +1439,43 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "bandungberita.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "bappy.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "barbaforte.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "barrel-of-knowledge.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "barrell-of-knowledge.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "baselinux.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "bayipazar.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "bb.vg": {
+  "bbsindex.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "be.gp": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "be.gp": {
+  "beepworld.it": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -1157,7 +1513,7 @@
   },
   "better-than.tv": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "bg.gp": {
     "score": 65,
@@ -1183,10 +1539,6 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "bigmoney.biz": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
-  },
   "bilder.lc": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -1197,11 +1549,15 @@
   },
   "bine.me": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "birdriver.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "bitbucket.io": {
+    "score": 50,
+    "source": "Kees-Suspicious"
   },
   "bitly.net": {
     "score": 65,
@@ -1215,6 +1571,10 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "biz.ly": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "biz.ps": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -1223,9 +1583,21 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "biz.tc": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "biz.tm": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "blackapplehost.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "blackblogs.org": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "blacknapkins.org": {
     "score": 60,
@@ -1241,7 +1613,11 @@
   },
   "blinklab.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "blinkweb.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "blizzie.net": {
     "score": 60,
@@ -1265,15 +1641,15 @@
   },
   "blogdns.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "blogdns.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "blogdns.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "bloggt.de": {
     "score": 65,
@@ -1285,7 +1661,11 @@
   },
   "blogsite.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "blogsite.xyz": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "blogspot.ae": {
     "score": 65,
@@ -1296,6 +1676,14 @@
     "source": "HaGeZi-Hoster"
   },
   "blogspot.am": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "blogspot.at": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "blogspot.au": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -1320,6 +1708,14 @@
     "source": "HaGeZi-Hoster"
   },
   "blogspot.cl": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "blogspot.cm": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "blogspot.co": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -1375,6 +1771,10 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "blogspot.com.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "blogspot.com.cy": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -1395,7 +1795,15 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "blogspot.com.mx": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "blogspot.com.ng": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "blogspot.com.pl": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -1416,6 +1824,14 @@
     "source": "HaGeZi-Hoster"
   },
   "blogspot.dk": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "blogspot.es": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "blogspot.eu": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -1440,6 +1856,10 @@
     "source": "HaGeZi-Hoster"
   },
   "blogspot.hu": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "blogspot.id": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -1492,6 +1912,10 @@
     "source": "HaGeZi-Hoster"
   },
   "blogspot.my": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "blogspot.net": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -1563,6 +1987,14 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "blogspot.uk": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "blogspot.vip": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "blogsyte.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -1589,23 +2021,31 @@
   },
   "boldlygoingnowhere.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "bot.nu": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "bounceme.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "bouncers4rent.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "boxathome.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "boxmail.biz": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "boxmode.io": {
     "score": 65,
-    "source": "HaGeZi-Hoster+Kees-Suspicious"
+    "source": "HaGeZi-Hoster"
   },
   "br.gp": {
     "score": 65,
@@ -1619,6 +2059,14 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "bravenet.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "bravesites.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "brawlcustommusic.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -1627,9 +2075,13 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "brizy.site": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "broke-it.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "brweb.org": {
     "score": 60,
@@ -1653,25 +2105,33 @@
   },
   "bumbleshrimp.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "burlingtondrywall.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "business-minagne.com": {
+  "business.site": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "buyshouses.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "bx5.de": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "byethost.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "byethost11.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "byethost12.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -1683,7 +2143,31 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "byethost17.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "byethost18.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "byethost24.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "byethost3.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "byethost31.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "byethost32.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "byethost33.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -1701,7 +2185,7 @@
   },
   "byethost7.com": {
     "score": 65,
-    "source": "HaGeZi-Hoster"
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
   },
   "byethost9.com": {
     "score": 65,
@@ -1723,7 +2207,15 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "c4rex.co": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "ca.gp": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "cabanova.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -1737,15 +2229,31 @@
   },
   "camdvr.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "cammew.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "canyouseeme.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "casacam.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "cashit.info": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "catsy.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "cba.pl": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "cbkgardens.com": {
     "score": 65,
@@ -1759,6 +2267,14 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "cc.cd": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "ccname.org": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "ccwu.cc": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -1769,11 +2285,11 @@
   },
   "cechire.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
-  },
-  "celebsplay.com": {
-    "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "cellnovis.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "celltrak.mobi": {
     "score": 60,
@@ -1786,6 +2302,10 @@
   "centserver.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "cf-ipfs.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "cf.gs": {
     "score": 60,
@@ -1813,39 +2333,35 @@
   },
   "changeip.biz": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "changeip.co": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "changeip.co.uk": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "changeip.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
-  },
-  "changeip.me": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "changeip.name": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "changeip.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "changeip.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "changeip.us": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "charihoproducts.com": {
     "score": 60,
@@ -1863,6 +2379,10 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "chatnook.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "chavo.biz": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -1873,9 +2393,13 @@
   },
   "chickenkiller.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "chrismac.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "cicp.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -1941,11 +2465,11 @@
   },
   "cleansite.biz": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "cleansite.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "cleansite.us": {
     "score": 60,
@@ -1961,71 +2485,99 @@
   },
   "clienturl.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "clipser.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "cloud-ip.biz": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "score": 65,
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
+  },
+  "cloud-ip.cc": {
+    "score": 65,
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
+  },
+  "cloudflare-ipfs.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "cloudns.asia": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "score": 65,
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
   },
   "cloudns.be": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "score": 65,
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
   },
   "cloudns.biz": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "score": 65,
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
   },
   "cloudns.cc": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "score": 65,
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
   },
   "cloudns.ch": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "score": 65,
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
   },
   "cloudns.cl": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "score": 65,
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
+  },
+  "cloudns.club": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "cloudns.cx": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "score": 65,
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
+  },
+  "cloudns.eu": {
+    "score": 65,
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
   },
   "cloudns.in": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "score": 65,
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
   },
   "cloudns.info": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "score": 65,
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
   },
   "cloudns.nz": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "score": 65,
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
   },
   "cloudns.org": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "score": 65,
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
   },
   "cloudns.ph": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "score": 65,
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
   },
   "cloudns.pro": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "score": 65,
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
+  },
+  "cloudns.pw": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "cloudns.us": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "cloudwatch.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "cloudwaysapps.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "cloudxns.net": {
     "score": 60,
@@ -2059,7 +2611,11 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "coalnet.ru": {
+  "co19.kr": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "coccimiglio.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -2079,6 +2635,14 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "com.nu": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "com.se": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "com0.de": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -2091,11 +2655,23 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "comexe.cn": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "comexe.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "community.lc": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "community24.eu": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "compact.link": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -2115,9 +2691,17 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "compy.ca": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "comsui.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "comxa.com": {
     "score": 65,
-    "source": "HaGeZi-Hoster"
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
   },
   "con-ip.com": {
     "score": 60,
@@ -2135,6 +2719,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "convertri.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "cool.hn": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -2149,7 +2737,7 @@
   },
   "coolpage.biz": {
     "score": 65,
-    "source": "HaGeZi-Hoster"
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
   },
   "coplien.org": {
     "score": 60,
@@ -2183,6 +2771,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "cpia.org.ar": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "cprapid.com": {
     "score": 50,
     "source": "Kees-Suspicious"
@@ -2193,7 +2785,7 @@
   },
   "crabdance.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "crackedsidewalks.com": {
     "score": 60,
@@ -2207,6 +2799,10 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "craftx.biz": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "crazedns.ru": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -2219,7 +2815,7 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "crypto-market-world.com": {
+  "crustwebsites.net": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -2233,13 +2829,21 @@
   },
   "csproject.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "cstu.io": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "ct.ws": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "ct8.pl": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "ctempurl.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -2293,11 +2897,11 @@
   },
   "d-n-s.name": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "d-n-s.org.uk": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "d.gp": {
     "score": 65,
@@ -2323,7 +2927,23 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "dahuaddns.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "dailyblogzz.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "dailyissue.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "damnserver.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "dapit.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -2339,7 +2959,31 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "darktech.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "darkworlds.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "darweb.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "daveengineer.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "davidsagar.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "dcr.sehlat.io": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "dd-dns.de": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -2348,6 +2992,10 @@
     "source": "HaGeZi-Hoster"
   },
   "ddns-ip.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "ddns-only.xyz": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -2365,7 +3013,7 @@
   },
   "ddns.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "ddns.me.uk": {
     "score": 60,
@@ -2373,7 +3021,7 @@
   },
   "ddns.mobi": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "ddns.ms": {
     "score": 60,
@@ -2383,7 +3031,23 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "ddns.nbis.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "ddns.network": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "ddns.news": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "ddns.us": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "ddns01.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -2397,15 +3061,23 @@
   },
   "ddnsfree.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "ddnsgeek.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "ddnsgratis.com.br": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "ddnsguru.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "ddnskey.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "ddnsking.com": {
     "score": 60,
@@ -2432,6 +3104,10 @@
     "source": "HaGeZi-DynDNS"
   },
   "ddnssec.de": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "ddnsusa.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -2479,6 +3155,14 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "de5.net": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "deaftone.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "dearabba.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -2486,6 +3170,10 @@
   "dedyn.io": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "delegated-ipfs.dev": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "demosoftonline.com": {
     "score": 60,
@@ -2496,6 +3184,10 @@
     "source": "HaGeZi-DynDNS"
   },
   "design.tl": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "designcarthosting.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -2512,6 +3204,10 @@
     "source": "HaGeZi-DynDNS"
   },
   "dhs.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "didns.ru": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -2535,19 +3231,15 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "dinamikajambi.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "diowebhost.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "dip.jp": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
-  },
   "diskstation.eu": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
-  },
-  "diskstation.me": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -2569,13 +3261,17 @@
   },
   "dlinkddns.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "dmtr.ru": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "dn3.co": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "dnc.su": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -2601,7 +3297,7 @@
   },
   "dns-dns.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dns-dynamic.net": {
     "score": 60,
@@ -2609,11 +3305,11 @@
   },
   "dns-report.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dns-stuff.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dns.army": {
     "score": 60,
@@ -2625,11 +3321,11 @@
   },
   "dns04.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dns05.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dns1.us": {
     "score": 60,
@@ -2643,6 +3339,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "dns53.biz": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "dns64.de": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -2653,39 +3353,55 @@
   },
   "dnsalias.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dnsalias.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dnsalias.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "dnsd.info": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "dnsd.me": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "dnsdojo.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dnsdojo.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dnsdojo.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dnsdyn.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "dnsdynamic.org": {
+  "dnsdynamic.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "dnset.com": {
+  "dnsdynamic.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "dnsdynamic.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS+Kees-Suspicious"
+  },
+  "dnset.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "dnsexit.com": {
     "score": 60,
@@ -2693,7 +3409,7 @@
   },
   "dnsfailover.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dnsfor.me": {
     "score": 60,
@@ -2739,15 +3455,31 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "dnsoray.cn": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "dnsoray.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "dnsoray.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "dnspod.cn": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "dnsrd.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dnsup.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "dnsupdate.info": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -2761,19 +3493,23 @@
   },
   "does-it.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "doesntexist.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "doesntexist.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "domain.lc": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "donandvicki.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "donhoo.com": {
     "score": 60,
@@ -2785,23 +3521,27 @@
   },
   "dontexist.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dontexist.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dontexist.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "doodlekit.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "doomdns.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "doomdns.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dot.tk": {
     "score": 65,
@@ -2851,6 +3591,14 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "dpdns.org": {
+    "score": 65,
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
+  },
+  "dr.ag": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "dray-dns.de": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -2859,7 +3607,23 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "draydns.de": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "dream.org.il": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "dreamstation.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "dreht-auf.de": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "drivehq.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -2871,27 +3635,7 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "dscloud.me": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
-  },
-  "dscloud.mobi": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
-  },
   "dsmtp.com": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
-  },
-  "dsmynas.com": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
-  },
-  "dsmynas.net": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
-  },
-  "dsmynas.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -2907,15 +3651,23 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "duanwenzi.cn": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "dubya.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dubya.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dubya.us": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "duckdns.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -2936,8 +3688,8 @@
     "source": "HaGeZi-DynDNS"
   },
   "dumb1.com": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "score": 50,
+    "source": "Kees-Suspicious"
   },
   "dvd.lc": {
     "score": 65,
@@ -2953,9 +3705,17 @@
   },
   "dvrdns.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "dvrlists.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "dweb.link": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "dx.am": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -2989,7 +3749,7 @@
   },
   "dyn-o-saur.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dyn-vpn.de": {
     "score": 60,
@@ -3011,21 +3771,37 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "dyn.dynster.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "dyn.ee": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "dyn.mk": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "dyn.ro": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "dynalias.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dynalias.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dynalias.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "dynam.ac": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "dynamai.com": {
     "score": 60,
@@ -3033,7 +3809,7 @@
   },
   "dynamic-dns.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dynamic-dns.us": {
     "score": 60,
@@ -3085,31 +3861,31 @@
   },
   "dynathome.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dyndns-at-home.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dyndns-at-work.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dyndns-blog.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dyndns-free.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dyndns-home.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dyndns-ip.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dyndns-ip.org": {
     "score": 60,
@@ -3117,35 +3893,35 @@
   },
   "dyndns-mail.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dyndns-office.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dyndns-pics.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dyndns-remote.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dyndns-server.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dyndns-web.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dyndns-wiki.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dyndns-work.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dyndns.berlin": {
     "score": 60,
@@ -3153,7 +3929,7 @@
   },
   "dyndns.biz": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dyndns.com": {
     "score": 60,
@@ -3169,7 +3945,7 @@
   },
   "dyndns.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dyndns.it": {
     "score": 60,
@@ -3177,21 +3953,25 @@
   },
   "dyndns.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dyndns.pro": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "dyndns.sonah.xyz": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "dyndns.tv": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "dyndns.uno": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "dyndns.ws": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
-  },
-  "dyndns.za.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -3217,9 +3997,13 @@
   },
   "dynet.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dynip.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "dynip.online": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -3247,7 +4031,19 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "dyns.cx": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "dyns.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "dynserv.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "dynserv.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -3257,27 +4053,31 @@
   },
   "dynssl.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dynu.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+  },
+  "dynu.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "dynu.systems": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "dynuddns.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dynuddns.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "dynup.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "dynv4.net": {
     "score": 60,
@@ -3285,11 +4085,11 @@
   },
   "dynv6.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "dynv6.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "dynvpn.de": {
     "score": 60,
@@ -3299,7 +4099,15 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "e-data.com.tr": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "e-docssig.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "e-kei.pl": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -3331,6 +4139,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "easyfreehosting.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "eating-organic.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -3359,17 +4171,17 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "ecrater.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "edgeone.app": {
     "score": 65,
-    "source": "HaGeZi-Hoster+Kees-Suspicious"
+    "source": "HaGeZi-Hoster"
   },
   "edgeone.dev": {
     "score": 65,
     "source": "HaGeZi-Hoster"
-  },
-  "edns.biz": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
   },
   "edoctransfer.com": {
     "score": 65,
@@ -3379,6 +4191,10 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "eduarmor.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "educatorpage.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -3387,11 +4203,19 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "edvrddns.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "efacturas.net": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "effers.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "effinetsolutions.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -3403,7 +4227,23 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "ehom.cn": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "eicp.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "eiresol.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "elangtama.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "elaynah.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -3415,7 +4255,19 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "elementfx.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "elineddns.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "elitter.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "elsa-jp.jp": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -3445,15 +4297,15 @@
   },
   "endofinternet.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "endofinternet.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "endoftheinternet.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "enemykitchen.org": {
     "score": 60,
@@ -3549,25 +4401,37 @@
   },
   "est-a-la-maison.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "est-a-la-masion.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "est-le-patron.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "est-mon-blogueur.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "eth64.de": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "etitrans.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "etowns.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "etowns.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "etowns.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -3591,7 +4455,15 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "eu.ki": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "eu.nu": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "eu.orbitor.dev": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -3600,6 +4472,10 @@
     "source": "HaGeZi-Hoster"
   },
   "eu5.net": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "eu5.org": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -3639,6 +4515,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "evs.net.br": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "ewp.live": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -3646,6 +4526,14 @@
   "exactpages.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "excuse.ro": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "exhera.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "expired-dns.com": {
     "score": 60,
@@ -3659,9 +4547,17 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "ez-sites.ws": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "ezpz.work": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "ezua.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "ezxdev.org": {
     "score": 60,
@@ -3699,6 +4595,10 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "fagdns.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "fairuse.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -3707,15 +4607,7 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "familyds.com": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
-  },
-  "familyds.net": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
-  },
-  "familyds.org": {
+  "fam.cx": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -3733,15 +4625,23 @@
   },
   "faqserv.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "farted.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "fartit.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "faseng.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "fashion.blog": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "fast-page.org": {
     "score": 65,
@@ -3751,6 +4651,10 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "faststream.link": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "fat-fly.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -3759,11 +4663,19 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "fcpages.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "fdns.uk": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "fearpenguins.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "fedea.com.ar": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -3815,11 +4727,23 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "financial-offer.com": {
+  "fintech-llc.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "firearms.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "fintech-llc.com": {
+  "firewall-gateway.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "firewall-gateway.de": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "firewall-gateway.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -3827,11 +4751,31 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "firstcloudit.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "fishdns.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "fivepals.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "fixip.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "flashbuilder.net": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "flashhub.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "flashserv.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -3852,12 +4796,16 @@
     "source": "HaGeZi-DynDNS"
   },
   "fleek.co": {
-    "score": 50,
-    "source": "Kees-Suspicious"
-  },
-  "fleek.cool": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "fleetmanagement.biz": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "flexiblegeeks.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "flf.li": {
     "score": 65,
@@ -3883,6 +4831,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "float-zone.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "flow.page": {
     "score": 50,
     "source": "Kees-Suspicious"
@@ -3894,6 +4846,10 @@
   "flu.cc": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "fluxus.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "flyjasper.ca": {
     "score": 65,
@@ -3913,7 +4869,7 @@
   },
   "for-better.biz": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "for-ladys.de": {
     "score": 65,
@@ -3921,19 +4877,23 @@
   },
   "for-more.biz": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "for-our.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "for-some.biz": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "for-the.biz": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "foreignresident.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "forgot.his.name": {
     "score": 50,
@@ -3952,6 +4912,10 @@
     "source": "HaGeZi-DynDNS"
   },
   "fortiddns.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "fortidyndns.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -3975,7 +4939,19 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "fpr.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "fr.am": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "fr.gp": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "fr.nf": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -3986,6 +4962,10 @@
   "framer.app": {
     "score": 50,
     "source": "Kees-Suspicious"
+  },
+  "framer.website": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "freakshare.net": {
     "score": 65,
@@ -4008,8 +4988,8 @@
     "source": "HaGeZi-Hoster"
   },
   "free.nf": {
-    "score": 50,
-    "source": "Kees-Suspicious"
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "freeasphost.net": {
     "score": 65,
@@ -4019,13 +4999,21 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "freebookspot.es": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "freecities.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "freecluster.eu": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "freeddns.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "freeddns.me": {
     "score": 50,
@@ -4033,7 +5021,7 @@
   },
   "freeddns.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "freeddns.tokyo": {
     "score": 50,
@@ -4047,9 +5035,13 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "freedns.tech": {
+  "freedns.io": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "freedns.tech": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "freedynamicdns.net": {
     "score": 60,
@@ -4057,7 +5049,11 @@
   },
   "freedynamicdns.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "freeforums.org": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "freehomepage.com": {
     "score": 65,
@@ -4068,6 +5064,10 @@
     "source": "HaGeZi-Hoster"
   },
   "freehoster.ch": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "freehostia.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -4091,9 +5091,17 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "freeoda.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "freesa.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "freeservers.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "freesite.org": {
     "score": 65,
@@ -4101,13 +5109,25 @@
   },
   "freetcp.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "freetzi.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "freevar.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "freeweb.me": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "freewebhosting4u.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "freewebhostingarea.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -4123,13 +5143,33 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "freewebs.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "freewebsitehosting.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "freewebspace.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "freewebtools.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "freewha.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "freewww.biz": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "freewww.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "freightinternationalservices.com": {
     "score": 65,
@@ -4139,233 +5179,237 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "frewwebs.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "friendcircles.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "from-ak.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-al.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-ar.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-az.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-ca.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-co.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-ct.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-dc.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-de.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-fl.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-ga.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-hi.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-ia.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-id.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-il.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-in.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-ks.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-ky.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-la.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-ma.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-md.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-me.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-mi.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-mn.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-mo.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-ms.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-mt.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-nc.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-nd.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-ne.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-nh.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-nj.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-nm.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-nv.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-ny.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-oh.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-ok.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-or.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-pa.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-pr.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-ri.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-sc.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-sd.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-tn.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-tx.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-ut.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-va.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-vt.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-wa.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-wi.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-wv.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "from-wy.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "ftp.sh": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
-  },
-  "ftp.totallyanonymous.com": {
-    "score": 65,
-    "source": "HaGeZi-Hoster"
+    "source": "HaGeZi-DynDNS"
   },
   "ftp1.biz": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "ftp21.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "ftpaccess.cc": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "ftpserver.biz": {
     "score": 60,
@@ -4381,7 +5425,7 @@
   },
   "fuettertdasnetz.de": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "fukt.link": {
     "score": 65,
@@ -4419,17 +5463,21 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "galeon.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "gally.jp": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "game-host.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "game-server.cc": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "game.lc": {
     "score": 65,
@@ -4443,17 +5491,33 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "garmanage.com": {
+  "garenanow.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "garypatel.com": {
+  "garmanage.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "gastright.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "gateway.lighthouse.storage": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "gateway.pinata.cloud": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "gb.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "gearhostpreview.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "geekgalaxy.com": {
     "score": 60,
@@ -4471,9 +5535,13 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "getenjoyment.net": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "getmyip.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "getresponsesite.com": {
     "score": 65,
@@ -4481,7 +5549,7 @@
   },
   "gets-it.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "gettrails.com": {
     "score": 60,
@@ -4509,7 +5577,7 @@
   },
   "giize.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "gilde.in": {
     "score": 65,
@@ -4519,13 +5587,17 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "gitlab.io": {
+    "score": 50,
+    "source": "Kees-Suspicious"
+  },
   "glddns.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "gleeze.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "glide.page": {
     "score": 65,
@@ -4539,6 +5611,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "gnway.cc": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "go.dyndns.org": {
     "score": 50,
     "source": "Kees-Suspicious"
@@ -4549,11 +5625,19 @@
   },
   "godaddysites.com": {
     "score": 65,
-    "source": "HaGeZi-Hoster+Kees-Suspicious"
+    "source": "HaGeZi-Hoster"
+  },
+  "godrejeyetrace.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "gofreeserve.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "goho.co": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "golaud.com": {
     "score": 60,
@@ -4567,13 +5651,13 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "googletagmanagers.com": {
+  "gomix.me": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "got-game.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "gotdns.ch": {
     "score": 60,
@@ -4581,11 +5665,15 @@
   },
   "gotdns.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "gotdns.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "gotgeeks.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "govt.hu": {
     "score": 60,
@@ -4615,6 +5703,10 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "graffiti.net": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "grandmasgossip.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -4637,11 +5729,11 @@
   },
   "groks-the.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "groks-this.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "grupoimpulsora.com": {
     "score": 60,
@@ -4651,7 +5743,15 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "grwebsite.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "gslb.me": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "gsp.co.id": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -4663,7 +5763,15 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "gtempurl.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "gtk.cl": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "gtodo.cn": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -4691,10 +5799,6 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "guzhibo.cn": {
-    "score": 65,
-    "source": "HaGeZi-Hoster"
-  },
   "gw.lt": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -4705,7 +5809,7 @@
   },
   "h-o-s-t.name": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "h.gp": {
     "score": 65,
@@ -4721,11 +5825,11 @@
   },
   "h4ck.me": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "hackquest.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "hackx.com": {
     "score": 60,
@@ -4733,7 +5837,7 @@
   },
   "ham-radio-op.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "ham.gd": {
     "score": 60,
@@ -4754,6 +5858,10 @@
   "happyforever.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "hardbin.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "hase.in": {
     "score": 65,
@@ -4785,7 +5893,7 @@
   },
   "here-for-more.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "herodias.net": {
     "score": 60,
@@ -4793,13 +5901,25 @@
   },
   "heroinewarrior.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "heronquays.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "hexat.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "hexe.in": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "hicam.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "hicp.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -4819,6 +5939,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "hinerava.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "hiprinter.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -4828,6 +5952,10 @@
     "source": "HaGeZi-DynDNS"
   },
   "hitremixes.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "hldns.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -4845,11 +5973,11 @@
   },
   "hobby-site.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "hobby-site.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "hokum-smack.com": {
     "score": 60,
@@ -4865,7 +5993,7 @@
   },
   "home.kg": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "home.lc": {
     "score": 65,
@@ -4877,35 +6005,35 @@
   },
   "homedns.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "homeftp.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "homeftp.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "homeip.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "homelinux.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "homelinux.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "homelinux.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "homelinuxserver.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "homemarker.com": {
     "score": 65,
@@ -4941,27 +6069,31 @@
   },
   "homeunix.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "homeunix.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "homeunix.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "homingbeacon.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
-  "hop.ru": {
-    "score": 65,
-    "source": "HaGeZi-Hoster"
+  "hopto.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "hopto.me": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "hormoud.best": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "host2.me": {
     "score": 60,
@@ -4969,7 +6101,7 @@
   },
   "host2go.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "hostdns.me": {
     "score": 60,
@@ -4988,10 +6120,14 @@
     "source": "HaGeZi-DynDNS"
   },
   "hostingersite.com": {
-    "score": 50,
-    "source": "Kees-Suspicious"
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "hostingsiteforfree.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "hot.lc": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -5004,6 +6140,10 @@
     "source": "HaGeZi-Hoster"
   },
   "hp.lc": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "hpage.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -5021,15 +6161,23 @@
   },
   "hs.vc": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "hsk.la": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "hskrc.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "hst5.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "hstn.me": {
-    "score": 50,
-    "source": "Kees-Suspicious"
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "html-5.me": {
     "score": 65,
@@ -5043,13 +6191,25 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "http01.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "http80.info": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "https443.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "https443.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "https443.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "hu.gp": {
     "score": 65,
@@ -5059,7 +6219,15 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "hughesandfinnerty.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "hulichicken.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "humboldtoils.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -5083,7 +6251,15 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "hyperhost.icu": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "hyperphp.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "hz.cz": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -5091,23 +6267,27 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "i234.me": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
-  },
   "i8.ae": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "iamallama.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "iask.in": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "ibiz.cc": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "iblogger.org": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "ic0.app": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -5122,6 +6302,10 @@
   "id.gp": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "id.web.id": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "ideasciviles.com": {
     "score": 60,
@@ -5139,17 +6323,37 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "iego.cn": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "iego.com.cn": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "iego.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "iego.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "ieserver.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "ignorelist.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "iicp.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "iiiii.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "ij2.de": {
     "score": 65,
@@ -5157,13 +6361,21 @@
   },
   "ikwb.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "il.gp": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "ilink-to.net": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "ilovecollege.info": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "ilsolutions.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -5183,6 +6395,26 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "imageurlhost.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "imap01.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "imbbs.in": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "imblog.in": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "imdo.co": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "imexsac.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -5191,9 +6423,33 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "imrobpolit.pro": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "imshop.in": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "imspace.in": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "imtodo.cn": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "imwork.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "imzone.in": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "in-the-band.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "in.gp": {
     "score": 65,
@@ -5219,6 +6475,10 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "inc.gs": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "independentonline.ro": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -5232,8 +6492,8 @@
     "source": "HaGeZi-Hoster"
   },
   "infinityfreeapp.com": {
-    "score": 50,
-    "source": "Kees-Suspicious"
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "inflict.us": {
     "score": 60,
@@ -5253,7 +6513,7 @@
   },
   "info.gf": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "info.nu": {
     "score": 65,
@@ -5279,6 +6539,14 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "infos.st": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "infura-ipfs.io": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "infy.uk": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -5287,7 +6555,15 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "inmotionhosting.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "innograph.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "inovasi.co.id": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -5297,7 +6573,7 @@
   },
   "instanthq.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "int.ps": {
     "score": 65,
@@ -5323,7 +6599,15 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "iok.la": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "ionexusa.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "ioray.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -5331,13 +6615,9 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "iownyour.biz": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
-  },
   "iownyour.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "ip-ddns.com": {
     "score": 60,
@@ -5351,6 +6631,38 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "ipfs.best-practice.se": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "ipfs.eth.aragon.network": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "ipfs.filebase.io": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "ipfs.inbrowser.link": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "ipfs.ink": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "ipfs.io": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "ipfs.joaoleitao.org": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "ipfs.orbitor.dev": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "iplogger.cn": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -5363,6 +6675,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "ipns.inbrowser.link": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "ipq.co": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -5371,7 +6687,11 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "ipupdater.com": {
+  "ipservicios.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "iptime.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -5387,197 +6707,205 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "irc-chat.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "is-a-anarchist.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-blogger.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-bookkeeper.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-bruinsfan.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-bulls-fan.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-candidate.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-caterer.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-celticsfan.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-chef.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-chef.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-chef.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-conservative.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-cpa.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-cubicle-slave.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-democrat.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-designer.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-doctor.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-financialadvisor.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-geek.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-geek.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-geek.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "is-a-good.dev": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-green.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-guru.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-hard-worker.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-hunter.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-knight.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-landscaper.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-lawyer.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-liberal.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-libertarian.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-linux-user.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-llama.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-musician.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-nascarfan.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-nurse.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-painter.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-patsfan.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-personaltrainer.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-photographer.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-player.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-republican.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-rockstar.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-socialist.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-soxfan.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-student.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-teacher.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-techie.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-a-therapist.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-alive.de": {
     "score": 65,
@@ -5585,31 +6913,31 @@
   },
   "is-an-accountant.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-an-actor.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-an-actress.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-an-anarchist.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-an-artist.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-an-engineer.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-an-entertainer.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-best.net": {
     "score": 65,
@@ -5617,19 +6945,19 @@
   },
   "is-by.us": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-certified.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-found.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-gone.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-great.net": {
     "score": 65,
@@ -5641,87 +6969,87 @@
   },
   "is-into-anime.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-into-cars.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-into-cartoons.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-into-games.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-leet.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-lost.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-not-certified.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-saved.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-slick.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-uberleet.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-very-bad.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-very-evil.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-very-good.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-very-nice.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-very-sweet.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "is-with-theband.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "isa-geek.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "isa-geek.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "isa-geek.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "isa-hockeynut.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "isageek.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "isamotherfucking.ninja": {
     "score": 60,
@@ -5729,7 +7057,11 @@
   },
   "isasecret.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "isgre.at": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "ishg.za.com": {
     "score": 65,
@@ -5745,7 +7077,7 @@
   },
   "issmarterthanyou.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "ist-ok.de": {
     "score": 65,
@@ -5753,11 +7085,11 @@
   },
   "isteingeek.de": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "istmein.de": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "it-security-group.com": {
     "score": 65,
@@ -5785,7 +7117,7 @@
   },
   "itemdb.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "itheidiot.com": {
     "score": 65,
@@ -5801,11 +7133,15 @@
   },
   "itsaol.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "itsecuritymessage.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "itzzm.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "iu4ever.org": {
     "score": 60,
@@ -5871,15 +7207,31 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "jerkface.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "jesus.si": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "jetbadger.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "jetos.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "jflddns.com.br": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "jimdofree.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "jimdosite.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -5893,7 +7245,7 @@
   },
   "jkub.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "jo3.org": {
     "score": 50,
@@ -5919,9 +7271,25 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "joo3.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "joomla.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "jp.gp": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "jpe.gs": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "jpn.ph": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "ju.mp": {
     "score": 65,
@@ -5941,17 +7309,37 @@
   },
   "jungleheart.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "justdied.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "justns.ru": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "juyide.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "juyide.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "jvogt.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "jw.lt": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "jwork.ru": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "jzen.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -5971,6 +7359,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "kalbas.com.vn": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "kanda.ru": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -5987,17 +7379,25 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "keenetic.link": {
+  "kdfluidpower.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "keenetic.name": {
+  "kdfluidpower.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "keenetic.pro": {
+  "kdsupply.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "ke91.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "keepfree.de": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "keepo.bio": {
     "score": 65,
@@ -6011,23 +7411,43 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "kendimas.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "kesug.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "kewifi.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "keyword-on.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "kfco.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "kicks-ass.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "kicks-ass.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "kilu.at": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "kilu.biz": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "kilu.de": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -6047,6 +7467,14 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "kir22.ru": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "kl.com.ua": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "klammert.de": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -6061,11 +7489,15 @@
   },
   "knowsitall.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "kompaniet.nu": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "konubinix.eu": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "kortlink.dk": {
     "score": 65,
@@ -6073,7 +7505,7 @@
   },
   "kozow.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "kr.gp": {
     "score": 65,
@@ -6083,13 +7515,29 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "kro.kr": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "ksk-saratov.ru": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "kulichki.net": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "kulichki.ru": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "kurzschliessen.de": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "kvrddns.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "kyrgyzstan.kg": {
     "score": 60,
@@ -6137,7 +7585,7 @@
   },
   "land-4-sale.us": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "landomain.net": {
     "score": 60,
@@ -6147,6 +7595,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "latam.orbitor.dev": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "launchaco.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -6155,9 +7607,13 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "leaguelineup.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "lebtimnetz.de": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "lee.mx": {
     "score": 60,
@@ -6181,7 +7637,7 @@
   },
   "leitungsen.de": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "leivo.org": {
     "score": 60,
@@ -6205,25 +7661,37 @@
   },
   "lflink.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "lflinkup.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "lflinkup.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "lflinkup.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "lhosting.info": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "lhr.life": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "librarybag.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "liebe.lc": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "liftmyresume.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -6237,11 +7705,15 @@
   },
   "likes-pie.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "likescandy.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "likesyou.org": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "limit.org.uk": {
     "score": 60,
@@ -6269,7 +7741,7 @@
   },
   "linkpc.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "links.lc": {
     "score": 65,
@@ -6287,10 +7759,6 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "list-mgmt.com": {
-    "score": 65,
-    "source": "HaGeZi-Hoster"
-  },
   "litecsys.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -6298,6 +7766,10 @@
   "littlebyte.net": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "live-on.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "live-stream.eu": {
     "score": 65,
@@ -6312,6 +7784,10 @@
     "source": "HaGeZi-Hoster"
   },
   "liveblog365.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "livebloggs.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -6335,13 +7811,37 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "lnk.ink": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "lnkz.at": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "loca.lt": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "localghost.org": {
     "score": 50,
     "source": "Kees-Suspicious"
+  },
+  "localhost.run": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "localto.net": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "localtonet.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "loclx.io": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "locumm.com": {
     "score": 60,
@@ -6365,7 +7865,7 @@
   },
   "longmusic.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "look.in": {
     "score": 65,
@@ -6377,7 +7877,7 @@
   },
   "loseyourip.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "lospenitentes.com": {
     "score": 60,
@@ -6388,8 +7888,8 @@
     "source": "HaGeZi-DynDNS"
   },
   "lovable.app": {
-    "score": 50,
-    "source": "Kees-Suspicious"
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "lovelocals.us": {
     "score": 65,
@@ -6407,13 +7907,13 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "lowrihouston.pro": {
-    "score": 65,
-    "source": "HaGeZi-Hoster"
-  },
   "lozan.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "lspmr.org": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "lu.kg": {
     "score": 65,
@@ -6432,8 +7932,8 @@
     "source": "HaGeZi-Hoster"
   },
   "m-pages.com": {
-    "score": 50,
-    "source": "Kees-Suspicious"
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "m.vu": {
     "score": 65,
@@ -6457,7 +7957,11 @@
   },
   "madhacker.biz": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "madpath.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "mail.ht": {
     "score": 65,
@@ -6471,15 +7975,35 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "make.com.ar": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "malam.or.id": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "maminforum.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "manoahinvest.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "manukhin.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "mao.fi": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "marieblazek.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "masdiseno.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -6492,6 +8016,10 @@
     "source": "HaGeZi-DynDNS"
   },
   "mcsoft.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "mcv.kr": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -6519,6 +8047,10 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "mecalco.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "medbury.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -6533,11 +8065,15 @@
   },
   "mefound.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "mega-debrid.eu": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "meibu.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "meicosoft.com": {
     "score": 60,
@@ -6551,17 +8087,21 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "members.domaindlx.com": {
-    "score": 65,
-    "source": "HaGeZi-Hoster"
+  "melbrotech.co.za": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "merseine.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "merseine.nu": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "merseine.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "metadns.cx": {
     "score": 60,
@@ -6584,6 +8124,14 @@
     "source": "HaGeZi-DynDNS"
   },
   "mh-it.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "miarroba.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "michiganbowling.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -6631,21 +8179,25 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "mindnmagick.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "mine.bz": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "mine.nu": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "minecraft.pe": {
-    "score": 50,
-    "source": "Kees-Suspicious"
+    "score": 60,
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "minecraftnoob.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "minecraftpotato.com": {
     "score": 60,
@@ -6653,7 +8205,19 @@
   },
   "minecraftr.us": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "minhacasa.tv": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "minhaempresa.tv": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "minidns.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "mirolnet.com": {
     "score": 60,
@@ -6665,11 +8229,15 @@
   },
   "misconfused.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "misdns.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "misecure.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "mistermousepotato.com": {
     "score": 60,
@@ -6682,6 +8250,10 @@
   "mithrandir.us": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "mixh.jp": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "mixturecloud.com": {
     "score": 65,
@@ -6707,6 +8279,10 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "mobie.in": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "mobile.web.tr": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -6720,10 +8296,6 @@
     "source": "HaGeZi-Hoster"
   },
   "moneyhome.biz": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
-  },
-  "monitorip.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -6743,21 +8315,25 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "moy.kr": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "mp3.cr": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "mrbasic.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "mrbonus.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "mrface.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "mrnorris.com": {
     "score": 60,
@@ -6765,7 +8341,7 @@
   },
   "mrslove.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "msof.us": {
     "score": 60,
@@ -6795,6 +8371,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "mw.lt": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "mwop.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -6807,13 +8387,41 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "my-firewall.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "my-free.website": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "my-gateway.de": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "my-ho.st": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "my-homeip.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "my-homeip.de": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "my-homeip.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "my-place.us": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "my-router.de": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "my-style.in": {
     "score": 65,
@@ -6827,6 +8435,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "my-webs.org": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "my.gp": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -6837,7 +8449,7 @@
   },
   "my03.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "my3gb.com": {
     "score": 65,
@@ -6863,15 +8475,35 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "myartsonline.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "mybb.pw": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "mybb.rocks": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "myblogvoice.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "mybluehost.me": {
     "score": 65,
-    "source": "HaGeZi-Hoster+Kees-Suspicious"
+    "source": "HaGeZi-Hoster"
   },
   "mybluehostin.me": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "myclarevision.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "myclickfunnels.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -6885,7 +8517,7 @@
   },
   "mydad.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "myddns.biz": {
     "score": 60,
@@ -6893,7 +8525,7 @@
   },
   "myddns.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "myddns.me": {
     "score": 60,
@@ -6919,7 +8551,11 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "myds.me": {
+  "mydns.tw": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "mydns.vc": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -6931,13 +8567,13 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "myfoolmoon.com": {
-    "score": 65,
-    "source": "HaGeZi-Hoster"
+  "myfirewall.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "myfreesites.net": {
     "score": 65,
-    "source": "HaGeZi-Hoster+Kees-Suspicious"
+    "source": "HaGeZi-Hoster"
   },
   "myftp.biz": {
     "score": 60,
@@ -6945,7 +8581,7 @@
   },
   "myftp.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "myftp.org": {
     "score": 60,
@@ -6959,7 +8595,15 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "mygamesonline.org": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "myhome-server.de": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "myhome.cx": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -6983,9 +8627,13 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "mylftv.com": {
+  "mykeenetic.ru": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "mylftv.com": {
+    "score": 50,
+    "source": "Kees-Suspicious"
   },
   "mylinkinb.io": {
     "score": 65,
@@ -6999,17 +8647,21 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "mymeriva.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "mymom.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "mynetav.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "mynetav.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "mynetav.org": {
     "score": 60,
@@ -7021,7 +8673,7 @@
   },
   "mynumber.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "myonlineportal.com": {
     "score": 60,
@@ -7031,17 +8683,21 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "myonlineportal.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "mypcanywhere.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "mypets.ws": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "myphotos.cc": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "mypi.co": {
     "score": 60,
@@ -7049,15 +8705,19 @@
   },
   "mypicture.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "mypinata.cloud": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "mypop3.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "mypop3.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "myportfolio.com": {
     "score": 65,
@@ -7075,13 +8735,21 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "myqnapcloud.com": {
+    "score": 50,
+    "source": "Kees-Suspicious"
+  },
+  "myrevolite.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "mysaol.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "mysecondarydns.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "mysecuritycamera.com": {
     "score": 60,
@@ -7099,19 +8767,35 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "mysite.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "mystrikingly.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "mysynology.net": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "score": 50,
+    "source": "Kees-Suspicious"
   },
   "mytempdir.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "mywebcommunity.org": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "mywebsitetransfer.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "mywebworld.info": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "mywibes.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -7125,15 +8809,15 @@
   },
   "myz.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "n-e-t.name": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "n-e.kr": {
     "score": 65,
-    "source": "HaGeZi-Hoster"
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
   },
   "n.gp": {
     "score": 65,
@@ -7143,7 +8827,7 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "n4t.co": {
+  "na.tl": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -7157,7 +8841,15 @@
   },
   "nard.ca": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "narod.ru": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "naru.to": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "nas64.de": {
     "score": 60,
@@ -7167,11 +8859,23 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "nathanaeldan.pro": {
-    "score": 65,
-    "source": "HaGeZi-Hoster"
+  "nat123.cc": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "nat123.fun": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "nat123.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "natrofa.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "nav.co.id": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -7181,7 +8885,11 @@
   },
   "neat-url.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "neocities.org": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "nerdcamp.net": {
     "score": 60,
@@ -7237,7 +8945,7 @@
   },
   "networkguru.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "networkoutpost.com": {
     "score": 60,
@@ -7247,7 +8955,19 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "nevalain.ru": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "newmail.ru": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "nexgenelectricct.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "nexmicrosystems.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -7255,9 +8975,17 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "nftstorage.link": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "ngrok-free.app": {
-    "score": 50,
-    "source": "Kees-Suspicious"
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "ngrok-free.dev": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "ngrok.io": {
     "score": 50,
@@ -7269,15 +8997,19 @@
   },
   "nicepage.io": {
     "score": 65,
-    "source": "HaGeZi-Hoster+Kees-Suspicious"
+    "source": "HaGeZi-Hoster"
+  },
+  "nichesite.org": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "ninth.biz": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "nip.io": {
-    "score": 65,
-    "source": "HaGeZi-Hoster"
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "nl.gp": {
     "score": 65,
@@ -7291,41 +9023,49 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "no-ip.biz": {
+  "no-ip.be": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "no-ip.biz": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "no-ip.ca": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "no-ip.co.uk": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "no-ip.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "no-ip.fr": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "no-ip.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "no-ip.me": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "no-ip.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "no-ip.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+  },
+  "no-ip.us": {
+    "score": 50,
+    "source": "Kees-Suspicious"
   },
   "noads.biz": {
     "score": 65,
@@ -7339,41 +9079,73 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "noip-monitor.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "noip.at": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "noip.biz": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "noip.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+  },
+  "noip.digital": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "noip.link": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "noip.me": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "noip.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+  },
+  "noip.network": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "noip.pl": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "noip.us": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+  },
+  "noip.website": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "noipdns.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "noipdns.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+  },
+  "noipdns.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "noipfreedns.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "noiptos.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "nokojp.shop": {
     "score": 65,
@@ -7423,13 +9195,9 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "ns01.biz": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
-  },
   "ns01.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "ns01.us": {
     "score": 60,
@@ -7441,43 +9209,39 @@
   },
   "ns02.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
-  },
-  "ns02.us": {
-    "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "ns1.name": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "ns2.name": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "ns3.name": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "ns360.info": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "nsfera.pl": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "nsupdate.info": {
+  "nstratus.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "ntdll.top": {
+  "nsupdate.info": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "nufszone.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
-  },
-  "nut.cc": {
-    "score": 65,
-    "source": "HaGeZi-Hoster"
   },
   "nx.tc": {
     "score": 60,
@@ -7487,9 +9251,21 @@
     "score": 50,
     "source": "Kees-Suspicious"
   },
+  "nyc.mn": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "o-f.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "o-link.top": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "o-r.kr": {
+    "score": 65,
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
   },
   "o.gp": {
     "score": 65,
@@ -7497,7 +9273,7 @@
   },
   "ocry.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "ods.org": {
     "score": 60,
@@ -7513,25 +9289,45 @@
   },
   "office-on-the.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "officialsitebuilder.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "oganilirkab.go.id": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "ohbah.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "ohi.tw": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "ohw.tf": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "oicp.io": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "oicp.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "okzk.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "olavsen.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "ole32.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -7553,7 +9349,7 @@
   },
   "on-the-web.tv": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "on.gp": {
     "score": 65,
@@ -7573,7 +9369,11 @@
   },
   "onedumb.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "onepage.me": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "onepage.website": {
     "score": 65,
@@ -7607,6 +9407,14 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "onlineweb.shop": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "onlinewebshop.net": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "only4u.eu": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -7621,15 +9429,15 @@
   },
   "onmypc.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "onmypc.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "onmypc.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "onmypc.us": {
     "score": 60,
@@ -7641,7 +9449,7 @@
   },
   "ooguy.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "oops.wtf": {
     "score": 50,
@@ -7651,33 +9459,125 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "opik.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "opior.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "opisial.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "oray.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "oray.com.cn": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "oray.in": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "oray.me": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "oray.name": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "oray.net.cn": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "oray.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "oray.org.cn": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "oray.tw": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "oray.us": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "oraybeta.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "oraydns.cn": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "oraydns.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "orayer.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "orayvpn.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "orayvpn.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "orgaea.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "organiccrap.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "orgfree.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "orgsites.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "orhebe.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "orleto.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "orskkino.ru": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "os.md": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "otzo.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "ourhobby.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "over-blog.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "own-free-website.com": {
     "score": 65,
@@ -7695,7 +9595,15 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "p-e.kr": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "p.gp": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "p2blogs.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -7705,11 +9613,11 @@
   },
   "page.gd": {
     "score": 65,
-    "source": "HaGeZi-Hoster+Kees-Suspicious"
+    "source": "HaGeZi-Hoster"
   },
   "page.tl": {
-    "score": 50,
-    "source": "Kees-Suspicious"
+    "score": 65,
+    "source": "HaGeZi-Hoster+Kees-Suspicious"
   },
   "page4.me": {
     "score": 65,
@@ -7720,8 +9628,8 @@
     "source": "HaGeZi-Hoster"
   },
   "pakasak.com": {
-    "score": 50,
-    "source": "Kees-Suspicious"
+    "score": 60,
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "pancake.run": {
     "score": 65,
@@ -7751,7 +9659,39 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "payer.com.cn": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "payor.cn": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "payor.com.cn": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "payor.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "pc.lc": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "pce-cihazlari.com.tr": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "pchelp-24.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "pciqub.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "pcriot.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -7763,7 +9703,15 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "pe.hu": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "peachyweb.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "peanutbox.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -7771,17 +9719,41 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "peiseler.us": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "pendulumaudio.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "peraichi.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "peregrineair.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "perezsecurity.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "perfektionieren.de": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "perl.sh": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "petrimex.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "peubarge.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "pgafan.net": {
     "score": 60,
@@ -7790,6 +9762,10 @@
   "ph.gp": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "phakedi.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "phenixs.org": {
     "score": 60,
@@ -7811,6 +9787,18 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "phpnet.us": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "pibase.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "picp.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "pics.mu": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -7819,23 +9807,55 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "piczo.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "pihpc.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "pihpc.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "pihq.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "pii.at": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "piii.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "pinggy.link": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "pirchio.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "piroge.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "pishell.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "pishell.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "pixelfucker.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "pixelt.de": {
-    "score": 65,
-    "source": "HaGeZi-Hoster"
-  },
-  "pizzakeep.shop": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -7867,6 +9887,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "plasmic.run": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "play.ai": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -7885,11 +9909,11 @@
   },
   "podzone.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "podzone.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "point2this.com": {
     "score": 60,
@@ -7899,9 +9923,13 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "poppop.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "port0.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "port25.biz": {
     "score": 60,
@@ -7911,6 +9939,10 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "portchecktool.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "portfwd.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -7919,13 +9951,17 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "portrelay.com": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
+  "pory.app": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "possessed.us": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "pp.ua": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "prettyweak.com": {
     "score": 60,
@@ -7957,7 +9993,7 @@
   },
   "privatedns.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "privateimport.jp": {
     "score": 60,
@@ -7983,9 +10019,17 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "profreehost.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "progr.am": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "prohosts.org": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "project.li": {
     "score": 60,
@@ -8005,7 +10049,7 @@
   },
   "proxydns.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "prvcy.page": {
     "score": 60,
@@ -8041,7 +10085,7 @@
   },
   "publicvm.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "pudim.info": {
     "score": 60,
@@ -8069,7 +10113,15 @@
   },
   "qhigh.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "qicp.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "qicp.vip": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "qipim.ru": {
     "score": 65,
@@ -8085,7 +10137,7 @@
   },
   "qpoe.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "qptr.ru": {
     "score": 65,
@@ -8119,7 +10171,11 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "quackerscomic.com": {
+  "quadriverse.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "qualirede.com.br": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -8131,17 +10187,25 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "r-e.kr": {
+  "qzz.io": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "r-e.kr": {
+    "score": 65,
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
+  },
   "r-o-o-t.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "r.gp": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "ra4wvpn.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "radiogirl.fm": {
     "score": 60,
@@ -8167,9 +10231,17 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "rarerental.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "raspberryip.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "ravencoinipfs-gateway.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "rayplee.com": {
     "score": 60,
@@ -8185,11 +10257,15 @@
   },
   "readmyblog.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "reason.org.nz": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "rebatesrule.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "reco.ws": {
     "score": 65,
@@ -8207,21 +10283,37 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "redundantdns.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "regruhosting.ru": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "reijn.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "remotecam.nu": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "remotewire.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "reodev.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "repl.co": {
-    "score": 50,
-    "source": "Kees-Suspicious"
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "repl.run": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "replit.dev": {
     "score": 50,
@@ -8232,6 +10324,14 @@
     "source": "HaGeZi-Hoster"
   },
   "resolve.bar": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "rf.gd": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "ridespirals.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -8265,7 +10365,7 @@
   },
   "root.sx": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "root64.de": {
     "score": 60,
@@ -8279,15 +10379,15 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "routemehome.com": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
-  },
   "roxa.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "royal-host.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "royalwebhosting.net": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -8333,9 +10433,17 @@
   },
   "run.place": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "rundis.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "runhosting.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "runserverone.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -8363,6 +10471,10 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "safira.com.my": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "sandmeiers.ch": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -8371,9 +10483,13 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "santuy.me": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "saves-the-whales.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "sc.link": {
     "score": 65,
@@ -8391,6 +10507,18 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "schrottspiele.de": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "scienceontheweb.net": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "scieron.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "scottlewisonline.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -8405,11 +10533,11 @@
   },
   "scrapper-site.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "scrapping.cc": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "sdp-mos.ru": {
     "score": 60,
@@ -8477,39 +10605,43 @@
   },
   "selfip.biz": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "selfip.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "selfip.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "selfip.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "selfip.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "sellclassics.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "sells-for-less.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "sells-for-u.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "sells-it.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "sellsyourhome.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "semelcgmf.com": {
     "score": 60,
@@ -8517,7 +10649,11 @@
   },
   "sendsmtp.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "seo.id.lv": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "sequoiapartners.com": {
     "score": 60,
@@ -8527,25 +10663,29 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "serprise.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "serv00.net": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "servebbs.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "servebbs.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "servebbs.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "servebeer.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
   },
   "serveblog.net": {
     "score": 60,
@@ -8561,11 +10701,11 @@
   },
   "serveftp.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "serveftp.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "servegame.com": {
     "score": 60,
@@ -8573,7 +10713,7 @@
   },
   "servegame.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "servehalflife.com": {
     "score": 60,
@@ -8596,8 +10736,8 @@
     "source": "HaGeZi-DynDNS"
   },
   "serveo.net": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
+    "score": 65,
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
   },
   "servep2p.com": {
     "score": 60,
@@ -8608,6 +10748,10 @@
     "source": "HaGeZi-DynDNS"
   },
   "servequake.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "server-on.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -8629,11 +10773,11 @@
   },
   "servernux.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "serverpit.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "serverthuis.com": {
     "score": 60,
@@ -8643,13 +10787,21 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "serveto.me": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "serveuser.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "serveusers.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "servevent.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "service.lc": {
     "score": 65,
@@ -8657,7 +10809,7 @@
   },
   "sexidude.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "sexmistrz.pl": {
     "score": 60,
@@ -8669,13 +10821,13 @@
   },
   "shacknet.biz": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "shacknet.nu": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "shacknet.us": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
-  },
-  "shadir.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -8690,6 +10842,10 @@
   "sharkserve.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "sharkstream.live": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "sheatfish.org": {
     "score": 60,
@@ -8710,6 +10866,10 @@
   "shit.vc": {
     "score": 50,
     "source": "Kees-Suspicious"
+  },
+  "shivtr.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "shogun.ca": {
     "score": 60,
@@ -8767,6 +10927,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "sibpages.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "sieraddns.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -8775,9 +10939,17 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "silvaharo.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "simdif.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "simple-url.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "simplecharity.com": {
     "score": 60,
@@ -8786,6 +10958,22 @@
   "sino.tw": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "site.pro": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "site123.me": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "site44.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "sitebeat.crazydomains.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "sitelutions.com": {
     "score": 60,
@@ -8798,6 +10986,10 @@
   "sitey.me": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "sitodom.website": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "skc.su": {
     "score": 60,
@@ -8843,13 +11035,17 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "slyip.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "slyip.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "smelly.cc": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "sms.cr": {
     "score": 65,
@@ -8866,6 +11062,10 @@
   "sne.jp": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "snifferip.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "social-networking.me": {
     "score": 65,
@@ -8895,13 +11095,17 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "somee.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "sonnish.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "soon.it": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "soundcast.me": {
     "score": 60,
@@ -8909,13 +11113,21 @@
   },
   "space-to-rent.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "space.lc": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "spaceplay.top": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "spacetechnology.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "spam-buster.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -8973,7 +11185,7 @@
   },
   "squirly.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "srv1.org": {
     "score": 65,
@@ -8984,6 +11196,14 @@
     "source": "HaGeZi-DynDNS"
   },
   "srvdns.de": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "sryze.cc": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "ssh22.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -9001,7 +11221,7 @@
   },
   "ssmailer.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "ssur.cc": {
     "score": 65,
@@ -9018,6 +11238,10 @@
   "start.page": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "staticcling.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "staticrun.app": {
     "score": 65,
@@ -9039,6 +11263,14 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "storacha.link": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "stormloader.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "stormpages.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -9049,7 +11281,7 @@
   },
   "strangled.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "stroyexpert.org": {
     "score": 60,
@@ -9061,11 +11293,11 @@
   },
   "stuff-4-sale.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "stuff-4-sale.us": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "stufftoread.com": {
     "score": 60,
@@ -9083,11 +11315,27 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "suka.se": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "sumibi.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "sundby.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "sunellddns.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "sunlogin.cn": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "sunlogin.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -9105,7 +11353,7 @@
   },
   "surfnet.ca": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "surl.lt": {
     "score": 65,
@@ -9115,13 +11363,17 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "sux.ms": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "sv.gp": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "sviluppo.host": {
     "score": 65,
-    "source": "HaGeZi-Hoster+Kees-Suspicious"
+    "source": "HaGeZi-Hoster"
   },
   "swoop2.me": {
     "score": 60,
@@ -9159,11 +11411,11 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "synoserver.com": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+  "synology.me": {
+    "score": 50,
+    "source": "Kees-Suspicious"
   },
-  "syntereo.com": {
+  "synoserver.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -9175,11 +11427,27 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "system-ns.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "systes.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "t.gp": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "t28.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "t35.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "talk4fun.net": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -9194,10 +11462,6 @@
   "tantrum.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
-  },
-  "tbns.net": {
-    "score": 65,
-    "source": "HaGeZi-Hoster"
   },
   "tcp4.me": {
     "score": 60,
@@ -9217,7 +11481,7 @@
   },
   "teaches-yoga.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "team.cx": {
     "score": 65,
@@ -9239,6 +11503,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "tecnova.com.br": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "tedfullwood.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -9255,6 +11523,10 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "temp.sh": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "tempisite.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -9265,7 +11537,11 @@
   },
   "temporary.site": {
     "score": 65,
-    "source": "HaGeZi-Hoster+Kees-Suspicious"
+    "source": "HaGeZi-Hoster"
+  },
+  "tempors.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "tentbuildingservices.eu": {
     "score": 65,
@@ -9275,11 +11551,19 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "testingnow.me": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "texasdollies.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "tftpd.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "tgssys.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -9313,7 +11597,7 @@
   },
   "thehomeserver.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "themcmillans.org": {
     "score": 60,
@@ -9327,27 +11611,55 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "theoceanforest.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "thesemmels.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "theworkpc.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "thingsnewandused.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "thoughtlanes.net": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "thruhere.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "ticp.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "ticp.vip": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "tiiny.host": {
-    "score": 50,
-    "source": "Kees-Suspicious"
+    "score": 65,
+    "source": "HaGeZi-Hoster+Kees-Suspicious"
   },
   "tiiny.io": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "tiiny.site": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "tilda.ws": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "timeforchangecounselling.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -9358,6 +11670,10 @@
   "tinyrealm.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "tinyupload.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "tinyurl.ph": {
     "score": 65,
@@ -9372,6 +11688,10 @@
     "source": "HaGeZi-Hoster"
   },
   "tmpfiles.org": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "tmweb.ru": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -9403,17 +11723,13 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "topsddns.net": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
-  },
   "topurl.cc": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "toshibanetcam.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "totalh.net": {
     "score": 65,
@@ -9425,9 +11741,13 @@
   },
   "toythieves.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "tpddns.cn": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "tplinkdns.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -9441,7 +11761,7 @@
   },
   "traeumtgerade.de": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "trailsendlodge.org": {
     "score": 60,
@@ -9451,11 +11771,11 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "trickip.net": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+  "tribalpages.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
-  "trickip.org": {
+  "trickip.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -9467,17 +11787,29 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "tripod.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "tru.io": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "trueddns.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "trustless-gateway.link": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "truthvid.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "trycloudflare.com": {
-    "score": 50,
-    "source": "Kees-Suspicious"
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "tscng.org": {
     "score": 60,
@@ -9487,15 +11819,35 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "ttl60.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "tudu.cn": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "tudu.co": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "tunnelbroker.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "tunnelmole.net": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "turbo.site": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "turkish.lc": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "tutorial-blog.net": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -9516,10 +11868,14 @@
     "source": "HaGeZi-Hoster"
   },
   "twilightparadox.com": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "score": 65,
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
   },
   "twodns.de": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "twsuser.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -9527,7 +11883,23 @@
     "score": 50,
     "source": "Kees-Suspicious"
   },
+  "tzafrir.org.il": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "tzo.cc": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "tzo.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "tzo.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "tzo.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -9543,6 +11915,14 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "ucoz.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "ucoz.net": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "ucoz.ru": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -9555,15 +11935,39 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "ueuo.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "ufcfan.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "ufodns.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "ugo.si": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "ugu.pl": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "uicp.cn": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "uicp.fun": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "uicp.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "uiwap.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -9593,11 +11997,23 @@
   },
   "ukit.me": {
     "score": 65,
-    "source": "HaGeZi-Hoster+Kees-Suspicious"
+    "source": "HaGeZi-Hoster"
+  },
+  "uktimesnews.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "ultimamilla.cl": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "ultimatefreehost.in": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "ultrapanel.us": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "ultrashare.net": {
     "score": 65,
@@ -9617,11 +12033,15 @@
   },
   "undo.it": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "unesa.me": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "uni.cx": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "unibutton.com": {
     "score": 60,
@@ -9631,7 +12051,19 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "universalonline.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "unl.one": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "unusualperson.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "updatecache.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -9659,13 +12091,21 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "uplooder.net": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "upperrealm.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "upsara.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
   "urest.org": {
     "score": 65,
-    "source": "HaGeZi-Hoster+Kees-Suspicious"
+    "source": "HaGeZi-Hoster"
   },
   "url.usacomment.com": {
     "score": 65,
@@ -9683,6 +12123,10 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "urlto.me": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "urlyte.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -9690,6 +12134,14 @@
   "urown.cloud": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "us.ci": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "us.kg": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "us.nf": {
     "score": 65,
@@ -9711,6 +12163,10 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "usaextracts.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "usafreespace.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -9722,6 +12178,14 @@
   "user.lc": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "user32.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "utdnews.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "uz.gp": {
     "score": 65,
@@ -9803,6 +12267,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "venusmountain.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "verifypass.pw": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -9813,13 +12281,41 @@
   },
   "verymad.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "via0.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "viamisoftware.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "vicp.asia": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "vicp.cc": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "vicp.co": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "vicp.hk": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "vicp.io": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "vicp.la": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "vicp.me": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -9851,6 +12347,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "violates.me": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "virtue.nu": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -9863,9 +12363,17 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "vitekivpddns.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "vizvaz.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "vmn.net": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "vn.gp": {
     "score": 65,
@@ -9878,6 +12386,10 @@
   "voellig-daneben.de": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "voeos.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "voles35.ru": {
     "score": 60,
@@ -9895,6 +12407,10 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "vothea.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "voyez.ca": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -9911,6 +12427,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "vpnplus.to": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "vpntraki.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -9923,6 +12443,10 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "vuzelia.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "vxe6.net": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
@@ -9931,9 +12455,13 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "w3s.link": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "w3spaces.com": {
-    "score": 50,
-    "source": "Kees-Suspicious"
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "wakingmoon.com": {
     "score": 60,
@@ -9947,7 +12475,35 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "wap.sh": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "wapamp.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "wapath.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "wapdale.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "wapgem.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "waphall.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "wapka.club": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "wapka.co": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -9967,7 +12523,15 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "warp9computers.com": {
+  "wapsite.me": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "warzonedns.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "wboxddns.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -9999,6 +12563,10 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "webador.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "webblog24.de": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -10012,34 +12580,74 @@
     "source": "Kees-Suspicious"
   },
   "webflow.io": {
-    "score": 50,
-    "source": "Kees-Suspicious"
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "webflowtest.io": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "webgarden.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "webhop.biz": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "webhop.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "webhop.me": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "webhop.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "webhop.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "weblium.site": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "webn.cc": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "webnode.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "webnode.com.co": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "webnode.com.pt": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "webnode.cr": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "webnode.es": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "webnode.gr": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "webnode.page": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "webnode.sk": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -10057,21 +12665,25 @@
   },
   "webredirect.org": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "webs.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "webs.vc": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "webservis.ru": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "website-home.ws": {
+  "website.at": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
-  "website.at": {
+  "website.org": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -10089,7 +12701,7 @@
   },
   "webwave.dev": {
     "score": 65,
-    "source": "HaGeZi-Hoster+Kees-Suspicious"
+    "source": "HaGeZi-Hoster"
   },
   "webydo.com": {
     "score": 50,
@@ -10097,11 +12709,15 @@
   },
   "weebly.com": {
     "score": 65,
-    "source": "HaGeZi-Hoster+Kees-Suspicious"
+    "source": "HaGeZi-Hoster"
   },
   "weeblysite.com": {
     "score": 65,
-    "source": "HaGeZi-Hoster+Kees-Suspicious"
+    "source": "HaGeZi-Hoster"
+  },
+  "weedns.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "welt.tl": {
     "score": 65,
@@ -10111,7 +12727,23 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "wheelerdynamics.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "whyboner.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "whyi.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "wicp.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "wicp.vip": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -10121,11 +12753,11 @@
   },
   "wikaba.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "wiki.gd": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "wiki.lc": {
     "score": 65,
@@ -10163,7 +12795,15 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "winkel.com.ar": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "winnity.ro": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "with.mirkforce.de": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -10189,7 +12829,7 @@
   },
   "work.gd": {
     "score": 65,
-    "source": "HaGeZi-DynDNS+HaGeZi-Hoster+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS+HaGeZi-Hoster"
   },
   "workisboring.com": {
     "score": 60,
@@ -10209,7 +12849,11 @@
   },
   "worse-than.tv": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "wow64.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "wpenginepowered.com": {
     "score": 50,
@@ -10221,7 +12865,7 @@
   },
   "writesthisblog.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "wstd.io": {
     "score": 65,
@@ -10232,8 +12876,12 @@
     "source": "HaGeZi-Hoster"
   },
   "wuaze.com": {
-    "score": 50,
-    "source": "Kees-Suspicious"
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "ww4.us": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "www1.biz": {
     "score": 60,
@@ -10247,10 +12895,6 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
-  "wwwhost.us": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS"
-  },
   "wy5532.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -10259,11 +12903,31 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "x10.bz": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "x10.mx": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "x10host.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "x1dns.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "x24hr.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "x443.pw": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "x64.me": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -10287,6 +12951,14 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "xicp.cn": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "xicp.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "xl.lc": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -10295,13 +12967,33 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "xn--7qs986d0jj.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "xname.org": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "xns01.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "xo.je": {
-    "score": 50,
-    "source": "Kees-Suspicious"
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "xooit.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "xooit.fr": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "xp3.biz": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "xpresit.net": {
     "score": 60,
@@ -10311,9 +13003,17 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "xsltel.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "xsph.ru": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "xtgem.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "xtreemhost.com": {
     "score": 65,
@@ -10327,6 +13027,10 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "xx.kg": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "xx.lc": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -10337,21 +13041,21 @@
   },
   "xxuz.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "xxxxx.tw": {
-    "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
-  },
-  "xxxy.biz": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "xxxy.info": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "y.gp": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "y0.pl": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -10381,9 +13085,17 @@
   },
   "ygto.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "yi.org": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "yiannamarie.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "yicp.fun": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -10403,13 +13115,21 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "yn.lt": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "yngling.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "yola.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "yolasite.com": {
-    "score": 50,
-    "source": "Kees-Suspicious"
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "you.lc": {
     "score": 65,
@@ -10423,13 +13143,33 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "your.my.id": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "yourdomain.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "yourfreehosting.net": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "yourjavascript.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "yourspecialtee.com": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "yoursupport.biz": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
   "yourtrap.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "yovip.net": {
     "score": 65,
@@ -10459,6 +13199,10 @@
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "zaantek.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "zabc.net": {
     "score": 65,
     "source": "HaGeZi-Hoster"
@@ -10473,13 +13217,21 @@
   },
   "zanity.net": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "zapier.app": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
+  "zapto.live": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "zapto.xyz": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+  },
+  "ze.am": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
@@ -10495,7 +13247,19 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "zicp.fun": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
+  "zicp.net": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
+  },
   "ziddu.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "zippyshare.com": {
     "score": 65,
     "source": "HaGeZi-Hoster"
   },
@@ -10503,9 +13267,21 @@
     "score": 60,
     "source": "HaGeZi-DynDNS"
   },
+  "zohosites.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "zone.id": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
   "zoneedit.com": {
     "score": 60,
     "source": "HaGeZi-DynDNS"
+  },
+  "zoomshare.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
   },
   "zsh.jp": {
     "score": 60,
@@ -10533,14 +13309,26 @@
   },
   "zyns.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
+  },
+  "zyrosite.com": {
+    "score": 65,
+    "source": "HaGeZi-Hoster"
+  },
+  "zz.am": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   },
   "zzux.com": {
     "score": 60,
-    "source": "HaGeZi-DynDNS+Kees-Suspicious"
+    "source": "HaGeZi-DynDNS"
   },
   "zzz.com.ua": {
     "score": 65,
     "source": "HaGeZi-Hoster"
+  },
+  "zzzz.io": {
+    "score": 60,
+    "source": "HaGeZi-DynDNS"
   }
 }

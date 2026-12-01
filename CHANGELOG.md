@@ -2,6 +2,19 @@
 
 Short, per-release summary of what changed. The full technical account is CHANGELOG_HISTORY.md.
 
+## 3.6.1
+- **Trusted domains and "Trust AI downloads" now always take effect on the very next download.** DownloadSentinel
+  kept its own copy of these settings, refilled in the background; a download could be checked against an
+  outdated copy (for example when it woke DownloadSentinel up). Each download now reads the saved settings directly.
+- **Fixed: a file from a trusted site still got a warning when the site serves it from another address.** A trusted
+  domain now also covers files its pages offer from another address (SharePoint/OneDrive zips from a regional file
+  host, an AI chat's files from its own file host). The file's own address is still checked first. 3P Matrix has
+  done this since 4.5.5; DownloadSentinel had missed it.
+- **New warning sign: a site name starting with "www-"** (like www-featherwallet.com, a fake wallet found on
+  URLhaus) — it imitates the "www." of the real site. Google Translate's page proxy is not counted. From 3P Matrix 5.1.3.
+- **Built-in lists refreshed** to the same snapshots as 3P Matrix 5.1.11 (28 November 2026): risky-hosting table,
+  Public Suffix List, hosting-platform list and popular-sites list. Both extensions again carry identical list data.
+
 ## 3.6.0
 - **Built-in lists refreshed** (minor release; the same snapshots 3P Matrix 5.0 ships, so both extensions again
   carry identical list data): Public Suffix List and hosting-platform list (Public Suffix List of 2026-11-06), and

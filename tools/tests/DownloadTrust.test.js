@@ -74,3 +74,30 @@ describe("DownloadTrust.isTrustedDomain — v3.3.0 item 27/26, referrer fallback
         assert.equal(DownloadTrust.isTrustedDomain("https://claude.ai/file.pdf", undefined), false);
     });
 });
+
+describe("DownloadTrust.isTrustedByFileOrPage — v3.6.1, from 3P Matrix 4.5.5 (page it came from counts)", () => {
+    const FILE_ELSEWHERE = "https://eu-files.svc.ms/download/folder.zip";       // file served from another address
+    const TRUSTED_PAGE   = "https://my-team.sharepoint.com/sites/x/Shared%20Documents";
+    const UNTRUSTED_PAGE = "https://untrusted.example/page";
+    const TRUSTED_FILE   = "https://claude.ai/f.zip";                            // file host itself on the list
+
+    test("a file from another address on a trusted page is trusted", () => {
+        assert.equal(DownloadTrust.isTrustedDomain(FILE_ELSEWHERE, DOMAINS, TRUSTED_PAGE), false);   // file host alone: no
+        assert.equal(DownloadTrust.isTrustedByFileOrPage(FILE_ELSEWHERE, DOMAINS, TRUSTED_PAGE), true);
+    });
+    test("an untrusted page does not make the file trusted", () => {
+        assert.equal(DownloadTrust.isTrustedByFileOrPage(FILE_ELSEWHERE, DOMAINS, UNTRUSTED_PAGE), false);
+    });
+    test("a trusted file host stays trusted on any page, and without a page", () => {
+        assert.equal(DownloadTrust.isTrustedByFileOrPage(TRUSTED_FILE, DOMAINS, UNTRUSTED_PAGE), true);
+        assert.equal(DownloadTrust.isTrustedByFileOrPage(TRUSTED_FILE, DOMAINS), true);
+    });
+    test("no page: falls back to the file-host rule only", () => {
+        assert.equal(DownloadTrust.isTrustedByFileOrPage(FILE_ELSEWHERE, DOMAINS), false);
+        assert.equal(DownloadTrust.isTrustedByFileOrPage(FILE_ELSEWHERE, DOMAINS, null), false);
+    });
+    test("an empty/missing trusted list trusts nothing and never throws", () => {
+        assert.equal(DownloadTrust.isTrustedByFileOrPage(FILE_ELSEWHERE, [], TRUSTED_PAGE), false);
+        assert.equal(DownloadTrust.isTrustedByFileOrPage(FILE_ELSEWHERE, null, TRUSTED_PAGE), false);
+    });
+});

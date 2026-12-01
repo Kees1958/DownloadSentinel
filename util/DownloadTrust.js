@@ -8,9 +8,10 @@
  * unit-tested without a chrome.* mock). v3.3.0 (3P Matrix alignment item 26
  * — test coverage for items 22/27's blob:/data: page-made-download fixes).
  *
- * No shared state — background.js owns the mutable "what domains are
- * currently trusted" list (runtimeCustomDomains / runtimeTrustAiDownloads)
- * and passes it in as `doNotCheckDomains` each call.
+ * No shared state — the caller passes the effective trusted list in as
+ * `doNotCheckDomains` each call, built from its current settings
+ * (DownloadSentinel: background.js getAllDoNotCheckDomains(settings), v3.6.1;
+ * 3P Matrix: core/download-settings.js trustedDownloadDomains(state)).
  */
 import { UrlUtils } from "./UrlUtils.js";
 
@@ -46,4 +47,15 @@ function isTrustedDomain(url, doNotCheckDomains, referrerUrl = null) {
     );
 }
 
-export const DownloadTrust = { isPageMadeDownload, isTrustedDomain, PAGE_MADE_URL_RE };
+// v3.6.1 (from 3P Matrix 4.5.5, shared since DS 3.6.1 / 3P Matrix 5.1.11) — the PAGE the download came from
+// counts too: a file on a trusted page is trusted even when it is served from another address (SharePoint/
+// OneDrive zips from a regional *.svc.ms host; an AI chat's files from its own file host). File host first
+// (with item 27's fallback), then the page. One function for both extensions (C21): DownloadSentinel always
+// applies it; 3P Matrix only at its levels 1–3 (it never widens trust at 4–5) and calls isTrustedDomain()
+// alone there.
+function isTrustedByFileOrPage(url, doNotCheckDomains, referrerUrl = null) {
+    if (isTrustedDomain(url, doNotCheckDomains, referrerUrl)) return true;
+    return !!referrerUrl && isTrustedDomain(referrerUrl, doNotCheckDomains);
+}
+
+export const DownloadTrust = { isPageMadeDownload, isTrustedDomain, isTrustedByFileOrPage, PAGE_MADE_URL_RE };

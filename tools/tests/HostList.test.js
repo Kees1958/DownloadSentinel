@@ -64,9 +64,11 @@ describe("HostList.lookup", () => {
     });
 
     test("an entry matched by more than one source list combines its source tags", () => {
-        // 000webhostapp.com appears in both HaGeZi-Hoster and Kees-Suspicious
-        // raw lists — the merged entry should record both.
-        const r = HostList.lookup("000webhostapp.com");
+        // A domain in both the HaGeZi-Hoster and Kees-Suspicious raw lists — the merged entry should record both.
+        // v3.6.1: was 000webhostapp.com, dropped by HaGeZi after that host shut down; a list refresh can drop
+        // any fixture — pick another domain from both lists then (tools/lists-raw/).
+        const IN_BOTH_LISTS = "tiiny.host";        // not one RiskyHostingSites already covers (those are excluded)
+        const r = HostList.lookup(IN_BOTH_LISTS);
         assert.ok(r);
         assert.ok(r.source.includes("HaGeZi-Hoster"));
         assert.ok(r.source.includes("Kees-Suspicious"));

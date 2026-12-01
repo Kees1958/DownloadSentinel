@@ -5,6 +5,44 @@ The brief user-facing summary is CHANGELOG.md.
 
 ---
 
+## 3.6.1 — page-trust rule and "www-" signal from 3P Matrix; lists = 3P Matrix 5.1.11 (2026-11-28)
+
+Source worked from: DownloadSentinel 3.6.0 (GitHub, Kees1958/DownloadSentinel) and 3P Matrix 5.1.11 (local, 5.1.10
+on GitHub). Trigger: a user report — DS warned on zips downloaded from claude.ai — and the request to check whether DS
+missed a 3PM download-protection update. Full comparison of DS's download code with 3PM's.
+
+- **Missed port (3PM 4.5.5): the page a download came from counts as trusted.** DS matched only the file's own host
+  (the page only when the file has no host — item 27). A trusted page whose files are served from another address
+  (SharePoint's *.svc.ms; an AI chat's file host) was still checked. 3.6.0's gap review covered 3PM 5.0.4 → 5.0.8 only;
+  4.5.5 predates that window and had never been ported. Now `DownloadTrust.isTrustedByFileOrPage()` — a pure function
+  in the shared util, so both extensions run the same code (C21) and it is unit-tested here
+  (`tests/DownloadTrust.test.js`, 5 new cases). `background.js isTrustedDomain()` uses it on both check paths
+  (onCreated, late entry). DS has no levels, so it always applies; 3PM applies it at levels 1–3 only. Options text says so.
+  Not changed: "Trust AI downloads" stays opt-in (off), as in 3.3.0; 3PM still does not offer that category.
+- **Trusted list read per check, no in-memory copy (user report: "Trust AI downloads" on, still a window for a
+  `blob:https://claude.ai/…` zip).** Verified: the shared trust function trusts that exact address with the AI list
+  (`claude.ai`), so the decision depends only on what list `background.js` passes in. That list came from
+  `runtimeCustomDomains` / `runtimeTrustAiDownloads`, a second copy of two settings refilled asynchronously
+  (module load, onStartup/onInstalled, SETTINGS_UPDATED) — never read from the Settings both download handlers had
+  just loaded. A copy that can lag behind storage is a C13/B3 state hazard; 3P Matrix reads its list from state per
+  check. Now `getAllDoNotCheckDomains(settings)` builds it from the handler's own `settings`; both copies are gone;
+  the former loader keeps only the icon (`applyIconFromSettings`). Not proven to be THE cause of the report: the
+  options page also stores the tick only on "Save all settings" — asked the user to confirm it was saved.
+- **Missed port (3PM 5.1.3): `SketchyUrlCheck` check 7, registered domain starting with "www-"** (+90, Google
+  Translate's `*.translate.goog` exempt). File now identical to 3PM's; 3 new cases in `tests/SketchyUrlCheck.test.js`.
+- **Lists:** 3PM 5.1.11's raw snapshots (`tools/lists-raw/`) copied in and rebuilt with DS's own tools (no fetch, so
+  both are built from identical files); CrUX re-fetched (same 202610 month) — the top-sites filter must be rebuilt
+  after the PSL, since domains are derived with the extension's own PSL (DS: 80140 → 80359, now = 3PM). Every
+  `*.default.js` payload compared after the rebuild: identical to 3PM's. IANA RDAP unchanged (data.iana.org
+  unreachable from the build sandbox; 2026-10-22 snapshot, same as 3PM).
+- **Other direction (3PM took from DS):** 3.6.0's "no address in logs" line in `BrowserProtection.js` and two
+  corrected comments (`DnsThreatProtection.js`, `ScoringEngineV2.js`). Shared `protection/` and `util/` code is now
+  identical in both repos (comments aside: the 3P Matrix header notes in the list wrappers are on purpose).
+
+**tools 3.6.1:** tests above (DownloadTrust, SketchyUrlCheck); lists-raw snapshots refreshed.
+
+---
+
 ## 3.6.0 — repository in the uBlock Dynamic / 3P Matrix layout; 3P Matrix 5.0.5–5.0.8 reviewed; lists refreshed; page CSP, message gate, log hygiene, release check (2026-11-23)
 
 Source worked from: DownloadSentinel 3.5.6 (DOCS/EXTENSION/TOOLS zips, identical to the ones in the GitHub repo)

@@ -26,7 +26,7 @@ import { MessageGate } from "./util/MessageGate.js"; // v3.6.0 — router sender
 //   MSG.GET_PENDING_CHECK   — return pendingChecks record for downloadId
 //   MSG.DISMISS_CHECK       — clean up a completed check
 //   MSG.EXTENSION_TOGGLE    — update extension icon
-//   MSG.SETTINGS_UPDATED    — reload custom domains
+//   MSG.SETTINGS_UPDATED    — re-apply the toolbar icon (v3.6.1: trusted domains are read per check)
 //   MSG.SUBMIT_URL_TO_VT    — submit URL for fresh VT analysis and poll
 //
 // STATE OVERVIEW — for troubleshooting service worker restarts and races
@@ -49,8 +49,8 @@ import { MessageGate } from "./util/MessageGate.js"; // v3.6.0 — router sender
 //                                    record it will be treated as a new check.
 //                                    Safe: worst case user sees warning a few
 //                                    seconds later than optimal.
-//   - runtimeCustomDomains (let)  → reloaded from chrome.storage.local on every
-//                                    SW startup via loadCustomDomains().
+//   (v3.6.1: no in-memory copy of the trusted domains any more — each download check reads them from the
+//    Settings it has just loaded, like 3P Matrix reads its state; see getAllDoNotCheckDomains().)
 //
 // STATEFUL — PERSISTED (chrome.storage):
 //   - chrome.storage.local["Settings"]
@@ -114,17 +114,6 @@ import { MessageGate } from "./util/MessageGate.js"; // v3.6.0 — router sender
 // in AppConstants.js, shared with OptionsPage.js so the UI always reflects reality.
 const BUILTIN_DO_NOT_CHECK_DOMAINS = APP.BUILTIN_DO_NOT_CHECK_DOMAINS;
 
-let runtimeCustomDomains = [];
-// NOTE: runtimeCustomDomains is reloaded on onStartup, onInstalled, AND at
-// module load. The module-load call handles the case where the SW wakes via
-// an alarm without firing either startup event.
-
-// v3.3.0 (3P Matrix alignment item 25) — "Trust AI downloads" opt-in
-// category (Settings.js's trustAiDownloads). Reloaded alongside
-// runtimeCustomDomains in loadCustomDomains() below — same lifecycle, same
-// reason (SW restarts routinely under MV3; nothing here is persisted
-// in-memory across one).
-let runtimeTrustAiDownloads = false;
 
 // ── pendingChecks ─────────────────────────────────────────────────────────────
 // Keyed by downloadId. Holds the async check results while the download runs.
@@ -219,12 +208,17 @@ function releaseWithoutWarning(downloadId, reason) {
     BrowserProtection.abandonPendingRequests(downloadId, reason);
 }
 
-function getAllDoNotCheckDomains() {
+// v3.6.1 — built from the Settings the calling download check has just read (single source of truth). Until 3.6.0
+// this used an in-memory copy (runtimeCustomDomains / runtimeTrustAiDownloads) refilled asynchronously at start-up
+// and on SETTINGS_UPDATED — a second copy of the setting that could lag behind storage (e.g. a download waking the
+// service worker before the refill answered). 3P Matrix reads its trusted list from its state on every check too.
+function getAllDoNotCheckDomains(settings) {
     // v3.3.0 (item 25) — AI_DOWNLOAD_DOMAINS only joins the effective
     // trusted set when the user has opted in via trustAiDownloads; unlike
     // the built-in app-store domains, these are not trusted unconditionally.
-    const aiDomains = runtimeTrustAiDownloads ? APP.AI_DOWNLOAD_DOMAINS : [];
-    return [...BUILTIN_DO_NOT_CHECK_DOMAINS, ...aiDomains, ...runtimeCustomDomains];
+    const aiDomains = settings?.trustAiDownloads ? APP.AI_DOWNLOAD_DOMAINS : [];
+    const custom = Array.isArray(settings?.customDomains) ? settings.customDomains : [];
+    return [...BUILTIN_DO_NOT_CHECK_DOMAINS, ...aiDomains, ...custom];
 }
 
 // v3.5.4 — the ONE entry point to host reputation (all three call sites:
@@ -268,8 +262,11 @@ function computeCombinedScore(record) {
 // functions in util/DownloadTrust.js (unit-tested there without a chrome.*
 // mock); these two thin wrappers just supply this module's own mutable
 // trusted-domain list so every call site below reads exactly as before.
-function isTrustedDomain(url, referrerUrl = null) {
-    return DownloadTrust.isTrustedDomain(url, getAllDoNotCheckDomains(), referrerUrl);
+// v3.6.1 (from 3P Matrix 4.5.5, missed until now) — the page the download came from counts too
+// (DownloadTrust.isTrustedByFileOrPage, shared with 3P Matrix — see its comment). Both check paths (onCreated,
+// late entry) use this one wrapper, so none can drift.
+function isTrustedDomain(url, referrerUrl, settings) {
+    return DownloadTrust.isTrustedByFileOrPage(url, getAllDoNotCheckDomains(settings), referrerUrl);
 }
 function isPageMadeDownload(url) {
     return DownloadTrust.isPageMadeDownload(url);
@@ -288,11 +285,10 @@ function setExtensionIcon(enabled) {
     }).catch(err => console.warn("[DS] setIcon failed:", err?.message));
 }
 
-function loadCustomDomains() {
+// v3.6.1: the trusted domains are no longer cached here (see getAllDoNotCheckDomains()); what is left is the
+// toolbar icon, which follows the on/off setting. (Renamed from the former domain-loading function.)
+function applyIconFromSettings() {
     Settings.get(settings => {
-        runtimeCustomDomains = Array.isArray(settings.customDomains)
-            ? settings.customDomains : [];
-        runtimeTrustAiDownloads = !!settings.trustAiDownloads; // v3.3.0 (item 25)
         setExtensionIcon(settings.extensionEnabled !== false);
     });
 }
@@ -432,10 +428,10 @@ function maybeShowVtKeyPrompt() {
 // ── Startup ───────────────────────────────────────────────────────────────────
 
 QuietLog.init(); // v3.5.2 — restore the quiet-download badge after a service-worker restart
-chrome.runtime.onStartup.addListener(loadCustomDomains);
-chrome.runtime.onInstalled.addListener(loadCustomDomains);
+chrome.runtime.onStartup.addListener(applyIconFromSettings);
+chrome.runtime.onInstalled.addListener(applyIconFromSettings);
 chrome.runtime.onStartup.addListener(maybeShowVtKeyPrompt); // real browser start only — a plain SW restart or install does not re-nudge
-loadCustomDomains();
+applyIconFromSettings();
 
 // ── Sweep stale entries ───────────────────────────────────────────────────────
 
@@ -477,7 +473,7 @@ chrome.downloads.onCreated.addListener(async downloadItem => {
 
     const url = downloadItem.finalUrl || downloadItem.url || "";
     if (!url) return;
-    if (isTrustedDomain(url, downloadItem.referrer)) return;
+    if (isTrustedDomain(url, downloadItem.referrer, settings)) return;
 
     const classified = FilenameAnalysis.classifyDownload(url, downloadItem.url || "", downloadItem.filename || "", downloadItem.mime);
     if (!classified) return;
@@ -603,7 +599,7 @@ chrome.downloads.onChanged.addListener(async delta => {
         if (!downloadItem) return;
 
         const url = downloadItem.finalUrl || downloadItem.url || "";
-        if (!url || isTrustedDomain(url, downloadItem.referrer)) return;
+        if (!url || isTrustedDomain(url, downloadItem.referrer, settings)) return;
 
         const confirmedFilename = downloadItem.filename || "";
         const classified = FilenameAnalysis.classifyDownload(url, downloadItem.url || "", confirmedFilename, downloadItem.mime);
@@ -999,7 +995,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
             return true;
 
         case MSG.SETTINGS_UPDATED:
-            loadCustomDomains();
+            applyIconFromSettings();
             return true;
 
         case MSG.SUBMIT_URL_TO_VT: {

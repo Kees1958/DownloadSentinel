@@ -15,6 +15,6 @@
  * Precompiled format (v3.5.5, = 3P Matrix 4.5.4): the data is ONE JSON string, parsed by
  * util/RdapCctlds.js on its first lookup (util/LazyJson.js) — never at service-worker start.
  *
- * Generated: 2026-11-06T08:40:55.286Z
+ * Generated: 2026-11-28T11:05:28.622Z
  */
 export const RdapCctldsDefaultJson = "[\"ad\",\"ai\",\"ar\",\"as\",\"au\",\"bh\",\"bm\",\"br\",\"ca\",\"cc\",\"cm\",\"cr\",\"cv\",\"cx\",\"cz\",\"ec\",\"fi\",\"fj\",\"fm\",\"fo\",\"fr\",\"gd\",\"gs\",\"gy\",\"hn\",\"ht\",\"id\",\"in\",\"is\",\"ke\",\"kg\",\"kr\",\"ky\",\"lb\",\"ly\",\"mg\",\"ml\",\"ms\",\"mu\",\"na\",\"nf\",\"ng\",\"nl\",\"no\",\"pg\",\"pl\",\"pm\",\"pn\",\"pw\",\"re\",\"rw\",\"sc\",\"sd\",\"sg\",\"si\",\"sn\",\"sr\",\"ss\",\"tf\",\"th\",\"to\",\"tv\",\"tw\",\"tz\",\"ua\",\"uk\",\"uz\",\"vg\",\"vi\",\"wf\",\"ye\",\"yt\",\"zm\"]";

@@ -15,6 +15,6 @@
  * Precompiled format (v3.5.5, = 3P Matrix 4.5.4): the data is ONE JSON string, parsed by
  * util/GovSuffixes.js on its first lookup (util/LazyJson.js) — never at service-worker start.
  *
- * Generated: 2026-11-06T08:40:55.284Z
+ * Generated: 2026-11-28T11:05:28.621Z
  */
 export const GovSuffixesDefaultJson = "[\"gob.mx\",\"gov.br\",\"gov.gr\",\"gov.kr\",\"gov.pl\",\"gov.uk\"]";
