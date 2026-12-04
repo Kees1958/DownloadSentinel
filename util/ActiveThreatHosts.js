@@ -31,6 +31,11 @@
  * family (RiskyHosting — present for nearly every one of these hosts) is
  * there; the floor cannot be swallowed that way.
  *
+ * The host table itself (hosts, shapes, the delivery-extension gate, the matcher and the label) is the SHARED
+ * util/ActiveThreatHostList.js — copied from Shared_Extension_Utilities (data/active-threat-hosts.js) by
+ * tools/sync-shared-lists.mjs, never edited here (2026-12-04: was an own copy of the same 8 entries). This module
+ * keeps only DownloadSentinel's floor logic.
+ *
  * DownloadSentinel-only module (like Settings.js / QuietLog.js): NOT part of
  * the util/ + protection/ files 3P Matrix vendors as lib/downloadsentinel/,
  * which therefore stay byte-identical. Short-lived by design — review and
@@ -47,6 +52,7 @@
  * Pure: no chrome.*, no state — unit-tested in tools/tests/ActiveThreatHosts.test.js.
  */
 import { ScoringEngineV2 } from "../protection/ScoringEngineV2.js";
+import { RISKY_DELIVERY_EXT_RE, matchActiveThreatDelivery } from "./ActiveThreatHostList.js";   // shared table (copied)
 
 // ── Settings (one place) ─────────────────────────────────────────────────────
 const CONFIG = Object.freeze({
@@ -67,35 +73,8 @@ const CONFIG = Object.freeze({
     HTTP_PROTOCOLS: Object.freeze(["http:", "https:"]),
 });
 
-// Archive/executable extensions — the delivery vehicle of a payload, as
-// opposed to the source/content files (.js, .css, .json, .md, .png, …) these
-// hosts serve constantly and harmlessly. Case-insensitive, end of path.
-const RISKY_DELIVERY_EXT_RE = /\.(zip|rar|7z|tar|tgz|gz|exe|msi|bat|cmd|scr|jar|apk|dmg|pkg|iso|ps1|vbs|dll|sys)$/i;
-
-const DOWNLOAD_ZIP_NOTE = "When you pressed the “Download ZIP” button on GitHub, it might be a false alarm.";
-
-// Exact host match, lowercase. `shapes` = ADDITIONAL requirement on top of the
-// extension gate, only for hosts that also serve a normal browsing UI.
-const ACTIVE_THREAT_HOSTS = Object.freeze([
-    Object.freeze({ host: "raw.githubusercontent.com" }),
-    Object.freeze({ host: "release-assets.githubusercontent.com" }),
-    Object.freeze({ host: "codeload.github.com" }),
-    Object.freeze({ host: "objects.githubusercontent.com" }),
-    Object.freeze({ host: "media.githubusercontent.com" }),
-    Object.freeze({
-        host: "github.com",
-        shapes: Object.freeze([
-            Object.freeze({ pattern: /\/releases\/download\// }),
-            Object.freeze({ pattern: /\/raw\// }),
-            Object.freeze({ pattern: /\/archive\/refs\/heads\//, note: DOWNLOAD_ZIP_NOTE }),
-        ]),
-    }),
-    Object.freeze({ host: "gitlab.com", shapes: Object.freeze([Object.freeze({ pattern: /\/-\/raw\// })]) }),
-]);
-
-const HOST_MAP = new Map(ACTIVE_THREAT_HOSTS.map(e => [e.host, e]));
-
-// Label of the hit — one template (the user sees the actual extension and host).
+// Label of the hit — one template (the user sees the actual extension and host); the same words as the shared
+// activeThreatLabel(), which takes the path instead of the extension.
 const hitLabel = (ext, host) => `Currently used to deliver malware as a .${ext} file (${host})`;
 
 // The count + verdict label is rebuilt with ScoringEngineV2.heuristicLabel() — the
@@ -115,18 +94,12 @@ function parseHttpUrl(url) {
 }
 
 /**
- * @param {string} host      - lowercase hostname
+ * @param {string} host      - hostname (any case)
  * @param {string} pathname  - URL path
  * @returns {null | { note: string|null }}
  */
 function match(host, pathname) {
-    const entry = HOST_MAP.get(String(host || "").toLowerCase());
-    if (!entry) return null;
-    const path = pathname || "";
-    if (!RISKY_DELIVERY_EXT_RE.test(path)) return null;
-    if (!entry.shapes) return { note: null };                 // CDN-only host: extension is the gate
-    const shape = entry.shapes.find(s => s.pattern.test(path));
-    return shape ? { note: shape.note || null } : null;
+    return matchActiveThreatDelivery(String(host || "").toLowerCase(), pathname || "");   // shared gates (C21)
 }
 
 const isCountedNegative = e => e && e.score < 0 && !e.explained;

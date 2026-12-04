@@ -28,7 +28,7 @@ describe("HostList.lookup", () => {
     test("matches a subdomain of a multi-label listed entry (suffix walk)", () => {
         // "dyn.addr.tools" is itself 3 labels — a plain "last two labels"
         // lookup would miss "www.dyn.addr.tools" entirely (this was a real
-        // bug caught while building this module — see tools/update-lists.mjs
+        // bug caught while building this module — see Shared_Extension_Utilities tools/rebuild-host-list.mjs
         // lookup()'s header comment).
         const r = HostList.lookup("www.dyn.addr.tools");
         assert.ok(r);
@@ -66,7 +66,7 @@ describe("HostList.lookup", () => {
     test("an entry matched by more than one source list combines its source tags", () => {
         // A domain in both the HaGeZi-Hoster and Kees-Suspicious raw lists — the merged entry should record both.
         // v3.6.1: was 000webhostapp.com, dropped by HaGeZi after that host shut down; a list refresh can drop
-        // any fixture — pick another domain from both lists then (tools/lists-raw/).
+        // any fixture — pick another domain from both lists then (Shared_Extension_Utilities sources/raw/).
         const IN_BOTH_LISTS = "tiiny.host";        // not one RiskyHostingSites already covers (those are excluded)
         const r = HostList.lookup(IN_BOTH_LISTS);
         assert.ok(r);
@@ -82,9 +82,9 @@ describe("HostList.lookup", () => {
 
     test("entry count is in the expected range (sanity check against generator drift)", () => {
         // Loose bounds, not an exact pin — the raw lists are refreshed by
-        // tools/update-lists.mjs and will drift slightly release to release.
+        // Shared_Extension_Utilities tools/rebuild-host-list.mjs and will drift slightly release to release.
         assert.ok(HostList._ENTRY_COUNT > 2000 && HostList._ENTRY_COUNT < 3500,
             `HostList._ENTRY_COUNT (${HostList._ENTRY_COUNT}) is outside the expected range — ` +
-            `re-run tools/update-lists.mjs and confirm the raw source lists are intact`);
+            `re-run Shared_Extension_Utilities tools/rebuild-host-list.mjs and confirm the raw source lists are intact`);
     });
 });

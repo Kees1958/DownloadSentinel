@@ -27,7 +27,7 @@ const TOOLS_MARKER_FILE = "package.json";                      // marks TOOLS_RO
 // Folders that are never extension code: this package, and build/test/VCS artefacts anywhere in the tree.
 export const NON_EXTENSION_DIR_NAMES = Object.freeze(new Set([TOOLS_DIR_NAME, "node_modules", ".git", "coverage", ".jscpd"]));
 // Repo-root files that are project documents (docs zip), never part of the extension zip.
-export const DOC_FILES = Object.freeze(["CHANGELOG.md", "CHANGELOG_HISTORY.md", "README.md", "privacy.md", "LICENSE"]);
+export const DOC_FILES = Object.freeze(["CHANGELOG.md", "CHANGELOG_HISTORY.md", "README.md", "privacy.md", "LICENSE", "PRINCIPLES.md"]);
 // Repo-root files that belong to neither zip (version control housekeeping).
 export const REPO_ONLY_FILES = Object.freeze([".gitignore", ".gitattributes"]);
 

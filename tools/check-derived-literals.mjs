@@ -31,12 +31,12 @@ import path from "node:path";
 import { repoPaths } from "./repoPaths.mjs";
 
 const { EXT_ROOT } = repoPaths(import.meta.url);
-const DATA_DIR = path.join(EXT_ROOT, "data");
+const LIST_EXPORT_RE = /export const \w+DefaultJson = (".*");\s*$/m;   // the one JSON string of a list module
 const UTIL_DIR = path.join(EXT_ROOT, "util");
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CONFIG — the exact-count phrase pattern and per-module counters, in one
-// place. COUNTERS mirrors tools/gen-data-defaults.mjs's CUSTOM_COUNTERS: most
+// place. COUNTERS mirrors Shared_Extension_Utilities list-modules.mjs CUSTOM_COUNTERS: most
 // modules are a flat array/object (length/key-count); the two with a
 // non-flat JSON shape get their own counter.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -59,11 +59,14 @@ function moduleNames() {
     return readdirSync(UTIL_DIR)
         .filter((f) => f.endsWith(".js") && !f.endsWith(".default.js"))
         .map((f) => f.slice(0, -3))
-        .filter((name) => existsSync(path.join(DATA_DIR, `${name}.json`)));
+        .filter((name) => existsSync(path.join(UTIL_DIR, `${name}.default.js`)));
 }
 
 function liveCount(name) {
-    const parsed = JSON.parse(readFileSync(path.join(DATA_DIR, `${name}.json`), "utf8"));
+    // 2026-12-04: the data is the copied util/<Name>.default.js (Shared_Extension_Utilities); data/*.json are gone.
+    const m = LIST_EXPORT_RE.exec(readFileSync(path.join(UTIL_DIR, `${name}.default.js`), "utf8"));
+    if (!m) throw new Error(`util/${name}.default.js is not in the list-module format`);
+    const parsed = JSON.parse(JSON.parse(m[1]));
     return (COUNTERS[name] || DEFAULT_COUNTER)(parsed);
 }
 
@@ -100,7 +103,7 @@ function main() {
 
     console.log(`${allFindings.length} stale count(s) found — review by hand:\n`);
     for (const f of allFindings) {
-        console.log(`  util/${f.name}.js:${f.lineNo} — says "${f.text}" but data/${f.name}.json currently has ${f.actual}`);
+        console.log(`  util/${f.name}.js:${f.lineNo} — says "${f.text}" but util/${f.name}.default.js currently has ${f.actual}`);
     }
 }
 

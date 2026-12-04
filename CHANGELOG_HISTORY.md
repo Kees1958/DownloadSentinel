@@ -5,6 +5,24 @@ The brief user-facing summary is CHANGELOG.md.
 
 ---
 
+## Next version — data lists from Shared_Extension_Utilities; one release zip (not released yet)
+
+- **Removed** (moved to Shared_Extension_Utilities, built there from 3P Matrix's tools): `data/*.json` (11 list sources),
+  `tools/update-lists.mjs`, `gen-data-defaults.mjs`, `build-top-sites-filter.mjs`, `update-psl.mjs`, `update-domain-age-lists.mjs`,
+  `gen-brands-data.mjs`, `source-snapshots.mjs`, `check-list-freshness.mjs`, `data-sources.json`, `lists-raw/`,
+  `tests/SourceSnapshots.test.js`. Before deleting, DS's builders were compared with 3P Matrix's: the same sources, scores and
+  merge; the one DS-only guard (refuse a `!` exception rule in the PSL PRIVATE section) was ported to the shared
+  `update-domain-age-lists.mjs`.
+- **New:** `tools/sync-shared-lists.mjs` (shared master copy) + `tools/shared-lists.json`: the 11 `util/*.default.js` lists and
+  `util/ActiveThreatHostList.js` (= shared `data/active-threat-hosts.js`), lists 2026.12.04, commit 442f879. complete-check
+  step 12 is now this hard gate (hash per file, every copy used, owner review per major) instead of the soft freshness advisory.
+- `util/ActiveThreatHosts.js` imports `RISKY_DELIVERY_EXT_RE` + `matchActiveThreatDelivery` from the shared table; its own copy of the
+  8 hosts/shapes and its matcher are gone (it lower-cases the host before the shared matcher; floor logic unchanged).
+- `tests/LazyLists.test.js` and `tools/check-derived-literals.mjs` read the shipped data from the `util/*.default.js` text.
+- `tools/package-release.mjs --zip` writes ONE zip, `downloadsentinel-<version>-extension.zip`, with a `DownloadSentinel/` folder
+  (owner 2026-12-04, FAMILY_RULES.md); the DOCS and TOOLS zips are gone. PRINCIPLES.md added (a doc, DOC_FILES).
+- Checks: `npm run check` passes (598 → 594 unit tests: SourceSnapshots removed; same warnings as 3.6.1; fp-sweep unchanged).
+
 ## 3.6.2 — light theme and an Appearance choice (2026-12-03)
 
 Source worked from: DownloadSentinel 3.6.1 (GitHub). Trigger: owner request 2026-12-03 — Download Sentinel and Safe

@@ -4,15 +4,15 @@
 // tools/package-release.mjs
 //
 // v3.6.0 (from 3P Matrix 5.0.7: package-release.mjs + check-permission-additions.mjs) — THE declaration of what
-// each of the three release zips holds, the guard that enforces it BEFORE anything is zipped, and the least-
+// the release zip holds (next version: ONE zip, owner 2026-12-04; was three), the guard that enforces it BEFORE anything is zipped, and the least-
 // privilege check on manifest permissions. Since 3.6.0 the repo holds the unpacked source (tools/repoPaths.mjs),
 // so the zips are cut from the repo tree instead of being three sibling folders.
 //
 //   EXTENSION  runtime files only (RUNTIME_EXTENSIONS) — the repo root minus tools/, the project documents
 //              (DOC_FILES) and VCS housekeeping (REPO_ONLY_FILES). No changelog, README or dev config: an edited
 //              non-runtime file inside the package only costs a Chrome Web Store review.
-//   DOCS       the project documents (DOC_FILES), under DOCS/ (same shape as the 3.5.x DOCS zip).
-//   TOOLS      the tools/ package (node_modules and test artefacts excluded), flat (same shape as before).
+//   (docs and tools are not zipped: they are on GitHub only — the guard still checks the docs are complete.)
+//   The zip holds ONE folder, DownloadSentinel/, without the version.
 // Version congruence: manifest.json "version" = tools/package.json "version" = CHANGELOG.md's top "## x.y.z" heading,
 // and CHANGELOG_HISTORY.md has a "## x.y.z" entry.
 // Permissions (C36, least privilege): the manifest may not gain a permission the previous release (release-state.json,
@@ -20,7 +20,7 @@
 //
 // Usage (from tools/):
 //   node package-release.mjs                  guard only (also complete-check step 18)
-//   node package-release.mjs --zip <outDir>   guard, then write the three zips to <outDir> (zip CLI)
+//   node package-release.mjs --zip <outDir>   guard, then write downloadsentinel-<version>-extension.zip to <outDir>
 //   node package-release.mjs --record         guard, then record this release's permissions in release-state.json
 //                                             (run once per published release, after uploading to the CWS)
 // Exit: 0 = as declared · 1 = problem found · 2 = could not run (C38)
@@ -51,12 +51,10 @@ const PERMISSION_KEYS = Object.freeze(["permissions", "host_permissions", "optio
 // Approved permission additions since the recorded release: { "<key>:<value>": "<version> — <reason>" }.
 // Empty = nothing new may appear.
 const APPROVED_ADDITIONS = Object.freeze({});
-const ZIP_NAME = Object.freeze({
-    extension: (v) => `DownloadSentinel-EXTENSION-v${v}.zip`,
-    docs:      (v) => `DownloadSentinel-DOCS-v${v}.zip`,
-    tools:     (v) => `DownloadSentinel-TOOLS-v${v}.zip`,
-});
-const DOCS_ZIP_FOLDER = "DOCS";
+// Owner 2026-12-04 (FAMILY_RULES.md, every extension): ONE release zip, `<name>-<version>-extension.zip`, holding ONE
+// folder WITHOUT the version; docs and tools are on GitHub only, never zipped.
+const ZIP_NAME = (v) => `downloadsentinel-${v}-extension.zip`;
+const ZIP_FOLDER = "DownloadSentinel";
 
 // ── Trees ────────────────────────────────────────────────────────────────────
 function walk(root, dir, skipDir) {
@@ -128,18 +126,20 @@ function zipFiles(outFile, cwd, files) {
 }
 function writeZips(outDir, version) {
     mkdirSync(outDir, { recursive: true });
-    const out = (k) => join(outDir, ZIP_NAME[k](version));
-    zipFiles(out("extension"), EXT_ROOT, extensionFiles());
-    zipFiles(out("tools"), TOOLS_ROOT, toolsFiles());
-    const staging = join(tmpdir(), `ds-docs-${process.pid}`);
-    try {
-        mkdirSync(join(staging, DOCS_ZIP_FOLDER), { recursive: true });
-        for (const f of docsFiles()) writeFileSync(join(staging, DOCS_ZIP_FOLDER, f), readFileSync(join(REPO_ROOT, f)));
-        zipFiles(out("docs"), staging, docsFiles().map((f) => `${DOCS_ZIP_FOLDER}/${f}`));
+    const outFile = join(outDir, ZIP_NAME(version));
+    const staging = join(tmpdir(), `ds-release-${process.pid}`);
+    try {                                                    // guard: the staging folder is released on every path
+        const files = extensionFiles();
+        for (const f of files) {
+            const dest = join(staging, ZIP_FOLDER, f);
+            mkdirSync(join(dest, ".."), { recursive: true });
+            writeFileSync(dest, readFileSync(join(EXT_ROOT, f)));
+        }
+        zipFiles(outFile, staging, files.map((f) => `${ZIP_FOLDER}/${f}`));
     } finally {
         rmSync(staging, { recursive: true, force: true });
     }
-    return Object.keys(ZIP_NAME).map(out);
+    return [outFile];
 }
 function recordRelease(version, manifest) {
     const shippedPermissions = Object.fromEntries(PERMISSION_KEYS.map((k) => [k, [...(manifest[k] || [])].sort()]));

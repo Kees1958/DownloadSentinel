@@ -25,7 +25,7 @@
 // a circular-dependency check (madge), unused-file/export detection (knip),
 // unused-dependency detection (depcheck), a duplicate-code scan (jscpd), a
 // manifest/package.json version-sync check, (v3.2.0, 3P Matrix alignment
-// §5) an external-data-source freshness advisory against data-sources.json,
+// §5) the shared-data-lists gate (sync-shared-lists.mjs --check, owner 2026-12-04),
 // (v3.4.0) a Manifest V3 compliance gate (tools/check-mv3.mjs), and (v3.6.0)
 // the release-contents + permission gate (tools/package-release.mjs).
 //
@@ -445,33 +445,20 @@ function checkVersionSync(manifest, pkg) {
   }
 }
 
-// ── 12. External data-source freshness (3P Matrix alignment §5, v3.2.0) ─────
-// v3.5.5: + a HARD snapshot rule (see below and tools/source-snapshots.mjs). Age: soft check — delegates to tools/check-list-freshness.mjs (see that file's
-// own header), which reads tools/data-sources.json and reports how old each
-// cached external list (HaGeZi, Kees, PSL, CrUX) is. Never fails: a stale
-// third-party list is worth a maintainer's attention, not a release blocker
-// on its own (the data still loads — it's just not the newest available).
+// ── 12. Shared data lists (owner 2026-12-04) ─────────────────────────────────
+// The lists are built in Shared_Extension_Utilities and copied here by tools/sync-shared-lists.mjs (map + record:
+// tools/shared-lists.json). HARD gate: a copied list edited by hand, a copied list nothing uses, or an owner review
+// that is due (reviewOn "major") fails the release. Freshness of the lists themselves is checked where they are built.
 function checkListFreshness() {
-  console.log("\n── 12. External data-source freshness ──");
-  const script = path.join(TOOLS_ROOT, "check-list-freshness.mjs");
-  if (!existsSync(script)) { warn("check-list-freshness.mjs not found — skipping"); return; }
-  // v3.5.5: age stays a soft WARN; a snapshot mismatch (exit 1, "SNAPSHOT MISMATCH") is a hard FAIL, and a check
-  // that could not run fails too (it has not passed — 3P Matrix C38).
-  let out;
+  console.log("\n── 12. Shared data lists ──");
+  const script = path.join(TOOLS_ROOT, "sync-shared-lists.mjs");
+  if (!existsSync(script)) { fail("sync-shared-lists.mjs not found — the shared-lists gate did not run"); return; }
   try {
-    out = execFileSync(process.execPath, [script], { cwd: TOOLS_ROOT, stdio: "pipe" }).toString();
+    const out = execFileSync(process.execPath, [script, "--check"], { cwd: TOOLS_ROOT, stdio: "pipe" }).toString();
+    ok(out.trim().split("\n").pop());
   } catch (e) {
-    const text = `${e.stdout || ""}${e.stderr || ""}`;
-    if (text.includes("SNAPSHOT MISMATCH")) fail(`list built from an older raw snapshot than the one cached:\n${text}`);
-    else fail(`check-list-freshness.mjs did not run: ${e.message}`);
-    return;
+    fail(`shared lists not as copied:\n${e.stdout || ""}${e.stderr || ""}`);
   }
-  if (out.includes("All cached sources are within the freshness window.")) {
-    ok("all registered data sources are within the freshness window");
-  } else {
-    warn(`list-freshness findings (review, not blocking):\n${out}`);
-  }
-  ok("every list was built from the raw snapshot cached now");
 }
 
 // ── 13. Magic-number advisory (3P Matrix alignment §6, v3.2.0) ──────────────

@@ -1,0 +1,60 @@
+{
+  "_about": "What this extension copies from Shared_Extension_Utilities (tools/sync-shared-lists.mjs): path here → path in its lists/. Never edit a copied file; record is written by the sync.",
+  "extensionName": "DownloadSentinel",
+  "files": {
+    "util/Brands.default.js": "util/Brands.default.js",
+    "util/GovSuffixes.default.js": "util/GovSuffixes.default.js",
+    "util/HostList.default.js": "util/HostList.default.js",
+    "util/PlatformSuffixes.default.js": "util/PlatformSuffixes.default.js",
+    "util/PublicSuffixList.default.js": "util/PublicSuffixList.default.js",
+    "util/RdapCctlds.default.js": "util/RdapCctlds.default.js",
+    "util/RiskyHostingSites.default.js": "util/RiskyHostingSites.default.js",
+    "util/SuspiciousDomains.default.js": "util/SuspiciousDomains.default.js",
+    "util/SuspiciousTlds.default.js": "util/SuspiciousTlds.default.js",
+    "util/TopSitesFilter.default.js": "util/TopSitesFilter.default.js",
+    "util/UrlShorteners.default.js": "util/UrlShorteners.default.js",
+    "util/ActiveThreatHostList.js": "data/active-threat-hosts.js"
+  },
+  "record": {
+    "source": "Shared_Extension_Utilities",
+    "version": "2026.12.04",
+    "ref": "442f87907bf9db351097c72f89328c83180fbb0a",
+    "commit": "442f87907bf9db351097c72f89328c83180fbb0a",
+    "from": "https://raw.githubusercontent.com/Kees1958/Shared_Extension_Utilities/442f87907bf9db351097c72f89328c83180fbb0a",
+    "date": "2026-12-04T11:00:59.218Z",
+    "files": {
+      "util/Brands.default.js": "b1cb80e90d044df50a586e6d110665bae6432e8369254cdfab11b5c8d823f7be",
+      "util/GovSuffixes.default.js": "911c0c0c6c3b3905fc9b45c035dadf211f18343340c797a77b6366dfe8ec9003",
+      "util/HostList.default.js": "5c14bd68b967520dfd4567a17a133602610c06514d78902210c64f5763d5f7f7",
+      "util/PlatformSuffixes.default.js": "fc9829fd52bbd514580bddd2ba3fb7dbd599a86c6e75edc6b2b3230fa7d71b9f",
+      "util/PublicSuffixList.default.js": "11176cae2520c2771da0d14029e57c17421612dbc71148741a6892b090976d7e",
+      "util/RdapCctlds.default.js": "c3d42d4dc2d2fb27379c5b11b1bd9493d5b7e8f0a25d3c63913cd921baf5fda2",
+      "util/RiskyHostingSites.default.js": "aca0791dc3fba75a6661fd356bafda12deac6f6e4ee9677f60a53bce57a6b4de",
+      "util/SuspiciousDomains.default.js": "83087e9f5f85fcc22adfafacea09ac1fe0fca35d39724102021f1aa885730f57",
+      "util/SuspiciousTlds.default.js": "787532f1bc53cae9fa73387ca1437c1c4edcd3381b9a451533710290bf20af99",
+      "util/TopSitesFilter.default.js": "52695367050329a7ca155f165e8b94ef661352d37d8f2b2a42e594b9c113d423",
+      "util/UrlShorteners.default.js": "c54b3487223d961b3aa281f0eb53b17e22f5a7ef8424d73453e629be6b3291a6",
+      "util/ActiveThreatHostList.js": "eba8ea6cbbf4b9bdcd78c51838872bd1de52562fab42c748d49bf3ac2d87f857"
+    },
+    "review": {
+      "util/SuspiciousDomains.default.js": {
+        "reviewOn": "major",
+        "reviewedForMajor": {
+          "3P Matrix": 5,
+          "Safe Surfing Sentinel": 2,
+          "DownloadSentinel": 3,
+          "3D Matrix Evolution": 1
+        }
+      },
+      "util/SuspiciousTlds.default.js": {
+        "reviewOn": "major",
+        "reviewedForMajor": {
+          "3P Matrix": 5,
+          "Safe Surfing Sentinel": 2,
+          "DownloadSentinel": 3,
+          "3D Matrix Evolution": 1
+        }
+      }
+    }
+  }
+}

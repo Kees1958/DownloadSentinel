@@ -3,7 +3,8 @@
 // v3.5.5 — precompiled, lazily parsed list modules (ported from 3P Matrix 4.5.4 tools/test-perf-guards.mjs, P4).
 // Every util/<Name>.default.js ships ONE JSON string; util/<Name>.js parses it on its FIRST lookup (util/LazyJson.js),
 // never at service-worker start. Checks: importing all wrappers parses nothing; every wrapper answers like the
-// shipped data (data/<Name>.json, the single source of truth); resetToDefault() releases and the next
+// shipped data (read straight from the util/<Name>.default.js text — 2026-12-04: the data/*.json sources moved to
+// Shared_Extension_Utilities, which builds the lists); resetToDefault() releases and the next
 // lookup rebuilds. node --test runs each file in its own process, so the import count below is this file's alone.
 
 import { test, describe } from "node:test";
@@ -28,8 +29,14 @@ try {
     JSON.parse = nativeParse;
 }
 const importParses = parses;
-const data = Object.fromEntries(LIST_WRAPPERS.map(n =>
-    [n, nativeParse(readFileSync(path.join(EXT_ROOT, "data", `${n}.json`), "utf8"))]));
+// The shipped data, read from each module's TEXT (not imported — the wrappers' own parse stays untouched).
+const LIST_EXPORT_RE = /export const \w+DefaultJson = (".*");\s*$/m;
+function shippedData(n) {
+    const m = LIST_EXPORT_RE.exec(readFileSync(path.join(EXT_ROOT, "util", `${n}.default.js`), "utf8"));
+    if (!m) throw new Error(`util/${n}.default.js is not in the list-module format`);
+    return nativeParse(nativeParse(m[1]));
+}
+const data = Object.fromEntries(LIST_WRAPPERS.map(n => [n, shippedData(n)]));
 
 describe("lazy list modules (v3.5.5)", () => {
     test("importing all list wrappers parses nothing", () => assert.equal(importParses, 0));
@@ -37,7 +44,7 @@ describe("lazy list modules (v3.5.5)", () => {
         for (const n of LIST_WRAPPERS) {
             const mod = await import(pathToFileURL(path.join(EXT_ROOT, "util", `${n}.default.js`)).href);
             assert.equal(typeof mod[`${n}DefaultJson`], "string", n);
-            assert.deepEqual(nativeParse(mod[`${n}DefaultJson`]), data[n], `${n}.default.js equals data/${n}.json`);
+            assert.deepEqual(nativeParse(mod[`${n}DefaultJson`]), data[n], `${n}.default.js: import and text agree`);
         }
     });
     test("wrappers answer from the shipped data", () => {

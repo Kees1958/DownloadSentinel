@@ -2,6 +2,15 @@
 
 Short, per-release summary of what changed. The full technical account is CHANGELOG_HISTORY.md.
 
+## Next version (not released yet — the version number is set when the zip is made)
+- **Data lists now come from Shared_Extension_Utilities** (owner 2026-12-04), the one place where the lists of
+  DownloadSentinel, 3P Matrix, Safe Surfing Sentinel and 3D Matrix are made. Three lists are newer than in 3.6.2:
+  the host-risk list (3,341 domains), the platform suffixes and the Public Suffix List. The list tools and the
+  `data/*.json` sources are gone from this repository; `tools/sync-shared-lists.mjs` copies the finished lists.
+- **The active-threat hosts (GitHub/GitLab malware delivery) are the shared table** — same 8 hosts, no own copy.
+- **One release zip**, `downloadsentinel-<version>-extension.zip`, with one `DownloadSentinel/` folder inside (the
+  folder no longer carries the version). Docs and tools are on GitHub only. Programming principles: `PRINCIPLES.md`.
+
 ## 3.6.2
 - **Light theme.** Every Download Sentinel window (toolbar popup, Options, warning page, VirusTotal key prompt)
   now has a light and a dark look. By default it follows your browser or system setting.
