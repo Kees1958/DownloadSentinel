@@ -994,6 +994,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
             setExtensionIcon(msg.enabled);
             return true;
 
+        case MSG.GET_WORKER_VERSION:
+            // The version THIS service worker started with (pages/common/stale-worker.js compares it with the disk)
+            sendResponse({ workerVersion: chrome.runtime.getManifest().version });
+            return true;
+
         case MSG.SETTINGS_UPDATED:
             applyIconFromSettings();
             return true;

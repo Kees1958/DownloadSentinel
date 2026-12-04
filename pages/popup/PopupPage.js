@@ -12,6 +12,7 @@
 import { MSG } from "../../util/MessageTypes.js";
 import { Settings } from "../../util/Settings.js";
 import { APP } from "../../util/AppConstants.js";
+import { reloadIfWorkerStale } from "../common/stale-worker.js";   // owner 2026-12-04
 import { QuietLog } from "../../util/QuietLog.js"; // v3.5.2 — downloads checked without a warning window
 
 window.SentinelPopup = window.SentinelPopup || (function () {
@@ -187,6 +188,12 @@ window.SentinelPopup = window.SentinelPopup || (function () {
     return { initialize };
 })();
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+    // Owner 2026-12-04: never run with an old service worker — ask its version first; no answer (a worker from before
+    // this guard does not know the message) counts as old
+    let workerVersion;
+    try { workerVersion = (await chrome.runtime.sendMessage({ type: MSG.GET_WORKER_VERSION }))?.workerVersion; }
+    catch { workerVersion = undefined; }
+    if (await reloadIfWorkerStale(workerVersion)) return;   // the extension restarts; the popup closes
     window.SentinelPopup.initialize();
 });

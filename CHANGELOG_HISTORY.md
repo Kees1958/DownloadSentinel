@@ -5,7 +5,13 @@ The brief user-facing summary is CHANGELOG.md.
 
 ---
 
-## Next version — data lists from Shared_Extension_Utilities; one release zip (not released yet)
+## 3.7.0 — data lists from Shared_Extension_Utilities; one release zip; stale-worker guard (2026-12-04)
+
+- **Stale-worker guard (family rule, owner 2026-12-04):** new MSG.GET_WORKER_VERSION (router case: the version the worker
+  started with) and `pages/common/stale-worker.js` (the same file as 3D Matrix's `ui/stale-worker.js`); the popup asks
+  first and reloads the extension when the manifest on disk differs or the worker does not answer.
+- Built on 3.6.2 (light theme, Appearance): the next-version work of 2026-12-04 was replayed onto the 3.6.2 source.
+- **tools 3.7.0:** list builders removed (Shared_Extension_Utilities), `sync-shared-lists.mjs`, one-zip `package-release.mjs`.
 
 - **Removed** (moved to Shared_Extension_Utilities, built there from 3P Matrix's tools): `data/*.json` (11 list sources),
   `tools/update-lists.mjs`, `gen-data-defaults.mjs`, `build-top-sites-filter.mjs`, `update-psl.mjs`, `update-domain-age-lists.mjs`,

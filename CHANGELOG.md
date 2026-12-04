@@ -2,7 +2,9 @@
 
 Short, per-release summary of what changed. The full technical account is CHANGELOG_HISTORY.md.
 
-## Next version (not released yet — the version number is set when the zip is made)
+## 3.7.0
+- **Never runs with an old background worker:** when you replace an unpacked DownloadSentinel folder with a newer
+  version, opening the popup restarts the extension by itself (it used to keep the old code until you pressed reload).
 - **Data lists now come from Shared_Extension_Utilities** (owner 2026-12-04), the one place where the lists of
   DownloadSentinel, 3P Matrix, Safe Surfing Sentinel and 3D Matrix are made. Three lists are newer than in 3.6.2:
   the host-risk list (3,341 domains), the platform suffixes and the Public Suffix List. The list tools and the

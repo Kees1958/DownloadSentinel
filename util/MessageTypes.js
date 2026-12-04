@@ -37,4 +37,8 @@ export const MSG = Object.freeze({
 
     // Background pushes a fresh VT result to the warning page after polling
     VT_RESULT_UPDATE: "VT_RESULT_UPDATE",
+
+    // Owner 2026-12-04 (family rule "never run with an old service worker"): the popup asks the version the service
+    // worker started with and reloads the extension when the manifest on disk differs (pages/common/stale-worker.js).
+    GET_WORKER_VERSION: "GET_WORKER_VERSION",
 });
