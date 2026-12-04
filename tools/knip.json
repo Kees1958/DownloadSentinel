@@ -6,6 +6,7 @@
     "pages/options/OptionsPage.js",
     "pages/warning/WarningPage.js",
     "pages/vtkeyprompt/VtKeyPrompt.js",
+    "pages/common/theme.js",
     "tools/check-mv3.mjs"
   ],
   "project": [

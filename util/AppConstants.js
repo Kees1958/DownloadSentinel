@@ -275,14 +275,22 @@ export const APP = Object.freeze({
     WARNING_TITLE_DEFAULT:
         "Download requires your attention!",
 
-    // ── Default warning window color ("Google Red") ──────────────────────────
+    // ── Default warning window color ─────────────────────────────────────────
     // Single source of truth for the default RGB triplet. Shared between
-    // Settings.js (stored default), OptionsPage.js (color pickers + the
-    // "reset to default when Personalize is unchecked" logic) and any future
-    // consumer — never hardcode 179/38/30 anywhere else.
-    WARNING_COLOR_DEFAULT_R: 179,
-    WARNING_COLOR_DEFAULT_G: 38,
-    WARNING_COLOR_DEFAULT_B: 30,
+    // Settings.js (stored default), OptionsPage.js (color pickers, their hint and
+    // placeholders, the "reset to default when Personalize is unchecked" logic)
+    // and WarningPage.js — never hardcode the values anywhere else.
+    // 3.6.2 (owner 2026-12-03): dark grey, the same in light and dark theme — the
+    // grey of the "off" banner (pages/common/theme.css --banner-off, #6B7280), shared
+    // with Safe Surfing Sentinel. White text on it: 4.83:1. Was "Google Red".
+    WARNING_COLOR_DEFAULT_R: 107,
+    WARNING_COLOR_DEFAULT_G: 114,
+    WARNING_COLOR_DEFAULT_B: 128,
+    WARNING_COLOR_DEFAULT_NAME: "dark grey",
+    // The default before 3.6.2 (Google Red). Used ONLY by the settings migration to
+    // schema 2 (util/Settings.js): a stored colour equal to it was never chosen by
+    // the user, so it moves to the new default.
+    WARNING_COLOR_PREVIOUS_DEFAULT: Object.freeze({ r: 179, g: 38, b: 30 }),
 
     // ── Built-in trusted domains — never checked ──────────────────────────────
     // Only platform-vetted app stores belong here. User-controlled cloud storage

@@ -6,8 +6,8 @@ body, html {
     min-height: 100vh;
     font-family: 'Segoe UI', sans-serif;
     font-size: 14px;
-    background-color: rgb(40, 40, 40);
-    color: rgb(220, 220, 220);
+    background-color: var(--bg);
+    color: var(--text-1);
 }
 
 .prompt-card {
@@ -21,7 +21,7 @@ body, html {
     align-items: center;
     padding: 14px 16px;
     gap: 12px;
-    background-color: rgb(243, 186, 34);
+    background-color: var(--brand-amber);
 }
 
 .logo {
@@ -37,7 +37,7 @@ body, html {
     /* Black on the yellow banner reads far better than white — matches the
        contrast fix applied to the Options/Warning pages' yellow "no key"
        banners. No text-shadow needed at this contrast ratio. */
-    color: rgb(30, 30, 30);
+    color: var(--on-fill-dark);
 }
 
 /* ===== Body ===== */
@@ -48,7 +48,7 @@ body, html {
 .prompt-body p {
     margin: 0 0 12px;
     line-height: 1.55;
-    color: rgb(220, 220, 220);
+    color: var(--text-1);
 }
 
 .dont-show-row {
@@ -57,7 +57,7 @@ body, html {
     gap: 8px;
     margin: 16px 0 18px;
     font-size: 13px;
-    color: rgb(190, 190, 190);
+    color: var(--text-2);
     cursor: pointer;
     user-select: none;
 }
@@ -66,7 +66,7 @@ body, html {
     width: 16px;
     height: 16px;
     cursor: pointer;
-    accent-color: rgb(243, 186, 34);
+    accent-color: var(--brand-amber);
 }
 
 /* ===== Buttons — same palette as OptionsPage.css's .btn family ===== */
@@ -91,5 +91,5 @@ body, html {
 /* Each button sets its own text color against its own background —
    white reads on the gray Ignore button, black reads better on the
    yellow Request button (same contrast fix as the banner title). */
-.btn-ignore  { background-color: rgb(110, 110, 110); color: #fff; }
-.btn-request { background-color: rgb(243, 186, 34); color: rgb(30, 30, 30); }
+.btn-ignore  { background-color: var(--btn-muted); color: var(--on-fill-light); }
+.btn-request { background-color: var(--brand-amber); color: var(--on-fill-dark); }

@@ -13,6 +13,7 @@ after(() => uninstallChromeMock());
 
 const { Storage } = await import("../../util/Storage.js");
 const { Settings } = await import("../../util/Settings.js");
+const { APP } = await import("../../util/AppConstants.js");
 
 describe("Storage", () => {
     test("round-trips a value through set then get", async () => {
@@ -59,11 +60,29 @@ describe("Settings", () => {
         await new Promise(resolve => Storage.setToLocalStore("Settings", { vtApiKey: "old-data" }, resolve));
         const settings = await new Promise(resolve => Settings.get(resolve));
         assert.equal(settings.vtApiKey, "old-data"); // migration doesn't touch unrelated data
-        assert.equal(settings.schemaVersion, 1);
+        assert.equal(settings.schemaVersion, Settings.SCHEMA_VERSION);
+    });
+
+    // 3.6.2 — schema 2: the warning colour's old default (red) moves to the new default (grey); an own colour stays.
+    test("schema 2 migration: a stored colour equal to the previous default moves to the new default", async () => {
+        const old = APP.WARNING_COLOR_PREVIOUS_DEFAULT;
+        await new Promise(resolve => Storage.setToLocalStore("Settings",
+            { schemaVersion: 1, warningColorR: old.r, warningColorG: old.g, warningColorB: old.b }, resolve));
+        const settings = await new Promise(resolve => Settings.get(resolve));
+        assert.deepEqual([settings.warningColorR, settings.warningColorG, settings.warningColorB],
+                         [APP.WARNING_COLOR_DEFAULT_R, APP.WARNING_COLOR_DEFAULT_G, APP.WARNING_COLOR_DEFAULT_B]);
+    });
+
+    test("schema 2 migration: a colour the user chose is kept", async () => {
+        const own = { warningColorR: APP.WARNING_COLOR_DEFAULT_R + 1, warningColorG: APP.WARNING_COLOR_DEFAULT_G, warningColorB: APP.WARNING_COLOR_DEFAULT_B };
+        await new Promise(resolve => Storage.setToLocalStore("Settings", { schemaVersion: 1, ...own }, resolve));
+        const settings = await new Promise(resolve => Settings.get(resolve));
+        assert.deepEqual([settings.warningColorR, settings.warningColorG, settings.warningColorB],
+                         [own.warningColorR, own.warningColorG, own.warningColorB]);
     });
 
     test("get() on first run (nothing stored) already has the current schema version", async () => {
         const settings = await new Promise(resolve => Settings.get(resolve));
-        assert.equal(settings.schemaVersion, 1);
+        assert.equal(settings.schemaVersion, Settings.SCHEMA_VERSION);
     });
 });

@@ -2,6 +2,22 @@
 
 Short, per-release summary of what changed. The full technical account is CHANGELOG_HISTORY.md.
 
+## 3.6.2
+- **Light theme.** Every Download Sentinel window (toolbar popup, Options, warning page, VirusTotal key prompt)
+  now has a light and a dark look. By default it follows your browser or system setting.
+- **New on the Options page: Appearance** — choose Follow browser, Light or Dark. Works without a VirusTotal key,
+  and every open Download Sentinel window changes at once.
+- The look is shared with Safe Surfing Sentinel 2.0.0, so both popups show they belong to the same family.
+- **The banner colour now runs behind the logo** (no white square around the shield) in the popup, Options and the
+  VirusTotal key prompt. The toolbar icon is unchanged.
+- **Same colours as Safe Surfing Sentinel:** the banner is mint when both protections are on (was lime green) and grey
+  when Download Sentinel is switched off (was red, with a separate red "?" logo — now the same logo in grey). Switches
+  are mint when on. The amber "no VirusTotal key" banner stays.
+- **The warning page's default background is now dark grey** (was red), the same in light and dark theme and the
+  same as Safe Surfing Sentinel's warnings. If you never picked your own colour you get the grey automatically; a
+  colour you chose under Options → Personalize is kept.
+- Downloads are judged exactly as in 3.6.1.
+
 ## 3.6.1
 - **Trusted domains and "Trust AI downloads" now always take effect on the very next download.** DownloadSentinel
   kept its own copy of these settings, refilled in the background; a download could be checked against an

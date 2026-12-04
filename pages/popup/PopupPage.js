@@ -45,9 +45,9 @@ window.SentinelPopup = window.SentinelPopup || (function () {
 
         banner.className = "banner state-" + state;
 
-        logo.src = settings.extensionEnabled
-            ? "../../assets/icons/icon128.png"
-            : "../../assets/icons/icon128_OFF.png";
+        // 3.6.2: ONE banner logo (a copy without the white square, so the banner colour runs behind the shield); when
+        // off, the grey banner shows it in grey (PopupPage.css .state-off .logo). The toolbar's _OFF icons are unchanged.
+        logo.src = "../../assets/icons/logo128.png";
 
         sw.className = "switch " + (settings.extensionEnabled ? "on" : "off");
 

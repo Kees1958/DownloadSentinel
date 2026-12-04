@@ -23,6 +23,9 @@ export const Settings = (function () {
     // ── Storage key ───────────────────────────────────────────────────────────
     // Must not be renamed — it is a stored-data contract with existing users.
     const SETTINGS_KEY = "Settings";
+    // Current schema version of the stored settings object (see "Schema migration" below for what it means). Declared
+    // here, before the defaults that use it. 3.6.2: 2 (warning-colour default moved from red to grey).
+    const SETTINGS_SCHEMA_VERSION = 2;
 
     // ── Default settings ──────────────────────────────────────────────────────
     // Every key must have a sensible default that works correctly on first
@@ -52,7 +55,7 @@ export const Settings = (function () {
         autoAllowThreshold: APP.AUTO_ALLOW_THRESHOLD_DEFAULT,
 
         // Custom warning background color — single source of truth via APP
-        // constants (default: Google Red)
+        // constants (default since 3.6.2: dark grey; was Google Red)
         warningColorR: APP.WARNING_COLOR_DEFAULT_R,
         warningColorG: APP.WARNING_COLOR_DEFAULT_G,
         warningColorB: APP.WARNING_COLOR_DEFAULT_B,
@@ -104,7 +107,7 @@ export const Settings = (function () {
         // in the defaults template; the only place a DIFFERENT (older, or
         // missing/undefined) value can appear is stored data from a past
         // install, which runMigrations() below brings up to date first.
-        schemaVersion: 1,
+        schemaVersion: SETTINGS_SCHEMA_VERSION,   // 3.6.2: was a typed copy (1) of the constant
     };
 
     // ── Schema migration ──────────────────────────────────────────────────────
@@ -120,11 +123,20 @@ export const Settings = (function () {
     // run in array order, each applied only when the settings object is
     // still below that version, so upgrading from any older version always
     // replays the full remaining chain.
-    const SETTINGS_SCHEMA_VERSION = 1;
     const MIGRATIONS = [
-        // No migrations yet — v1 is the first version this field was
-        // introduced at, so there is nothing to migrate FROM. Add entries
-        // here as: { toVersion: 2, migrate(settings) { ...mutate in place... } }
+        // Entries: { toVersion, migrate(settings) { ...mutate in place... } }
+        // 3.6.2 — the warning page's default background changed from Google Red to
+        // dark grey (APP.WARNING_COLOR_DEFAULT_*). Every install stored the old
+        // default explicitly, so a stored colour that still equals it was never
+        // chosen by the user: move it to the new default. A user-chosen colour stays.
+        { toVersion: 2, migrate(settings) {
+            const old = APP.WARNING_COLOR_PREVIOUS_DEFAULT;
+            if (settings.warningColorR === old.r && settings.warningColorG === old.g && settings.warningColorB === old.b) {
+                settings.warningColorR = APP.WARNING_COLOR_DEFAULT_R;
+                settings.warningColorG = APP.WARNING_COLOR_DEFAULT_G;
+                settings.warningColorB = APP.WARNING_COLOR_DEFAULT_B;
+            }
+        } }
     ];
 
     // ── Private helpers ───────────────────────────────────────────────────────
@@ -164,6 +176,9 @@ export const Settings = (function () {
     // ── Public API ────────────────────────────────────────────────────────────
 
     return {
+
+        // 3.6.2 — the current schema version, read by the unit tests instead of a typed copy.
+        SCHEMA_VERSION: SETTINGS_SCHEMA_VERSION,
 
         get: function get(callback) {
             Storage.getFromLocalStore(SETTINGS_KEY, function (storedSettings) {

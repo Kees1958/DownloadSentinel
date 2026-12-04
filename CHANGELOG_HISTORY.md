@@ -5,6 +5,57 @@ The brief user-facing summary is CHANGELOG.md.
 
 ---
 
+## 3.6.2 — light theme and an Appearance choice (2026-12-03)
+
+Source worked from: DownloadSentinel 3.6.1 (GitHub). Trigger: owner request 2026-12-03 — Download Sentinel and Safe
+Surfing Sentinel popups should look like one family; DS gets a light theme; the browser/OS scheme is the default with a
+Follow browser / Light / Dark choice in Options. No download-check change (3.6.1 behaviour).
+
+- `pages/common/theme.css` (new): THE colour set of every page — dark (the 3.6.1 colours, unchanged) and light under
+  `:root[data-theme="light"]`; brand/state fills (amber, lime, red, knob, text on fills) are the same in both. Light
+  text pairs chosen for WCAG AA on their background; amber as TEXT is darkened in light (#92400e; the amber fill on
+  white is ~1.9:1).
+- `pages/common/theme.js` (new, classic script in every page's `<head>`): sets `<html data-theme>` before the page
+  is drawn (no flash); choice in the pages' own localStorage (`ds-theme`; the only store readable synchronously before
+  the first paint — the service worker never needs it); MODE.SYSTEM resolves `prefers-color-scheme` and follows its
+  `change` event; a choice made in one window reaches other open windows by the `storage` event. API
+  `window.SentinelTheme` { MODE, get, set }.
+- Page stylesheets (popup, options, warning, VT key prompt): every typed colour replaced by a theme token, except the
+  warning page's own `--choice-*` button block (fills that read the same on both). `pages/warning/WarningPage.js`
+  `confidenceColor()` returns the theme's verdict tokens instead of typed hex values.
+- Options: new "Appearance" section after the API key, outside the locked sections (`bindTheme()` in
+  `OptionsPage.js`, segmented radio control; values = `SentinelTheme.MODE`).
+- `assets/icons/logo128.png` (new): a copy of the 128 px icon with the OUTER white square made transparent (flood fill
+  from the border, soft anti-aliased rim; the shield's own white inside is kept). Used by the popup banner, the Options
+  banner and the VT key prompt; the toolbar/manifest icons (incl. the toolbar's `_OFF` set) and the warning page's white
+  logo box are unchanged.
+- Banner and switch colours shared with Safe Surfing Sentinel (owner 2026-12-03): `--banner-ready` mint #059669 (was
+  lime), `--banner-off` grey #6B7280 (was red) with the same logo in grey (`.state-off .logo`; the popup no longer swaps
+  to `icon128_OFF.png`), `--switch-on` #10B981. The red is now only the warning page's (`--warn-page-bg`); the valid-
+  domain border keeps its own `--valid` token.
+- Warning-page default background (owner 2026-12-03): `APP.WARNING_COLOR_DEFAULT_*` = 107/114/128 (#6B7280, the
+  off-banner grey; white text 4.83:1), the same in both themes; `--warn-page-bg` follows. Settings schema 1 → 2
+  migration (`util/Settings.js`): a stored colour equal to the previous default (`APP.WARNING_COLOR_PREVIOUS_DEFAULT`,
+  179/38/30 — every install stored it) moves to the new default; a user-chosen colour stays (verified in Chrome: fresh
+  install and old red → grey, own colour kept). The Options hint and placeholders are filled from APP
+  (`showColorDefault()`; they were typed copies in the HTML).
+  Found on the way: the defaults' `schemaVersion: 1` was a typed copy of `SETTINGS_SCHEMA_VERSION` (its comment says
+  it must always equal it) — now the constant, declared before the defaults; `Settings.SCHEMA_VERSION` exposed for
+  the tests.
+- Contrast check of those colours (owner 2026-12-03: SSS's colours where they pass, else uBD's light/dark template):
+  computed WCAG ratios — mint/grey banner with the white bold title 3.77 / 4.83:1 (large-text 3:1 bar, as uBD) pass;
+  white on the amber banner 1.77:1 failed → dark title (`--banner-title-on-amber`, 9.41:1; uBD: black text on amber
+  fills); switches as UI components (track vs page and knob vs track ≥ 3:1): on #059669 dark / #047857 light, off
+  #808080 dark / #6B7280 light (the earlier #10B981 / grey values failed in light or on DS's dark page).
+- Verified in Chrome 158: Follow browser follows a scheme change live; Light/Dark override it; a choice reaches an
+  already open popup and a newly opened one; screenshots of popup and Options in both themes checked by eye.
+- Consumers checked: the four pages (each links theme.js + theme.css first), the user-chosen warning background colour
+  (still applied inline over the theme, unchanged), the toolbar badge colour (`QUIET_BADGE_COLOR`, not a page — unchanged).
+
+**tools 3.6.2:** `knip.json` — `pages/common/theme.js` declared as an entry point (it is loaded from the pages' HTML, as a classic script); `tests/Settings.test.js` — schema version read from `Settings.SCHEMA_VERSION` (was a typed 1), two tests for the schema-2 warning-colour migration.
+
+---
+
 ## 3.6.1 — page-trust rule and "www-" signal from 3P Matrix; lists = 3P Matrix 5.1.11 (2026-11-28)
 
 Source worked from: DownloadSentinel 3.6.0 (GitHub, Kees1958/DownloadSentinel) and 3P Matrix 5.1.11 (local, 5.1.10

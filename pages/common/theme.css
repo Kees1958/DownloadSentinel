@@ -1,0 +1,148 @@
+/* ── pages/common/theme.css ─────────────────────────────────────────────────────
+   3.6.2 — THE colour set of every Download Sentinel page: dark (default) and light, chosen by
+   pages/common/theme.js through <html data-theme>. Page stylesheets use only these tokens; the
+   only colours they keep are fixed brand/state fills that look the same in both themes (listed
+   under "Both themes"). Light values: text pairs checked against WCAG AA (4.5:1 on their
+   background); amber TEXT is darkened in light (the amber fill on white is only ~1.9:1). ── */
+
+:root {
+    color-scheme: dark;
+
+    /* ── Both themes: brand and state fills (banners, switches, buttons) ── */
+    --brand-amber:        rgb(243, 186, 34);     /* "no key" banner, accents, save buttons */
+    /* 3.6.2 (owner 2026-12-03): the popup/Options banners share Safe Surfing Sentinel's colours — mint when ready,
+       grey when off (was lime green and red); the amber "no key" state stays Download Sentinel's own. */
+    --banner-ready:       #059669;               /* "ready" banner: mint (= SSS --banner-on) */
+    --banner-off:         #6B7280;               /* "off" banner: grey (= SSS --banner-off) */
+    /* Switches = Safe Surfing Sentinel's, checked against WCAG for UI components (track ≥ 3:1 against the page,
+       white knob ≥ 3:1 against the track, both themes): dark on #059669 3.91:1 / knob 3.77:1, off #808080 3.73:1 /
+       knob 3.95:1; light (below) on #047857 4.98:1 / knob 5.48:1, off #6B7280 4.39:1 / knob 4.83:1. */
+    --switch-on:          #059669;               /* switch on: mint green (= SSS --switch-on) */
+    --switch-off:         #808080;               /* switch off: grey (= SSS --switch-off); was rgb(100,100,100), 2.49:1 */
+    --banner-title-on-amber: rgb(30, 30, 30);    /* title on the amber banner: 9.41:1 (white was 1.77:1 — fails) */
+    --valid:              rgb(50, 205, 50);      /* a valid domain field's border (Options) */
+    --warn-page-bg:       rgb(107, 114, 128);    /* the warning page's default background (dark grey, = --banner-off;
+                                                    the user's own colour, Options, is applied over it by WarningPage.js) */
+    --on-fill-light:      rgb(255, 255, 255);    /* text on a dark/strong fill */
+    --on-fill-dark:       rgb(30, 30, 30);       /* text on the amber fill */
+    --on-fill-black:      rgb(0, 0, 0);
+    --banner-text-shadow: rgba(0, 0, 0, 0.45);
+    --knob:               rgb(255, 255, 255);    /* switch knob */
+    --knob-shadow:        rgba(0, 0, 0, 0.35);
+
+    /* ── Dark ── */
+    --bg:            rgb(40, 40, 40);
+    --card-bg:       rgb(0, 0, 0);
+    --card-shadow:   rgba(0, 0, 0, 0.45);
+    --field-bg:      rgb(58, 58, 58);
+    --field-bg-deep: rgb(0, 0, 0);
+    --field-bg-dim:  rgb(22, 22, 22);
+    --code-bg:       rgb(55, 55, 55);
+    --tooltip-bg:    rgb(30, 30, 30);
+    --tooltip-shadow: rgba(0, 0, 0, 0.4);
+    --border:        rgb(70, 70, 70);
+    --border-field:  rgb(90, 90, 90);
+    --border-soft:   rgb(65, 65, 65);
+    --border-strong: rgb(80, 80, 80);
+    --text-strong:   rgb(255, 255, 255);
+    --text-field:    rgb(240, 240, 240);
+    --text-1:        rgb(220, 220, 220);
+    --text-2:        rgb(200, 200, 200);
+    --text-3:        rgb(160, 160, 160);
+    --text-4:        rgb(150, 150, 150);
+    --text-quiet:    #9ca3af;
+    --text-quieter:  #6b7280;
+    --text-soft:     #d1d5db;
+    --accent-text:   rgb(243, 186, 34);           /* amber as TEXT / ring */
+    --accent-text-hover: #fcd34d;
+    --ok-text:       rgb(80, 210, 80);
+    --error-text:    rgb(220, 70, 70);
+    --inactive-text: rgb(255, 100, 80);           /* "disabled" status labels */
+    --btn-bg:        rgb(90, 90, 90);             /* popup OPTIONS button */
+    --btn-muted:     rgb(110, 110, 110);          /* Clear / Ignore buttons */
+    --slider-track:  #374151;
+    --slider-ring:   #111827;
+    --inactive-btn-text: #374151;
+    --group-border:  rgba(255, 255, 255, 0.08);
+    --group-bg:      rgba(255, 255, 255, 0.02);
+
+    /* ── Dark: warning page (its body is the red --warn-page-bg; the card sits on it) ── */
+    --warn-text:          #f9fafb;
+    --warn-bar-bg:        rgb(40, 40, 40);
+    --warn-bar-border:    #111;
+    --warn-logo-bg:       #ffffff;
+    --warn-logo-border:   #d1d5db;
+    --warn-card-bg:       #1f2937;
+    --warn-card-border:   #374151;
+    --warn-card-shadow:   rgba(0, 0, 0, 0.35);
+    --warn-box-bg:        #111827;
+    --warn-track-bg:      #0b0f17;
+    --warn-title:         #60a5fa;
+    --verdict-neutral:    #ffffff;
+    --verdict-safe:       #34d399;
+    --verdict-harmless:   #86efac;
+    --verdict-suspicious: #fbbf24;
+    --verdict-questionable: #60a5fa;
+    --verdict-malicious:  #ef4444;
+    --verdict-malicious-soft: #f87171;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --bg:            #f3f4f6;
+    --card-bg:       #ffffff;
+    --card-shadow:   rgba(15, 23, 42, 0.12);
+    --field-bg:      #ffffff;
+    --field-bg-deep: #ffffff;
+    --field-bg-dim:  #f9fafb;
+    --code-bg:       #e5e7eb;
+    --tooltip-bg:    #ffffff;
+    --tooltip-shadow: rgba(15, 23, 42, 0.18);
+    --border:        #d1d5db;
+    --border-field:  #9ca3af;
+    --border-soft:   #e5e7eb;
+    --border-strong: #9ca3af;
+    --text-strong:   #111827;
+    --text-field:    #111827;
+    --text-1:        #1f2937;
+    --text-2:        #374151;
+    --text-3:        #4b5563;
+    --text-4:        #4b5563;
+    --text-quiet:    #4b5563;
+    --text-quieter:  #6b7280;
+    --text-soft:     #374151;
+    --accent-text:   #92400e;
+    --accent-text-hover: #78350f;
+    --ok-text:       #15803d;
+    --error-text:    #b91c1c;
+    --inactive-text: #b91c1c;
+    --switch-on:     #047857;
+    --switch-off:    #6B7280;
+    --btn-bg:        #6b7280;
+    --btn-muted:     #6b7280;
+    --slider-track:  #d1d5db;
+    --slider-ring:   #ffffff;
+    --inactive-btn-text: #9ca3af;
+    --group-border:  rgba(0, 0, 0, 0.10);
+    --group-bg:      rgba(0, 0, 0, 0.02);
+
+    --warn-text:          #111827;
+    --warn-bar-bg:        #ffffff;
+    --warn-bar-border:    #d1d5db;
+    --warn-logo-bg:       #ffffff;
+    --warn-logo-border:   #d1d5db;
+    --warn-card-bg:       #ffffff;
+    --warn-card-border:   #d1d5db;
+    --warn-card-shadow:   rgba(0, 0, 0, 0.25);
+    --warn-box-bg:        #f3f4f6;
+    --warn-track-bg:      #e5e7eb;
+    --warn-title:         #1d4ed8;
+    --verdict-neutral:    #111827;
+    --verdict-safe:       #047857;
+    --verdict-harmless:   #15803d;
+    --verdict-suspicious: #92400e;
+    --verdict-questionable: #1d4ed8;
+    --verdict-malicious:  #b91c1c;
+    --verdict-malicious-soft: #b91c1c;
+}

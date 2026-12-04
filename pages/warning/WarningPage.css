@@ -10,8 +10,8 @@
 :root {
     --choice-safe:       #4ADE80;   /* Check download at VT / Hybrid Analysis */
     --choice-risky:      #FF8A1F;   /* Proceed anyway */
-    --choice-text:       #0F1117;   /* text on both fills */
-    --choice-ring:       #FFFFFF;   /* keyboard focus ring (FocusRing.js) */
+    --choice-text:       #0F1117;   /* text on both fills (same in both themes) */
+    --choice-ring:       var(--text-strong);   /* keyboard focus ring (FocusRing.js) — 3.6.2: follows the theme */
     --choice-btn-width:  176px;     /* minimum width, every button */
     --choice-btn-height: 44px;
     --choice-btn-font:   14px;
@@ -25,8 +25,8 @@ body {
     display: flex;
     flex-direction: column;
 
-    background-color: rgb(179, 38, 30);
-    color: #f9fafb;
+    background-color: var(--warn-page-bg);
+    color: var(--warn-text);
 
     font-family:
         system-ui,
@@ -43,9 +43,9 @@ body {
     height: 48px;
 
     /* Solid color instead of gradient */
-    background: rgb(40, 40, 40);
+    background: var(--warn-bar-bg);
 
-    border-bottom: 1px solid #111;
+    border-bottom: 1px solid var(--warn-bar-border);
 
     display: flex;
     align-items: center;
@@ -55,13 +55,13 @@ body {
     width: 48px;
     height: 48px;
 
-    background: #ffffff;
+    background: var(--warn-logo-bg);
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    border-right: 1px solid #d1d5db;
+    border-right: 1px solid var(--warn-logo-border);
 }
 
 .logo-box img {
@@ -71,7 +71,7 @@ body {
 }
 
 .banner-title {
-    color: white;
+    color: var(--warn-text);
     font-size: 18px;
     font-weight: 500;
     padding-left: 14px;
@@ -97,32 +97,32 @@ body {
     width: 100%;
     max-width: 600px;
 
-    background: #1f2937;
+    background: var(--warn-card-bg);
 
-    border: 1px solid #374151;
+    border: 1px solid var(--warn-card-border);
     border-radius: 14px;
 
     padding: 24px;
 
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 20px 40px var(--warn-card-shadow);
 }
 
 h1 {
     margin: 0 0 14px;
-    color: #60a5fa;
+    color: var(--warn-title);
     font-size: 22px;
     transition: color 0.3s ease;
 }
 
 .subtitle {
-    color: #d1d5db;
+    color: var(--text-soft);
     line-height: 1.5;
     margin-bottom: 16px;
 }
 
 .info-box {
-    background: #111827;
-    border: 1px solid #374151;
+    background: var(--warn-box-bg);
+    border: 1px solid var(--warn-card-border);
     border-radius: 10px;
 
     padding: 12px;
@@ -136,13 +136,13 @@ h1 {
     text-transform: uppercase;
     letter-spacing: 0.08em;
 
-    color: #9ca3af;
+    color: var(--text-quiet);
 
     margin-bottom: 8px;
 }
 
 .value {
-    color: #f87171;
+    color: var(--verdict-malicious-soft);
     word-break: break-all;
     font-family: monospace;
 }
@@ -240,23 +240,23 @@ button:active {
 }
 
 #bpResult.vt-unknown {
-    color: #ffffff; /* white — pending or unknown */
+    color: var(--verdict-neutral); /* white — pending or unknown */
 }
 
 #bpResult.vt-malicious {
-    color: #ef4444; /* red — probably malicious */
+    color: var(--verdict-malicious); /* red — probably malicious */
 }
 
 #bpResult.vt-suspicious {
-    color: #fbbf24; /* amber — probably suspicious */
+    color: var(--verdict-suspicious); /* amber — probably suspicious */
 }
 
 #bpResult.vt-questionable {
-    color: #60a5fa; /* blue — probably questionable / mixed signals */
+    color: var(--verdict-questionable); /* blue — probably questionable / mixed signals */
 }
 
 #bpResult.vt-safe {
-    color: #34d399; /* green — probably safe */
+    color: var(--verdict-safe); /* green — probably safe */
 }
 
 /* ===== SCORE BREAKDOWN ===== */
@@ -264,7 +264,7 @@ button:active {
 .breakdown-list {
     margin: 0;
     padding-left: 18px;
-    color: #d1d5db;
+    color: var(--text-soft);
     font-family: monospace;
     font-size: 13px;
     line-height: 1.7;
@@ -287,11 +287,11 @@ button:active {
 }
 
 .score-bar-value.positive {
-    color: #34d399;
+    color: var(--verdict-safe);
 }
 
 .score-bar-value.negative {
-    color: #ef4444;
+    color: var(--verdict-malicious);
 }
 
 .score-bar-track {
@@ -299,7 +299,7 @@ button:active {
     flex: 1;
     height: 20px;
 
-    background: #0b0f17;
+    background: var(--warn-track-bg);
     border-radius: 6px;
     overflow: hidden;
 }
@@ -313,11 +313,11 @@ button:active {
 }
 
 .score-bar-fill.positive {
-    background: #34d399; /* green */
+    background: var(--verdict-safe); /* green */
 }
 
 .score-bar-fill.negative {
-    background: #ef4444; /* red */
+    background: var(--verdict-malicious); /* red */
 }
 
 /* ===== VT SUBMIT BUTTON ===== */
@@ -330,19 +330,19 @@ button:active {
 }
 
 #hostResult.vt-unknown {
-    color: #ffffff;
+    color: var(--verdict-neutral);
 }
 
 #hostResult.vt-malicious {
-    color: #ef4444;
+    color: var(--verdict-malicious);
 }
 
 #hostResult.vt-suspicious {
-    color: #fbbf24;
+    color: var(--verdict-suspicious);
 }
 
 #hostResult.vt-questionable {
-    color: #60a5fa;
+    color: var(--verdict-questionable);
 }
 
 /* v3.5.0 — the verdict lines are sentences: wrap between words, not inside one
@@ -350,7 +350,7 @@ button:active {
 #bpResult, #hostResult { word-break: normal; overflow-wrap: anywhere; }
 
 #hostResult.vt-safe {
-    color: #34d399;
+    color: var(--verdict-safe);
 }
 
 /* ===== COMBINED DETAILS BOX ===== */
@@ -359,13 +359,13 @@ button:active {
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #9ca3af;
+    color: var(--text-quiet);
     margin-bottom: 8px;
     margin-top: 4px;
 }
 
 .details-unknown {
-    color: #ffffff;
+    color: var(--verdict-neutral);
     font-family: monospace;
     font-size: 13px;
     margin-bottom: 6px;
@@ -375,8 +375,8 @@ button:active {
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #9ca3af;
-    border-top: 1px solid #374151;
+    color: var(--text-quiet);
+    border-top: 1px solid var(--warn-card-border);
     padding-top: 10px;
     margin-top: 10px;
     margin-bottom: 8px;
@@ -390,18 +390,18 @@ button:active {
 
 .score-explanation {
     font-size: 12px;
-    color: #9ca3af;
+    color: var(--text-quiet);
     margin-top: 6px;
 }
 
 /* FP filter link */
 .fp-suffix {
     font-size: 11px;
-    color: #6b7280;
+    color: var(--text-quieter);
 }
 
 .fp-link {
-    color: rgb(243,186,34) !important;
+    color: var(--accent-text) !important;
     text-decoration: none;
     cursor: pointer;
 }
@@ -411,10 +411,10 @@ button:active {
 }
 
 /* Stats line colours */
-.stat-clean      { color: #34d399; }
-.stat-unknown    { color: #9ca3af; }
-.stat-suspicious { color: #fbbf24; }
-.stat-malicious  { color: #ef4444; }
+.stat-clean      { color: var(--verdict-safe); }
+.stat-unknown    { color: var(--text-quiet); }
+.stat-suspicious { color: var(--verdict-suspicious); }
+.stat-malicious  { color: var(--verdict-malicious); }
 
 /* ===== PROMINENT RESULT TEXT (bold, larger) ===== */
 
@@ -426,44 +426,44 @@ button:active {
 
 /* ===== COLOURED LABEL (matches worst signal) ===== */
 
-.label-vt-malicious  { color: #ef4444; }
-.label-vt-suspicious { color: #fbbf24; }
-.label-vt-questionable { color: #ffffff; }
-.label-vt-safe       { color: #34d399; }
-.label-vt-unknown    { color: #9ca3af; }
+.label-vt-malicious  { color: var(--verdict-malicious); }
+.label-vt-suspicious { color: var(--verdict-suspicious); }
+.label-vt-questionable { color: var(--verdict-neutral); }
+.label-vt-safe       { color: var(--verdict-safe); }
+.label-vt-unknown    { color: var(--text-quiet); }
 
 
 .vt-engine-counts { font-size:12px; font-family:monospace; margin:4px 0 10px; line-height:1.9; }
-.ec-label      { color:#6b7280; font-size:11px; text-transform:uppercase; letter-spacing:0.05em; margin-right:3px; }
+.ec-label      { color:var(--text-quieter); font-size:11px; text-transform:uppercase; letter-spacing:0.05em; margin-right:3px; }
 .ec-num        { display:inline-block; min-width:3ch; font-weight:700; margin-right:14px; }
-.ec-suffix     { font-size:11px; color:#9ca3af; margin-left:2px; }
-.fp-reduction-link { font-size:11px; color:#ffffff; text-decoration:none; cursor:pointer; }
+.ec-suffix     { font-size:11px; color:var(--text-quiet); margin-left:2px; }
+.fp-reduction-link { font-size:11px; color:var(--verdict-neutral); text-decoration:none; cursor:pointer; }
 
 /* v3.3.0 (item 3) — the "no VirusTotal key" disclaimer's own sign-up link. */
-.disclaimer a { color: #fbbf24; text-decoration: underline; }
-.disclaimer a:hover { color: #fcd34d; }
+.disclaimer a { color: var(--accent-text); text-decoration: underline; }
+.disclaimer a:hover { color: var(--accent-text-hover); }
 .fp-reduction-link:hover { text-decoration:underline; }
-.ec-harmless   { color:#86efac; }
-.ec-unknown    { color:#9ca3af; }
-.ec-suspicious { color:#fbbf24; }
-.ec-malicious  { color:#f87171; }
+.ec-harmless   { color:var(--verdict-harmless); }
+.ec-unknown    { color:var(--text-quiet); }
+.ec-suspicious { color:var(--verdict-suspicious); }
+.ec-malicious  { color:var(--verdict-malicious-soft); }
 
 /* Classification line colours by VT score category */
-.details-classification.vt-safe         { color:#34d399; }
-.details-classification.vt-questionable { color:#ffffff; }
-.details-classification.vt-suspicious   { color:#fbbf24; }
-.details-classification.vt-malicious    { color:#ef4444; }
-.details-classification.vt-unknown      { color:#9ca3af; }
+.details-classification.vt-safe         { color:var(--verdict-safe); }
+.details-classification.vt-questionable { color:var(--verdict-neutral); }
+.details-classification.vt-suspicious   { color:var(--verdict-suspicious); }
+.details-classification.vt-malicious    { color:var(--verdict-malicious); }
+.details-classification.vt-unknown      { color:var(--text-quiet); }
 
 /* Muted text for the "no alarming signals" fallback row (audit item A6) */
-.host-signals-empty { color: #6b7280; }
+.host-signals-empty { color: var(--text-quieter); }
 /* v3.5.0 — a route quirk explained by a recognised delivery pattern (not counted),
    and the "established, well-known site" credit (DeliveryContext.js). Same grey and
    green as .host-signals-empty / .label-vt-safe above. */
-.host-signal-explained { color: #6b7280; }
-.host-signal-credit    { color: #34d399; }
+.host-signal-explained { color: var(--text-quieter); }
+.host-signal-credit    { color: var(--verdict-safe); }
 
 /* Confidence score row — initially hidden; JS reveals with style.display="" (audit item A6) */
 .score-row       { display:none; margin-top:8px; font-size:13px;
-                   border-top:1px solid #374151; padding-top:10px; }
+                   border-top:1px solid var(--warn-card-border); padding-top:10px; }
 .score-row-value { font-weight:700; font-family:monospace; }

@@ -110,7 +110,7 @@ const DNS_UNKNOWN_FALLBACK = "could not be verified";
 
     function applySettings(settings) {
         // v3.3.0 (item 15) — fallback colour was duplicated here as bare
-        // 179/38/30; APP.WARNING_COLOR_DEFAULT_* already exists as the one
+        // numbers; APP.WARNING_COLOR_DEFAULT_* already exists as the one
         // source of truth (see AppConstants.js) — use it instead of redeclaring it.
         const r = settings.warningColorR ?? APP.WARNING_COLOR_DEFAULT_R;
         const g = settings.warningColorG ?? APP.WARNING_COLOR_DEFAULT_G;
@@ -220,10 +220,11 @@ const DNS_UNKNOWN_FALLBACK = "could not be verified";
 
     function confidenceColor(score) {
         // Colour thresholds mirror SCORING_CONFIG so UI matches scoring logic
-        if (score >= SCORING_CONFIG.THRESHOLD_SAFE)         return "#34d399"; // green
-        if (score >= SCORING_CONFIG.THRESHOLD_QUESTIONABLE) return "#60a5fa"; // blue
-        if (score >= SCORING_CONFIG.THRESHOLD_SUSPICIOUS)   return "#fbbf24"; // yellow
-        return "#ef4444"; // red
+        // 3.6.2: the theme's verdict colours (pages/common/theme.css), so light and dark both read well
+        if (score >= SCORING_CONFIG.THRESHOLD_SAFE)         return "var(--verdict-safe)";          // green
+        if (score >= SCORING_CONFIG.THRESHOLD_QUESTIONABLE) return "var(--verdict-questionable)";  // blue
+        if (score >= SCORING_CONFIG.THRESHOLD_SUSPICIOUS)   return "var(--verdict-suspicious)";    // yellow
+        return "var(--verdict-malicious)";                                                        // red
     }
 
     function updateCombinedScore() {

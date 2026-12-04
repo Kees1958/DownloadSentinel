@@ -172,7 +172,16 @@ window.SentinelOptions = window.SentinelOptions || (function () {
         document.getElementById("colorPreview").style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
     }
 
+    // 3.6.2 — the hint and placeholders show the default from APP (one source; were typed copies in the HTML).
+    function showColorDefault() {
+        const d = [APP.WARNING_COLOR_DEFAULT_R, APP.WARNING_COLOR_DEFAULT_G, APP.WARNING_COLOR_DEFAULT_B];
+        document.getElementById("colorHint").textContent =
+            `Default is ${APP.WARNING_COLOR_DEFAULT_NAME} (${d.join(", ")}). Enter custom RGB values:`;
+        ["colorR", "colorG", "colorB"].forEach((id, i) => { document.getElementById(id).placeholder = String(d[i]); });
+    }
+
     function loadColorFields(settings) {
+        showColorDefault();
         document.getElementById("colorR").value = settings.warningColorR ?? APP.WARNING_COLOR_DEFAULT_R;
         document.getElementById("colorG").value = settings.warningColorG ?? APP.WARNING_COLOR_DEFAULT_G;
         document.getElementById("colorB").value = settings.warningColorB ?? APP.WARNING_COLOR_DEFAULT_B;
@@ -574,6 +583,19 @@ window.SentinelOptions = window.SentinelOptions || (function () {
         });
     }
 
+    // ── 3.6.2 Appearance: theme choice (pages/common/theme.js — loaded before this module) ──
+    // The choice is stored and applied by window.SentinelTheme; this only shows and changes it.
+    function bindTheme() {
+        const theme = window.SentinelTheme;
+        const radios = document.querySelectorAll('input[name="theme"]');
+        if (!theme) return;                                    // guard: theme script missing — nothing to bind
+        const current = theme.get();
+        for (const r of radios) {
+            r.checked = r.value === current;
+            r.addEventListener("change", () => { if (r.checked) theme.set(r.value); });
+        }
+    }
+
     // ── Init ───────────────────────────────────────────────────────────────────
 
     function initialize() {
@@ -586,6 +608,7 @@ window.SentinelOptions = window.SentinelOptions || (function () {
         bindPersonalize();
         bindDnsSelects();
         bindSaveAll();
+        bindTheme();
 
         Settings.get(settings => {
             applyBannerState(settings);

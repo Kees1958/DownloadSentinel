@@ -8,7 +8,7 @@ body, html {
     font-weight: 400;
     margin: 0;
     min-width: 260px;
-    background-color: rgb(40, 40, 40);
+    background-color: var(--bg);
 }
 
 /* ===== Banner ===== */
@@ -20,9 +20,16 @@ body, html {
 }
 
 /* Banner color states — set by JS */
-.banner.state-off       { background-color: rgb(179, 38, 30); }   /* Google Red */
-.banner.state-no-key    { background-color: rgb(243, 186, 34); }   /* Yellow */
-.banner.state-ready     { background-color: rgb(50, 205, 50); }    /* Lime Green */
+.banner.state-off       { background-color: var(--banner-off); }    /* grey, as Safe Surfing Sentinel (3.6.2) */
+.banner.state-no-key    { background-color: var(--brand-amber); }   /* Yellow */
+.banner.state-ready     { background-color: var(--banner-ready); }  /* mint, as Safe Surfing Sentinel (3.6.2) */
+
+/* 3.6.2: on the amber "no key" banner the title is dark — white on amber is only 1.77:1 (uBD style guide: black
+   text on amber fills in both themes) */
+.banner.state-no-key .banner-text { color: var(--banner-title-on-amber); text-shadow: none; }
+
+/* 3.6.2: one logo; when the extension is off it is shown in grey (was a separate red "?" logo) */
+.banner.state-off .logo { filter: grayscale(1); opacity: 0.85; }
 
 .logo {
     width: 48px;
@@ -34,8 +41,8 @@ body, html {
 .banner-text {
     font-size: 17px;
     font-weight: 600;
-    color: rgb(255, 255, 255);
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    color: var(--on-fill-light);
+    text-shadow: 0 1px 3px var(--banner-text-shadow);
     margin-left: 10px;
 }
 
@@ -72,8 +79,8 @@ body, html {
     flex-shrink: 0;
 }
 
-.switch.on  { background-color: rgb(50, 205, 50); }
-.switch.off { background-color: rgb(100, 100, 100); }
+.switch.on  { background-color: var(--switch-on); }
+.switch.off { background-color: var(--switch-off); }
 
 .switch::after {
     content: '';
@@ -81,10 +88,10 @@ body, html {
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: white;
+    background: var(--knob);
     top: 3px;
     transition: left 0.2s;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+    box-shadow: 0 1px 3px var(--knob-shadow);
 }
 
 .switch.on::after  { left: 23px; }
@@ -93,22 +100,22 @@ body, html {
 /* Status label next to switch */
 .status-label {
     font-size: 13px;
-    color: rgb(200, 200, 200);
+    color: var(--text-2);
     min-width: 160px;
 }
 
 .status-label.inactive {
-    color: rgb(255, 100, 80);
+    color: var(--inactive-text);
     font-weight: 600;
 }
 
 /* VT row — dimmed when no API key */
 .status-label.vt-label {
-    color: rgb(200, 200, 200);
+    color: var(--text-2);
 }
 
 .status-label.vt-label.vt-disabled {
-    color: rgb(255, 100, 80);
+    color: var(--inactive-text);
     font-weight: 600;
 }
 
@@ -131,7 +138,7 @@ body, html {
     /* Transparent fill, yellow ring — less visually heavy than a solid
        circle against the dark popup background. */
     background-color: transparent;
-    border: 1.5px solid rgb(243, 186, 34);
+    border: 1.5px solid var(--accent-text);
     flex-shrink: 0;
     cursor: help;
 }
@@ -142,7 +149,7 @@ body, html {
     font-style: italic;
     font-family: Georgia, 'Times New Roman', serif;
     line-height: 1;
-    color: rgb(243, 186, 34);
+    color: var(--accent-text);
     pointer-events: none;
 }
 
@@ -153,13 +160,13 @@ body, html {
     right: -6px;
     width: 230px;
     padding: 10px 12px;
-    background-color: rgb(30, 30, 30);
-    border: 1px solid rgb(70, 70, 70);
+    background-color: var(--tooltip-bg);
+    border: 1px solid var(--border);
     border-radius: 6px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 4px 12px var(--tooltip-shadow);
     font-size: 12px;
     line-height: 1.5;
-    color: rgb(210, 210, 210);
+    color: var(--text-1);
     text-align: left;
     z-index: 10;
     cursor: default;
@@ -174,7 +181,7 @@ body, html {
 }
 
 .info-tooltip a {
-    color: rgb(243, 186, 34);
+    color: var(--accent-text);
     font-weight: 600;
     text-decoration: none;
 }
@@ -193,8 +200,8 @@ body, html {
     font-weight: 700;
     letter-spacing: 0.06em;
     cursor: pointer;
-    background-color: rgb(90, 90, 90);
-    color: rgb(255, 255, 255); /* was rgb(256,256,256) — out of range, browser-clamped to white; fixed to the intended value */
+    background-color: var(--btn-bg);
+    color: var(--on-fill-light);
     text-shadow: none;
     transition: filter 0.15s;
 }
@@ -204,9 +211,9 @@ body, html {
 }
 
 /* v3.5.2 — downloads checked without a warning window (PopupPage.js renderQuietList) */
-.quiet-box   { margin: 10px 0; padding: 8px 10px; border: 1px solid rgb(70, 70, 70); border-radius: 6px; }
-.quiet-title { font-size: 12px; font-weight: 600; color: rgb(200, 200, 200); margin-bottom: 6px; }
-.quiet-list  { list-style: none; margin: 0; padding: 0; font-size: 12px; color: rgb(200, 200, 200); }
+.quiet-box   { margin: 10px 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; }
+.quiet-title { font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; }
+.quiet-list  { list-style: none; margin: 0; padding: 0; font-size: 12px; color: var(--text-2); }
 .quiet-list li + li { margin-top: 4px; }
-.quiet-file  { color: rgb(255, 255, 255); word-break: break-all; }
-.quiet-meta  { color: rgb(150, 150, 150); }
+.quiet-file  { color: var(--text-strong); word-break: break-all; }
+.quiet-meta  { color: var(--text-4); }
