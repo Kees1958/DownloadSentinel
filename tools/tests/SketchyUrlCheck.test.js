@@ -185,3 +185,45 @@ describe("SketchyUrlCheck — registered domain starting with \"www-\"", () => {
         assert.ok(!SketchyUrlCheck.check(TRANSLATE_PROXY).signals.some(s => s.includes("www-")));
     });
 });
+
+// Next version (from 3P Matrix 6.1.0, owner 2026-12-07) — check 8 (domain shape) and check 9 (file from a WordPress
+// system folder), plus hackedWordPressPage() (pages; used by 3P Matrix / Safe Surfing Sentinel's site check).
+describe("SketchyUrlCheck — odd domain-name shape (check 8)", () => {
+    const SHAPE = "Unusual domain name";
+    test("five or more hyphens is flagged", () => {
+        assert.ok(SketchyUrlCheck.check("https://get-free-office-key-now-fast.example/a.zip").signals.some(s => s.includes(SHAPE)));
+    });
+    test("\"--\" outside punycode is flagged, inside punycode it is not", () => {
+        assert.ok(SketchyUrlCheck.check("https://login--microsoft.com/a.zip").signals.some(s => s.includes(SHAPE)));
+        assert.ok(!SketchyUrlCheck.check("https://xn--bcher-kva.example/a.zip").signals.some(s => s.includes(SHAPE)));
+    });
+    test("an underscore is flagged", () => {
+        assert.ok(SketchyUrlCheck.check("https://a_b.example.com/a.zip").signals.some(s => s.includes(SHAPE)));
+    });
+    test("several shapes count once", () => {
+        const r = SketchyUrlCheck.check("https://a_b-c-d-e-f-g--h.example.com/");
+        assert.equal(r.signals.filter(s => s.includes(SHAPE)).length, 1);
+    });
+    test("an ordinary host is not flagged", () => {
+        assert.ok(!SketchyUrlCheck.check("https://download.mozilla.org/firefox.exe").signals.some(s => s.includes(SHAPE)));
+    });
+});
+
+describe("SketchyUrlCheck — file from a WordPress system folder (check 9) and hackedWordPressPage()", () => {
+    const WP = "WordPress system folder";
+    test("a program in a plugin folder is flagged", () => {
+        assert.ok(SketchyUrlCheck.check("https://bakery.example/wp-content/plugins/x/update.exe").signals.some(s => s.includes(WP)));
+    });
+    test("a file in wp-content/uploads is not (real sites serve their downloads there)", () => {
+        assert.ok(!SketchyUrlCheck.check("https://bakery.example/wp-content/uploads/2024/05/menu.pdf").signals.some(s => s.includes(WP)));
+    });
+    test("pages: a kit folder in uploads is a hacked-WordPress page, a picture is not", () => {
+        assert.equal(SketchyUrlCheck.hackedWordPressPage("/wp-content/uploads/2024/secure/"), "/wp-content/");
+        assert.equal(SketchyUrlCheck.hackedWordPressPage("/wp-content/uploads/2024/05/photo.jpg"), null);
+    });
+    test("pages: the real admin and Chrome's change-password address are not", () => {
+        assert.equal(SketchyUrlCheck.hackedWordPressPage("/wp-admin/edit.php"), null);
+        assert.equal(SketchyUrlCheck.hackedWordPressPage("/.well-known/change-password"), null);
+        assert.equal(SketchyUrlCheck.hackedWordPressPage("/wp-admin/office365.html"), "/wp-admin/");
+    });
+});

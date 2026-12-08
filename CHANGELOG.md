@@ -2,6 +2,15 @@
 
 Short, per-release summary of what changed. The full technical account is CHANGELOG_HISTORY.md.
 
+## 3.8.0
+- **Two new small signs in the download check** (from 3P Matrix 6.1.0, owner 2026-12-07): a download host with an odd
+  domain name (very long, five or more hyphens, "--" outside punycode, or an underscore), and a file served from a
+  WordPress system folder (/wp-includes/, /wp-admin/, a plugin or theme folder, /.well-known/) — where kits on hacked
+  sites drop files. Files from wp-content/uploads do not count: real WordPress sites keep their downloads there. Both
+  are small: they add up with other signs, never warn alone. Shared library files identical to 3P Matrix's again.
+- **Lists release 2026.12.08** (with the owner-approved review of 2026.12.04-4): abused-TLD scores 27 → 38, risky
+  platforms 48 → 50 — they only feed the download rating.
+
 ## 3.7.0
 - **Never runs with an old background worker:** when you replace an unpacked DownloadSentinel folder with a newer
   version, opening the popup restarts the extension by itself (it used to keep the old code until you pressed reload).

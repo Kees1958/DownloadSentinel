@@ -134,6 +134,11 @@ export const CombinationScoring = (function () {
         // (paypal-login.vercel.app). URL_SHAPE, not HOST_IDENTITY: it must STACK
         // with the platform's own list hit (HOST_IDENTITY), not be swallowed by it.
         PlatformBrand:       "URL_SHAPE",
+        // 3P Matrix next version (owner 2026-12-07) — site check only, both about HOW the page was reached:
+        // a page opened from a WordPress system folder (a kit on a hacked site), and a redirect chain through
+        // many different sites. One route family: only the worse of the two counts.
+        HackedWordPress:     "DELIVERY",
+        RedirectChain:       "DELIVERY",
     });
 
     // ─────────────────────────────────────────────────────────────────────────
