@@ -15,6 +15,10 @@
  *   5. Lookalike character substitution            → SCORES.LOOKALIKE_CHAR (generic + brand normalisation)
  *   6. Opaque/parameterised download path          → SCORES.OPAQUE_PATH
  *   7. Registered domain starting with "www-"       → SCORES.WWW_DASH_DOMAIN (3P Matrix 5.1.3)
+ *   8. Odd domain-name shape (long, many hyphens,   → SCORES.DOMAIN_SHAPE, once (3P Matrix next version)
+ *      "--" outside punycode, underscore)
+ *   9. A file served from a WordPress system folder → SCORES.WORDPRESS_SYSTEM_FILE (3P Matrix next version)
+ *      (downloads; pages use hackedWordPressPage() — 3P Matrix core/site-scorer.js scores that itself)
  *
  * Dropped vs. original sketch:
  *   - Brand name in path  (too much noise)
@@ -75,8 +79,35 @@ export const SketchyUrlCheck = (function () {
         // A SUBDOMAIN like "www-01.ibm.com" is not this pattern (the registered domain is ibm.com).
         // Measured on CrUX top 1M (2026-11-24): 137 hits, mostly copy-cat download/piracy sites; the one
         // legitimate family is Google Translate's page proxy (www-<site>-com.translate.goog) — exempt.
-        WWW_DASH_DOMAIN:        90
+        WWW_DASH_DOMAIN:        90,
+        // 3P Matrix next version (owner 2026-12-07): a host name shaped the way throw-away
+        // phishing hosts are — very long, many hyphens, "--" outside punycode, or an underscore. Counted ONCE however
+        // many shapes match. A small signal: 45 → Math.round(0.45 × HOST_SKETCHY_URL_BASE −35) = −16, just past
+        // CombinationScoring's STACK_MIN_SIGNAL (−15) — it adds up with other signs (small-signal rule), never warns alone.
+        DOMAIN_SHAPE:           45,
+        // 3P Matrix next version: a file served from a WordPress SYSTEM folder (wp-includes, wp-admin, a plugin or
+        // theme folder) or /.well-known/ — where kits on hacked sites drop their payload. Not wp-content/uploads:
+        // real WordPress sites serve their own downloads there. Small signal, same weight as DOMAIN_SHAPE.
+        WORDPRESS_SYSTEM_FILE:  45
     });
+    // Item 8 — domain shape thresholds (host name as typed, lower case).
+    const DOMAIN_SHAPE = Object.freeze({
+        LONG_HOST_CHARS:   60,      // longer host names are rare outside cloud-storage endpoints
+        MANY_HYPHENS:       5,      // hyphens in the whole host name
+        DOUBLE_HYPHEN:     "--",    // allowed only in punycode labels ("xn--")
+        PUNYCODE_PREFIX:   "xn--",
+        UNDERSCORE:        "_"      // not valid in a host name; browsers accept it in subdomains
+    });
+    // Items 9 and hackedWordPressPage() — WordPress folders (lower-case path prefixes).
+    const WP_SYSTEM_FOLDERS = Object.freeze(["/wp-includes/", "/wp-admin/", "/wp-content/plugins/", "/wp-content/themes/"]);
+    const WP_PAGE_FOLDERS   = Object.freeze(["/wp-includes/", "/wp-content/"]);      // any page-like file below these
+    const WP_ADMIN_FOLDER   = "/wp-admin/";                                          // the real admin is .php: only .htm(l) pages count
+    const WELL_KNOWN_FOLDER = "/.well-known/";
+    // /.well-known/ names a browser or a service legitimately opens (Chrome's "change password" button opens the first).
+    const WELL_KNOWN_EXEMPT = Object.freeze(["change-password", "openid-configuration", "oauth-authorization-server",
+                                            "webfinger", "nodeinfo", "host-meta", "acme-challenge/"]);
+    const PAGE_LIKE_RE = /(?:\/|\/[^/.]+|\.(?:php|html?|shtml))$/;               // a folder, no extension, or a web page
+    const HTML_PAGE_RE = /\.html?$/;
     const WWW_DASH_PREFIX = "www-";
     const WWW_DASH_EXEMPT_SUFFIXES = Object.freeze([".translate.goog"]);   // proxies that name hosts this way
 
@@ -200,9 +231,75 @@ export const SketchyUrlCheck = (function () {
             }
         }
 
+        // ── 8. Odd domain-name shape (3P Matrix next version) ─────────────────
+        {
+            const reasons = domainShapeReasons(host);
+            if (reasons.length) {
+                score += SCORES.DOMAIN_SHAPE;
+                signals.push(`Unusual domain name: ${reasons.join(", ")} (+${SCORES.DOMAIN_SHAPE})`);
+            }
+        }
+
+        // ── 9. File from a WordPress system folder (3P Matrix next version) ───
+        {
+            const folder = wordPressSystemFolderOf(pathname);
+            if (folder) {
+                score += SCORES.WORDPRESS_SYSTEM_FILE;
+                signals.push(`File served from a WordPress system folder (${folder}) — where kits on hacked sites drop files (+${SCORES.WORDPRESS_SYSTEM_FILE})`);
+            }
+        }
+
         return { score: Math.max(0, Math.min(100, score)), signals };
     }
 
-    return { check };
+    // Item 8: the shapes a host name has, as short phrases ([] = none).
+    function domainShapeReasons(host) {
+        const h = String(host || "").toLowerCase();
+        const reasons = [];
+        if (h.length > DOMAIN_SHAPE.LONG_HOST_CHARS) reasons.push(`very long (${h.length} characters)`);
+        const hyphens = h.split("-").length - 1;
+        if (hyphens >= DOMAIN_SHAPE.MANY_HYPHENS) reasons.push(`${hyphens} hyphens`);
+        if (h.split(".").some((label) => label.includes(DOMAIN_SHAPE.DOUBLE_HYPHEN) && !label.startsWith(DOMAIN_SHAPE.PUNYCODE_PREFIX))) {
+            reasons.push(`"${DOMAIN_SHAPE.DOUBLE_HYPHEN}" in a name`);
+        }
+        if (h.includes(DOMAIN_SHAPE.UNDERSCORE)) reasons.push("an underscore");
+        return reasons;
+    }
+
+    // Item 9: the WordPress system folder (or /.well-known/) a FILE is served from, else null. Lower-case path.
+    function wordPressSystemFolderOf(pathname) {
+        const p = String(pathname || "").toLowerCase();
+        for (const folder of WP_SYSTEM_FOLDERS) if (p.includes(folder)) return folder;
+        if (p.includes(WELL_KNOWN_FOLDER) && !isExemptWellKnown(p)) return WELL_KNOWN_FOLDER;
+        return null;
+    }
+
+    function isExemptWellKnown(p) {
+        const rest = p.slice(p.indexOf(WELL_KNOWN_FOLDER) + WELL_KNOWN_FOLDER.length);
+        return WELL_KNOWN_EXEMPT.some((name) => rest.startsWith(name));
+    }
+
+    /**
+     * 3P Matrix next version (owner 2026-12-07) — a PAGE opened from a WordPress system folder: a folder, an
+     * extensionless or a web-page address (.php/.html) under /wp-includes/ or /wp-content/, an .html page under
+     * /wp-admin/ (the real admin is .php), or a page under /.well-known/ (exempt: the names browsers and services
+     * open legitimately). Real visitors practically never open pages there; phishing kits on hacked WordPress sites
+     * live there. Images, scripts and other files are not pages: no hit (a photo in wp-content/uploads is fine).
+     * @param {string} pathname
+     * @returns {string|null} the folder that matched
+     */
+    function hackedWordPressPage(pathname) {
+        const p = String(pathname || "").toLowerCase();
+        for (const folder of WP_PAGE_FOLDERS) {
+            const at = p.indexOf(folder);
+            if (at >= 0 && p.length > at + folder.length && PAGE_LIKE_RE.test(p)) return folder;
+        }
+        if (p.includes(WP_ADMIN_FOLDER) && HTML_PAGE_RE.test(p)) return WP_ADMIN_FOLDER;
+        const wk = p.indexOf(WELL_KNOWN_FOLDER);
+        if (wk >= 0 && p.length > wk + WELL_KNOWN_FOLDER.length && PAGE_LIKE_RE.test(p) && !isExemptWellKnown(p)) return WELL_KNOWN_FOLDER;
+        return null;
+    }
+
+    return { check, hackedWordPressPage };
 
 })();

@@ -5,6 +5,18 @@ The brief user-facing summary is CHANGELOG.md.
 
 ---
 
+## 3.8.0 — domain-shape and WordPress-folder signals from 3P Matrix 6.1.0 (2026-12-08)
+
+`protection/SketchyUrlCheck.js` and `protection/CombinationScoring.js` copied unchanged from 3P Matrix 6.1.0 (the
+same base as DS 3.7.0, so a straight copy): SketchyUrlCheck item 8 domain shape (DOMAIN_SHAPE 45 → −16 with
+HOST_SKETCHY_URL_BASE, counted once), item 9 file from a WordPress system folder (WORDPRESS_SYSTEM_FILE 45; not
+wp-content/uploads), and `hackedWordPressPage()` (used by the site check of 3P Matrix and Safe Surfing Sentinel, not
+by DS). CombinationScoring FAMILY_MAP gains HackedWordPress and RedirectChain (DELIVERY) — site-check sources DS
+never produces, mapped so the shared file stays identical. Both new download signals are small (URL_SHAPE family via
+SketchyUrl): the small-signal rule decides whether they add up. Lists 2026.12.08 synced (was -2; content = -4 plus a comment-only change).
+
+- **tools 3.8.0:** SketchyUrlCheck.test.js — 9 cases for items 8–9 and hackedWordPressPage(); shared-lists.json → 2026.12.08.
+
 ## 3.7.0 — data lists from Shared_Extension_Utilities; one release zip; stale-worker guard (2026-12-04)
 
 - **Stale-worker guard (family rule, owner 2026-12-04):** new MSG.GET_WORKER_VERSION (router case: the version the worker

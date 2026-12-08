@@ -4,8 +4,8 @@ Since 2026-12-04 the programming principles of all Kees1958 extensions live in o
 **[Shared_Extension_Utilities/principles](https://github.com/Kees1958/Shared_Extension_Utilities/tree/main/principles)**
 
 - `FAMILY_RULES.md`: the owner's standing rules for every extension. Read first; it wins where a manual differs.
-- `Xplainer_Programming_principles_audit.md`: the full manual DownloadSentinel follows, shared with 3P Matrix, Safe
-  Surfing Sentinel and 3D Matrix Evolution.
+- `PROGRAMMING_PRINCIPLES.md`: the one full manual for every extension (merged 2026-12-04 from the 3PM-family and
+  uBD manuals; Appendix A lists the few numbers that changed).
 
 ## DownloadSentinel's own rules
 - **`util/` and `protection/` are shared code.** 3P Matrix and Safe Surfing Sentinel carry them as

@@ -2,12 +2,12 @@
 
 /**
  * RiskyHostingSites.default.js — GENERATED FILE. Do not hand-edit; rebuild with
- * tools/build-curated-lists.mjs (curated — re-run after editing tools/lists-src — data-sources.json).
+ * tools/build-curated-lists.mjs (curated — re-run after editing sources/curated — data-sources.json).
  *
  * User-upload / file-sharing platforms: [{ host, score, exact }] (exact false = host or any subdomain).
- * Curated: tools/lists-src/RiskyHostingSites.json.
+ * Curated: sources/curated/RiskyHostingSites.json.
  * Content: 59 entries.
- * Generated: 2026-11-03T10:21:59.735Z
+ * Generated: 2026-12-04T21:28:06.324Z
  *
  * Precompiled format (3P Matrix 4.5.4): the data is ONE JSON string, parsed by util/RiskyHostingSites.js on its
  * first lookup (util/LazyJson.js) — never at service-worker start. Format: tools/list-modules.mjs.
