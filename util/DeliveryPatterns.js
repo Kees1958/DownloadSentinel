@@ -129,6 +129,12 @@ export const DeliveryPatterns = (function () {
         "github.io", "vercel.app", "netlify.app", "pages.dev", "workers.dev", "web.app", "firebaseapp.com",
         "onrender.com", "fly.dev", "surge.sh",
     ]);
+    // 6.2.0 (3P Matrix, owner 2026-12-09, design §5.2) — hosts on the SuspiciousDomains list that serve NOTHING but
+    // user uploads: every address there is someone's file, so the site check never gives them the "listed site
+    // itself is safe to visit" exception (that exception is for platforms with their own pages: discord.com, bit.ly).
+    const UPLOADS_ONLY_HOSTS = Object.freeze([
+        "gist.githubusercontent.com", "catbox.moe", "pixeldrain.com", "file.io", "raw.githack.com",
+    ]);
     // Platforms whose subdomain label is an ACCOUNT name the brand itself
     // registered (microsoft.github.io is Microsoft's GitHub organisation): a
     // label that IS exactly the brand keyword is not impersonation there.
@@ -191,6 +197,10 @@ export const DeliveryPatterns = (function () {
         return a !== null && a === companyOf(hostB);
     }
 
+    function isUploadsOnlyHost(domain) {
+        return !!domain && UPLOADS_ONLY_HOSTS.includes(String(domain).toLowerCase());
+    }
+
     function isOpenPlatform(domain) {
         return !!domain && OPEN_PLATFORMS.includes(String(domain).toLowerCase());
     }
@@ -216,6 +226,7 @@ export const DeliveryPatterns = (function () {
         companyOf,
         sameCompany,
         isOpenPlatform,
+        isUploadsOnlyHost,     // 6.2.0
         brandOnPlatform,
         mirrorNetworkOf,
         platformDownloadLinkOf,

@@ -173,16 +173,18 @@ describe("SketchyUrlCheck — registered domain starting with \"www-\"", () => {
     const WWW_DASH_SUBDOM = "https://www-01.ibm.com/support/";          // registered domain is ibm.com
     const TRANSLATE_PROXY = "https://www-scribd-com.translate.goog/doc/1"; // exempt proxy naming
 
+    // Next version (3P Matrix 6.2.0): a level-1 hard fact of its own (WwwDomain, always warns) — wwwDashDomain(host);
+    // no longer part of the sketchy-URL score.
+    const host = (url) => new URL(url).hostname;
     test("a \"www-\" registered domain is flagged", () => {
-        const r = SketchyUrlCheck.check(FAKE_WWW_DASH);
-        assert.ok(r.score > 0);
-        assert.ok(r.signals.some(s => s.includes("www-")));
+        assert.equal(SketchyUrlCheck.wwwDashDomain(host(FAKE_WWW_DASH)), true);
+        assert.ok(!SketchyUrlCheck.check(FAKE_WWW_DASH).signals.some(s => s.includes("www-")));   // not counted twice
     });
     test("a \"www-\" SUBDOMAIN of a real site is not this pattern", () => {
-        assert.ok(!SketchyUrlCheck.check(WWW_DASH_SUBDOM).signals.some(s => s.includes("www-")));
+        assert.equal(SketchyUrlCheck.wwwDashDomain(host(WWW_DASH_SUBDOM)), false);
     });
     test("Google Translate's proxy host is exempt", () => {
-        assert.ok(!SketchyUrlCheck.check(TRANSLATE_PROXY).signals.some(s => s.includes("www-")));
+        assert.equal(SketchyUrlCheck.wwwDashDomain(host(TRANSLATE_PROXY)), false);
     });
 });
 

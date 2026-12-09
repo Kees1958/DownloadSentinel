@@ -15,6 +15,8 @@ import { CombinationScoring } from "../../protection/CombinationScoring.js";
 import { BrowserProtection } from "../../protection/BrowserProtection.js";
 import { APP } from "../../util/AppConstants.js";
 import { DownloadShape } from "../../util/DownloadShape.js";
+import { WarnPolicy } from "../../protection/WarnPolicy.js";   // next version — the no-file-type reason
+import { RiskyHostingSites } from "../../util/RiskyHostingSites.js";
 
 const { FILE_TYPE } = FilenameAnalysis;
 
@@ -118,38 +120,46 @@ describe("R4 — visible extension vs MIME type", () => {
     });
 });
 
-describe("Check 26 — ExtensionlessBinary in the host score", () => {
+// Next version (3P Matrix 6.2.0, owner 2026-12-09): an extensionless program is an OS-aware file-type sign
+// ("FileType", Check 11) — Windows cannot start it (×0.5), macOS/Linux must make it executable first (×1.0), OS unknown
+// counts as a direct threat. No "always warn" any more. Large/huge sizes keep their own sign (ExtensionlessSizeTiers).
+describe("Extensionless binary — the OS-aware file-type sign", () => {
     const baseParams = () => ({
         dnsChecks: [{ status: "ALLOWED" }], rdap: null,
         domainHit: null, tldHit: null, sketchyUrl: null,
         mimeResult: null, sizeResult: null, riskyHosting: null,
-        url: DISCORD_URL,
+        url: DISCORD_URL, fileType: FILE_TYPE.UNKNOWN_BINARY, isUnknownBinary: true, ext: "",
     });
-
-    test("adds its own breakdown entry with the configured score", () => {
-        const r = ScoringEngineV2.evaluateHostReputation({ ...baseParams(), fileType: FILE_TYPE.UNKNOWN_BINARY, isUnknownBinary: true });
-        const entry = r.breakdown.find(b => b.source === "ExtensionlessBinary");
-        assert.ok(entry);
-        assert.equal(entry.score, SCORING_CONFIG.EXTENSIONLESS_BINARY_SCORE);
+    const fileType = (os) => ScoringEngineV2.evaluateHostReputation({ ...baseParams(), os }).breakdown.find(b => b.source === "FileType");
+    // Next version (owner 2026-12-09): on Windows a file without any file type is the "no file type" case (a warning
+    // of its own, no base value); macOS / Linux need it made executable (action base); an unknown OS = direct.
+    test("adds a FileType base value by the OS; Windows = the no-file-type case", () => {
+        const win = fileType("win"), linux = fileType("linux"), unknown = fileType(null);
+        assert.ok(win && linux && unknown);
+        // With no other sign the base value is dropped (shown at 0, baseDropped, rawScore = the base value).
+        const base = (row) => row.rawScore ?? row.score;
+        assert.equal(base(win), 0);
+        assert.equal(win.meta.noFileType, true);
+        assert.equal(linux.meta.noFileType, false);
+        assert.ok(base(linux) < 0, "macOS / Linux: the action base value");
+        assert.ok(base(linux) > base(unknown), "OS unknown counts as a direct threat: heaviest");
+        assert.equal(WarnPolicy.downloadDecision({ entries: [{ ...win, source: "FileType" }] }).reason, WarnPolicy.REASON.NO_FILE_TYPE);
     });
-    test("absent when the flag is off (older callers unchanged)", () => {
-        const r = ScoringEngineV2.evaluateHostReputation({ ...baseParams() });
-        assert.equal(r.breakdown.find(b => b.source === "ExtensionlessBinary"), undefined);
+    test("absent when the file is not an extensionless binary (older callers unchanged)", () => {
+        const r = ScoringEngineV2.evaluateHostReputation({ ...baseParams(), fileType: undefined, isUnknownBinary: false });
+        assert.equal(r.breakdown.find(b => b.source === "FileType"), undefined);
     });
-    test("belongs to the FILE_DECEPTION family and is strong enough to stack", () => {
-        assert.equal(CombinationScoring.FAMILY_MAP.ExtensionlessBinary, "FILE_DECEPTION");
-        assert.ok(SCORING_CONFIG.EXTENSIONLESS_BINARY_SCORE <= CombinationScoring.CONFIG.STACK_MIN_SIGNAL);
-    });
-    test("with a Discord risky-host hit, the risky host is NOT halved and both combine", () => {
-        const discord = { score: -20, label: "Download hosted on risky file sharing platform (cdn.discordapp.com)" };
-        const solo = ScoringEngineV2.evaluateHostReputation({ ...baseParams(), riskyHosting: { ...discord } });
-        const both = ScoringEngineV2.evaluateHostReputation({ ...baseParams(), riskyHosting: { ...discord }, fileType: FILE_TYPE.UNKNOWN_BINARY, isUnknownBinary: true });
-        assert.equal(solo.breakdown.find(b => b.source === "RiskyHosting").score, -10); // halved when alone
-        assert.equal(both.breakdown.find(b => b.source === "RiskyHosting").score, -20); // corroborated → full
+    test("with a Discord risky-host hit, the platform is NOT halved and both combine", () => {
+        const discord = RiskyHostingSites.lookup("cdn.discordapp.com");
+        const solo = ScoringEngineV2.evaluateHostReputation({ ...baseParams(), fileType: undefined, isUnknownBinary: false, riskyHosting: discord });
+        const both = ScoringEngineV2.evaluateHostReputation({ ...baseParams(), os: "linux", riskyHosting: discord });
+        const soloRow = solo.breakdown.find(b => b.source === "RiskyHosting"), bothRow = both.breakdown.find(b => b.source === "RiskyHosting");
+        assert.ok(bothRow.score < soloRow.score, "corroborated → full, alone → halved");
         assert.ok(both.score < solo.score, `${both.score} should be worse than ${solo.score}`);
     });
-    test("the always-warn switch is declared (default on)", () => {
-        assert.equal(APP.EXTENSIONLESS_BINARY_ALWAYS_WARN, true);
+    test("the always-warn switch is gone", () => {
+        assert.equal(APP.EXTENSIONLESS_BINARY_ALWAYS_WARN, undefined);
+        assert.equal(DownloadShape.mustAlwaysWarn, undefined);
     });
 });
 
@@ -178,15 +188,13 @@ describe("DownloadShape — onChanged decisions shared by DS and 3P Matrix", () 
         assert.equal(DownloadShape.reevaluate(r1Record({ lateEntry: true }), "x.mp4").outcome, OUTCOME.KEEP);
         assert.equal(DownloadShape.reevaluate(null, "x").outcome, OUTCOME.KEEP);
     });
-    test("mustAlwaysWarn follows the switch and the R1 flag only", () => {
-        assert.equal(DownloadShape.mustAlwaysWarn(r1Record()), APP.EXTENSIONLESS_BINARY_ALWAYS_WARN);
-        assert.equal(DownloadShape.mustAlwaysWarn({ isUnknownBinary: false }), false);
-        assert.equal(DownloadShape.mustAlwaysWarn(null), false);
-    });
     test("contextOf copies only the fields checkHostReputation needs", () => {
-        assert.deepEqual(DownloadShape.contextOf({ visibleExt: "pdf", isUnknownBinary: 0, fpLevel: "LOW", other: 1 }),
-                         { visibleExt: "pdf", isUnknownBinary: false, fpLevel: "LOW" });
-        assert.deepEqual(DownloadShape.contextOf(undefined), { visibleExt: null, isUnknownBinary: false, fpLevel: null });
+        // Next version: no fpLevel / platformDeflator (owner 2026-12-09); + quietExts (the silenced file types).
+        assert.deepEqual(DownloadShape.contextOf({ visibleExt: "pdf", isUnknownBinary: 0, fpLevel: "LOW", os: "win", other: 1,
+                                                   quietExts: ["sh"] }),
+                         { visibleExt: "pdf", isUnknownBinary: false, os: "win", noClick: null, redirectSites: 0, quietExts: ["sh"] });
+        assert.deepEqual(DownloadShape.contextOf(undefined), { visibleExt: null, isUnknownBinary: false, os: null,
+                                                               noClick: null, redirectSites: 0, quietExts: [] });
     });
 });
 
@@ -201,14 +209,14 @@ describe("checkHostReputation — downloadContext end to end (network stubbed to
         else globalThis.fetch = originalFetch;
     });
 
-    test("the Discord sample gets ExtensionlessBinary + RiskyHosting", async () => {
+    test("the Discord sample gets the file-type sign + RiskyHosting", async () => {
         const c = classify(DISCORD_URL, "", OCTET);
         const r = await BrowserProtection.checkHostReputation(
             DISCORD_URL, c.fileType, c.ext, c.mime, 0, DISCORD_URL, c.isScript, null, null, false,
             "", false, null, { first: APP.DNS_NONE, second: APP.DNS_NONE },
             DownloadShape.contextOf(c));
         const sources = r.breakdown.map(b => b.source);
-        assert.ok(sources.includes("ExtensionlessBinary"), sources.join(","));
+        assert.ok(sources.includes("FileType"), sources.join(","));
         assert.ok(sources.includes("RiskyHosting"), sources.join(","));
         assert.ok(r.score < 0);
     });

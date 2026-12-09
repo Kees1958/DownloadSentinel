@@ -178,13 +178,6 @@ export const DangerousMimes = (function () {
     // served with this type would open a warning page.
     const AMBIGUOUS_CONTAINER_MIMES = new Set(["application/x-ole-storage"]);
 
-    const EXECUTABLE_MIMES = new Set(
-        Object.entries(MIME_TO_EXTS)
-            .filter(([mime, exts]) => !AMBIGUOUS_CONTAINER_MIMES.has(mime)
-                && exts.some(ext => DangerousExts.DANGEROUS.set.has(ext)))
-            .map(([mime]) => mime)
-    );
-
     // v3.4.0 (heuristic R4) — derived the same way as EXECUTABLE_MIMES: any
     // MIME whose mapped extensions include an archive/disk-image extension.
     // Used by FilenameAnalysis.classifyDownload() to monitor a file whose
@@ -193,6 +186,18 @@ export const DangerousMimes = (function () {
     const ARCHIVE_MIMES = new Set(
         Object.entries(MIME_TO_EXTS)
             .filter(([, exts]) => exts.some(ext => DangerousExts.ARCHIVE.set.has(ext)))
+            .map(([mime]) => mime)
+    );
+
+    // 3P Matrix 6.2.0: an archive MIME is never also an "executable MIME". Since .jar, .apk, .msix and .appx are
+    // programs in DangerousExts (no longer archives), application/zip — which also lists them as zip-based formats —
+    // would otherwise count as a program type, and every .docx / .epub / .whl served as zip would be checked as a
+    // program (and an "invoice.pdf" served as zip as a program instead of an archive). Same reasoning as the OLE
+    // container above: a container type is judged as a container.
+    const EXECUTABLE_MIMES = new Set(
+        Object.entries(MIME_TO_EXTS)
+            .filter(([mime, exts]) => !AMBIGUOUS_CONTAINER_MIMES.has(mime) && !ARCHIVE_MIMES.has(mime)
+                && exts.some(ext => DangerousExts.DANGEROUS.set.has(ext)))
             .map(([mime]) => mime)
     );
 

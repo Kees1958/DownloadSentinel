@@ -60,19 +60,26 @@
 
     <hr class="divider">
 
-    <!-- ── Silent when inconclusive ── -->
-    <div id="silentWhenInconclusiveSection" class="section locked">
+    <!-- ── When a warning appears (next version, owner 2026-12-09) ──
+         "Silent when inconclusive" is gone: the points rule (protection/WarnPolicy.js) always decides. The three
+         switches are the warning page's "don't warn me about this again" choices (APP.DOWNLOAD_SILENCE). -->
+    <div id="warnWhenSection" class="section locked">
         <div class="section-header">
-            <label class="toggle-label">
-                <input type="checkbox" id="silentWhenInconclusiveToggle">
-                <h2 style="margin:0;cursor:pointer;">Silent when inconclusive</h2>
-            </label>
+            <h2 style="margin:0;">When a warning appears</h2>
         </div>
-        <p class="opt-hint" style="margin-top:8px;">
-            Off by default. When enabled, a download that is neither clearly safe nor clearly risky
-            stays quiet below the false-positive setting's threshold (see below); while off, every
-            such download still gets a warning window.
-        </p>
+        <p class="opt-hint" style="margin-top:8px;" id="windowHint"></p>
+        <label class="toggle-label">
+            <input type="checkbox" id="notRunnableNotice">
+            <span class="toggle-text">Notice for files that cannot run on this computer</span>
+        </label>
+        <label class="toggle-label">
+            <input type="checkbox" id="noFileTypeWarning">
+            <span class="toggle-text">Warn about files without a file type (Windows)</span>
+        </label>
+        <label class="toggle-label">
+            <input type="checkbox" id="shellScriptWarning">
+            <span class="toggle-text">Warn about shell scripts (.sh) on macOS and Linux</span>
+        </label>
     </div>
 
     <hr class="divider">

@@ -25,7 +25,7 @@ export const Settings = (function () {
     const SETTINGS_KEY = "Settings";
     // Current schema version of the stored settings object (see "Schema migration" below for what it means). Declared
     // here, before the defaults that use it. 3.6.2: 2 (warning-colour default moved from red to grey).
-    const SETTINGS_SCHEMA_VERSION = 2;
+    const SETTINGS_SCHEMA_VERSION = 3;   // next version: 3 — "Silent when inconclusive" removed (owner 2026-12-09)
 
     // ── Default settings ──────────────────────────────────────────────────────
     // Every key must have a sensible default that works correctly on first
@@ -43,12 +43,12 @@ export const Settings = (function () {
         // Whether the user has provided a VT API key
         isVtApiKeySet: false,
 
-        // v3.5.3 (user request): splits the FP-reduction staged threshold (WarnPolicy, v3.5.2) out
-        // from "Silent when probably safe" below — OFF by default (user decision): every monitored
-        // download that is not auto-allowed below and has no exception gets a warning window,
-        // whatever its score (pre-v3.5.2 behaviour), until the user explicitly ticks this on. A
-        // brand new key with a sensible default — no migration needed.
-        silentWhenInconclusive: false,
+        // Next version (owner 2026-12-09): "Silent when inconclusive" is gone (migration 3 removes the stored key) —
+        // the points rule (protection/WarnPolicy.js) always decides: fewer than 2 points = quiet. These three are the
+        // "don't warn me about this again" choices (APP.DOWNLOAD_SILENCE), on by default, offered on the warning page.
+        notRunnableNotice:  true,    // notice "No issue on this computer" (the file cannot run here)
+        noFileTypeWarning:  true,    // Windows: warn about a file without any file type
+        shellScriptWarning: true,    // macOS / Linux: .sh and other shell scripts get the base value
 
         // Auto-allow when combined score exceeds threshold
         autoAllow: false,
@@ -136,6 +136,11 @@ export const Settings = (function () {
                 settings.warningColorG = APP.WARNING_COLOR_DEFAULT_G;
                 settings.warningColorB = APP.WARNING_COLOR_DEFAULT_B;
             }
+        } },
+        // Next version (owner 2026-12-09) — "Silent when inconclusive" is gone: release its stored key, so no stale
+        // setting stays in storage (the flat merge would otherwise carry it forever).
+        { toVersion: 3, migrate(settings) {
+            delete settings.silentWhenInconclusive;
         } }
     ];
 

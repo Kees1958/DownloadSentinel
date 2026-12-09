@@ -15,28 +15,24 @@
 //      domain age, TLD) — except that a platform's own download link may be
 //      explained on that platform's risky-host entry (the risky score stays).
 //      Never for WHAT the file is (disguise, format, content).
-//   2. CLUSTER — weak signals (score −1 … −14, weaker than
-//      CombinationScoring.CONFIG.STACK_MIN_SIGNAL) never stack on their own.
-//      When enough of them, from DIFFERENT families, occur together, they are
-//      summed into one WeakSignalCluster signal (which does stack). One fewer
-//      is needed on an open upload platform (a RiskyHosting host), where a
-//      good platform reputation says nothing about the uploaded file.
+//   2. (3P Matrix 6.2.0, owner 2026-12-09, option A: the weak-signal CLUSTER — several small oddities summed into
+//      one signal — is removed; small signs add up only by CombinationScoring's own rule: on a dubious source,
+//      without VirusTotal.)
 //   3. CREDIT — "established, well-known site": a small positive score when
 //      the host is on the top-sites list, HTTPS, DNS-resolved, and nothing is
 //      wrong with WHO or WHAT. Applied after combination; never cancels a
 //      deception signal (it does not apply when one exists).
 //
-// Which of these run, and the cluster threshold, is a per-FP-level STRATEGY
-// (CONFIG.FP_STRATEGIES) instead of only a score multiplier.
+// Next version (owner 2026-12-09): both steps always run — the FP reduction level only selects the VirusTotal
+// engines (the per-level strategy is gone).
 //
 // Public interface:
 //   DeliveryContext.CONFIG
-//   DeliveryContext.strategyFor(fpLevel)            -> frozen strategy
-//   DeliveryContext.apply({ results, url, originalUrl, fpLevel })
+//   DeliveryContext.apply({ results, url, originalUrl })
 //       -> { scoring, display }
-//          scoring: entries to combine (explained ones removed, cluster added)
+//          scoring: entries to combine (explained ones removed)
 //          display: every entry for the breakdown (explained ones at 0 + reason)
-//   DeliveryContext.creditFor({ scoring, url, isHttps, dnsResolved, fpLevel, isTopSite })
+//   DeliveryContext.creditFor({ scoring, url, isHttps, dnsResolved, isTopSite })
 //       -> credit entry { score, label, source } | null
 //
 // Pure: no chrome.* access, no shared mutable state; input arrays are never
@@ -50,29 +46,11 @@ export const DeliveryContext = (function () {
 
     const QUESTION   = CombinationScoring.QUESTION;
     const questionOf = CombinationScoring.questionOf;
-    function familyOf(source) { return CombinationScoring.FAMILY_MAP[source] ?? null; }
 
     // ─────────────────────────────────────────────────────────────────────────
     // CONFIG — every knob of this step, in one place.
     // ─────────────────────────────────────────────────────────────────────────
     const CONFIG = Object.freeze({
-        // FP reduction level → how the extension reasons (not only how hard it
-        // scores; the VT-unknown multiplier in SCORING_CONFIG still applies).
-        //   explainRouteQuirks  recognised delivery patterns stop counting
-        //   weakClusterMin      weak signals from this many families add up
-        //   establishedCredit   the "established, well-known site" credit
-        FP_STRATEGIES: Object.freeze({
-            HIGH:   Object.freeze({ explainRouteQuirks: true,  weakClusterMin: 4, establishedCredit: true  }),
-            MEDIUM: Object.freeze({ explainRouteQuirks: true,  weakClusterMin: 3, establishedCredit: true  }),
-            LOW:    Object.freeze({ explainRouteQuirks: false, weakClusterMin: 2, establishedCredit: false }),
-            NONE:   Object.freeze({ explainRouteQuirks: false, weakClusterMin: 2, establishedCredit: false }),
-        }),
-        DEFAULT_FP_LEVEL: "MEDIUM",            // when a caller passes none (older callers, tests)
-
-        OPEN_PLATFORM_CLUSTER_RELIEF: 1,       // one fewer weak signal needed on a RiskyHosting host
-        WEAK_CLUSTER_MIN_FLOOR:       2,       // a "cluster" is never a single signal
-        WEAK_CLUSTER_FLOOR:         -45,       // the summed cluster never scores below this
-
         ESTABLISHED_SITE_CREDIT:     10,       // positive score of the credit
 
         // Route signals and what can explain each. Keys are breakdown sources.
@@ -96,29 +74,10 @@ export const DeliveryContext = (function () {
             HiddenExtension:   "No file extension visible in the link",
             ProtocolDowngrade: "Switched from HTTPS to HTTP during the download",
         }),
-        // Plain names of weak oddities, for the cluster row.
-        ODDITY_NAMES: Object.freeze({
-            ReferrerMismatch: "unrelated referring page",
-            MessageOrigin:    "link from a chat or webmail",
-            UrlShortener:     "short link",
-            RDAP:             "fairly new domain",
-            RiskyHosting:     "file-sharing host",
-            TldList:          "often-abused domain ending",
-            SketchyUrl:       "odd-looking link",
-            HostList:         "host on a risk list",
-            DomainList:       "domain on a risk list",
-            StagingKeywords:  "lure words",
-            HiddenExtension:  "no extension in the link",
-        }),
-
         // WHO sources a "platform" explanation may coexist with (the risky-host
         // entry of that very platform); every other WHO signal still blocks.
         PLATFORM_TOLERATED_WHO: Object.freeze(new Set(["RiskyHosting"])),
     });
-
-    function strategyFor(fpLevel) {
-        return CONFIG.FP_STRATEGIES[fpLevel] ?? CONFIG.FP_STRATEGIES[CONFIG.DEFAULT_FP_LEVEL];
-    }
 
     function isNegative(entry) { return (entry.score ?? 0) < 0; }
 
@@ -159,50 +118,15 @@ export const DeliveryContext = (function () {
         });
     }
 
-    // ── 2. CLUSTER ───────────────────────────────────────────────────────────
-    // Worst entry per family; a family counts as "weak" only when even its
-    // worst member is weaker than the stacking floor.
-    function weakFamilies(results) {
-        const worst = new Map();
-        for (const entry of results) {
-            const family = familyOf(entry.source);
-            if (!family || !isNegative(entry) || entry.explained) continue;
-            if (!questionOf(entry.source)) continue;                       // NEUTRAL / CLUSTER never count
-            const cur = worst.get(family);
-            if (!cur || entry.score < cur.score) worst.set(family, entry);
-        }
-        return [...worst.values()].filter(e => e.score > CombinationScoring.CONFIG.STACK_MIN_SIGNAL);
-    }
-
-    function clusterFor(results, strategy) {
-        const weak = weakFamilies(results);
-        const openPlatform = results.some(r => r.source === "RiskyHosting" && isNegative(r));
-        const needed = Math.max(CONFIG.WEAK_CLUSTER_MIN_FLOOR,
-            strategy.weakClusterMin - (openPlatform ? CONFIG.OPEN_PLATFORM_CLUSTER_RELIEF : 0));
-        if (weak.length < needed) return null;
-        const sum = weak.reduce((acc, e) => acc + e.score, 0);
-        return {
-            score:  Math.max(CONFIG.WEAK_CLUSTER_FLOOR, sum),
-            label:  `${weak.length} small oddities together${openPlatform ? " on a file-sharing platform" : ""}: ` +
-                    weak.map(e => CONFIG.ODDITY_NAMES[e.source] ?? e.source).join(", "),
-            source: "WeakSignalCluster",
-            meta:   { members: weak.map(e => e.source), openPlatform },
-        };
-    }
-
-    function apply({ results, url, originalUrl = null, fpLevel = null }) {
-        const strategy  = strategyFor(fpLevel);
+    function apply({ results, url, originalUrl = null }) {
         const anchors   = anchorsFor(url, originalUrl);
-        const display   = strategy.explainRouteQuirks ? explain(results, anchors) : results.slice();
+        const display   = explain(results, anchors);
         const scoring   = display.filter(e => !e.explained);
-        const cluster   = clusterFor(scoring, strategy);
-        if (cluster) { scoring.push(cluster); display.push(cluster); }
         return { scoring, display };
     }
 
     // ── 3. CREDIT ────────────────────────────────────────────────────────────
-    function creditFor({ scoring, url, isHttps, dnsResolved, fpLevel = null, isTopSite }) {
-        if (!strategyFor(fpLevel).establishedCredit) return null;
+    function creditFor({ scoring, url, isHttps, dnsResolved, isTopSite }) {
         if (!isHttps || !dnsResolved || !isTopSite) return null;
         const blocked = scoring.some(r => isNegative(r)
             && (questionOf(r.source) === QUESTION.WHO || questionOf(r.source) === QUESTION.WHAT));
@@ -216,5 +140,5 @@ export const DeliveryContext = (function () {
         };
     }
 
-    return { CONFIG, strategyFor, apply, creditFor };
+    return { CONFIG, apply, creditFor };
 })();

@@ -10,6 +10,9 @@ import { DeliveryPatterns } from "../../util/DeliveryPatterns.js";
 import { DeliveryContext } from "../../protection/DeliveryContext.js";
 import { CombinationScoring } from "../../protection/CombinationScoring.js";
 import { ScoringEngineV2, SCORING_CONFIG } from "../../protection/ScoringEngineV2.js";
+import { WarnPolicy } from "../../protection/WarnPolicy.js";
+import { RiskyHostingSites } from "../../util/RiskyHostingSites.js";
+import { APP } from "../../util/AppConstants.js";
 
 const CCLEANER = "https://bits.avcdn.net/productfamily_CCLEANER7/insttype_FREE/x";
 const sig = (source, score, label = source) => ({ source, score, label });
@@ -70,11 +73,12 @@ describe("DeliveryContext.apply — EXPLAIN", () => {
         assert.ok(display.every(e => e.explained && e.score === 0 && /normal for Gen Digital/.test(e.label) && e.rawLabel === e.source));
         assert.deepEqual(display.map(e => e.rawScore), [-12, -20]);
     });
-    test("nothing is explained at LOW / NONE — everything counts", () => {
-        for (const fpLevel of ["LOW", "NONE"]) {
-            const { scoring } = DeliveryContext.apply({ results: [sig("ReferrerMismatch", -12), sig("HiddenExtension", -20)], url: CCLEANER, fpLevel });
-            assert.deepEqual(sources(scoring).sort(), ["HiddenExtension", "ReferrerMismatch"], fpLevel);
-        }
+    // Next version (owner 2026-12-09): the FP level only selects VirusTotal engines — the explaining always runs.
+    test("explaining does not depend on the FP level any more (no per-level strategy)", () => {
+        assert.equal(DeliveryContext.strategyFor, undefined);
+        assert.equal(DeliveryContext.CONFIG.FP_STRATEGIES, undefined);
+        const { scoring } = DeliveryContext.apply({ results: [sig("ReferrerMismatch", -12), sig("HiddenExtension", -20)], url: CCLEANER, fpLevel: "NONE" });
+        assert.deepEqual(scoring, []);
     });
     test("any WHO problem blocks every vendor explanation", () => {
         const { scoring } = DeliveryContext.apply({
@@ -117,52 +121,16 @@ describe("DeliveryContext.apply — EXPLAIN", () => {
     });
 });
 
-describe("DeliveryContext.apply — CLUSTER", () => {
-    const trio = () => [sig("RDAP", -10), sig("ReferrerMismatch", -12), sig("MessageOrigin", -10)];
-    const unknownHost = "https://download-center-app.com/files/get.php?id=1";
-
-    test("three weak oddities from different families add up at MEDIUM", () => {
-        const { scoring } = DeliveryContext.apply({ results: trio(), url: unknownHost, fpLevel: "MEDIUM" });
-        const c = scoring.find(e => e.source === "WeakSignalCluster");
-        assert.ok(c);
-        assert.equal(c.score, -32);
-        assert.deepEqual(c.meta.members.sort(), ["MessageOrigin", "RDAP", "ReferrerMismatch"]);
-    });
-    test("thresholds follow the strategy: HIGH needs 4, LOW needs 2", () => {
-        assert.equal(DeliveryContext.apply({ results: trio(), url: unknownHost, fpLevel: "HIGH" })
-            .scoring.some(e => e.source === "WeakSignalCluster"), false);
-        const two = [sig("RDAP", -10), sig("ReferrerMismatch", -12)];
-        assert.equal(DeliveryContext.apply({ results: two, url: unknownHost, fpLevel: "MEDIUM" })
-            .scoring.some(e => e.source === "WeakSignalCluster"), false);
-        assert.equal(DeliveryContext.apply({ results: two, url: unknownHost, fpLevel: "LOW" })
-            .scoring.find(e => e.source === "WeakSignalCluster")?.score, -22);
-    });
-    test("two weak signals in ONE family are one oddity, not two", () => {
-        const sameFamily = [sig("ReferrerMismatch", -12), sig("UrlShortener", -14), sig("RDAP", -10)]; // both URL_SHAPE
-        assert.equal(DeliveryContext.apply({ results: sameFamily, url: unknownHost, fpLevel: "MEDIUM" })
-            .scoring.some(e => e.source === "WeakSignalCluster"), false);
-    });
-    test("a family whose worst member is strong is not 'weak' and is not re-counted", () => {
-        const r = [sig("ReferrerMismatch", -12), sig("SketchyUrl", -30), sig("RDAP", -10), sig("MessageOrigin", -10)];
-        const c = DeliveryContext.apply({ results: r, url: unknownHost, fpLevel: "MEDIUM" }).scoring.find(e => e.source === "WeakSignalCluster");
-        assert.equal(c, undefined); // URL_SHAPE is strong (−30) → weak families: HOST_AGE, ORIGIN = 2 < 3
-    });
-    test("open upload platform: one fewer needed (Discord exe: risky host + 2 weak → cluster at MEDIUM)", () => {
-        const r = [sig("RiskyHosting", -20), sig("ReferrerMismatch", -12), sig("MessageOrigin", -10)];
-        const c = DeliveryContext.apply({ results: r, url: "https://cdn.discordapp.com/attachments/1/2/x.exe", fpLevel: "MEDIUM" })
-            .scoring.find(e => e.source === "WeakSignalCluster");
-        assert.equal(c?.score, -22);
-        assert.equal(c.meta.openPlatform, true);
-    });
-    test("the cluster sum is floored", () => {
-        const many = [sig("RDAP", -14), sig("ReferrerMismatch", -14), sig("MessageOrigin", -14), sig("TldList", -14), sig("RiskyHosting", -14)];
-        const c = DeliveryContext.apply({ results: many, url: unknownHost, fpLevel: "LOW" }).scoring.find(e => e.source === "WeakSignalCluster");
-        assert.equal(c.score, DeliveryContext.CONFIG.WEAK_CLUSTER_FLOOR);
-    });
-    test("explained signals never feed the cluster", () => {
-        const r = [sig("ReferrerMismatch", -12), sig("MessageOrigin", -10), sig("UrlShortener", -14)];
-        assert.equal(DeliveryContext.apply({ results: r, url: CCLEANER, fpLevel: "MEDIUM" })
-            .scoring.some(e => e.source === "WeakSignalCluster"), false);
+// Next version (3P Matrix 6.2.0, owner 2026-12-09, option A): the weak-signal cluster is gone — small signs add up
+// only by CombinationScoring's own rule (on a dubious source, without VirusTotal).
+describe("DeliveryContext.apply — no weak-signal cluster (6.2.0)", () => {
+    test("three weak oddities from different families are NOT summed into a cluster signal", () => {
+        const trio = [sig("RDAP", -10), sig("ReferrerMismatch", -12), sig("MessageOrigin", -10)];
+        for (const fpLevel of ["HIGH", "MEDIUM", "LOW", "NONE"]) {
+            const { scoring, display } = DeliveryContext.apply({ results: trio, url: "https://download-center-app.com/files/get.php?id=1", fpLevel });
+            assert.equal(scoring.length, trio.length, fpLevel);
+            assert.equal(display.length, trio.length, fpLevel);
+        }
     });
 });
 
@@ -172,13 +140,13 @@ describe("DeliveryContext.creditFor", () => {
         const c = DeliveryContext.creditFor({ ...base, scoring: [sig("ReferrerMismatch", -12)] });
         assert.equal(c?.score, DeliveryContext.CONFIG.ESTABLISHED_SITE_CREDIT);
     });
-    test("no credit with any WHO or WHAT signal, without HTTPS/DNS/top-site, or at LOW/NONE", () => {
+    test("no credit with any WHO or WHAT signal, or without HTTPS/DNS/top-site (any FP level)", () => {
         assert.equal(DeliveryContext.creditFor({ ...base, scoring: [sig("MimeCheck", -45)] }), null);
         assert.equal(DeliveryContext.creditFor({ ...base, scoring: [sig("RDAP", -10)] }), null);
         assert.equal(DeliveryContext.creditFor({ ...base, scoring: [], isHttps: false }), null);
         assert.equal(DeliveryContext.creditFor({ ...base, scoring: [], dnsResolved: false }), null);
         assert.equal(DeliveryContext.creditFor({ ...base, scoring: [], isTopSite: false }), null);
-        assert.equal(DeliveryContext.creditFor({ ...base, scoring: [], fpLevel: "LOW" }), null);
+        assert.equal(DeliveryContext.creditFor({ ...base, scoring: [], fpLevel: "LOW" })?.score, DeliveryContext.CONFIG.ESTABLISHED_SITE_CREDIT);
     });
 });
 
@@ -197,27 +165,33 @@ describe("integration — evaluateHostReputation with the context step", () => {
         assert.deepEqual(r.breakdown.filter(b => b.explained).map(b => b.source), ["HiddenExtension"]);
         assert.equal(r.breakdown.some(b => b.source === "ReferrerMismatch"), false); // ccleaner.com ↔ avcdn.net: one company
     });
-    test("Discord attachment .exe from a chat (the 2026-10-24 screenshot): no false referrer signal, C7 fires, −35", () => {
+    // Next version (owner 2026-12-09): no ClassicLure sign — the platform and the chat link are two signs of their
+    // own (1 point each in WarnPolicy's points rule), so together they open the window.
+    test("Discord attachment .exe from a chat (the 2026-10-24 screenshot): no false referrer signal, platform + chat warn", () => {
         const r = ScoringEngineV2.evaluateHostReputation(params({
             url: "https://cdn.discordapp.com/attachments/1/2/Nitro_Generator.exe", referrer: "https://discord.com/channels/1061/1077",
-            riskyHosting: { score: -20, label: "Download hosted on risky file sharing platform (cdn.discordapp.com)" }, fpLevel: "MEDIUM" }));
+            riskyHosting: RiskyHostingSites.lookup("cdn.discordapp.com"), ext: "exe", os: "win" }));
         assert.equal(r.breakdown.some(b => b.source === "ReferrerMismatch"), false);
-        assert.equal(r.breakdown.find(b => b.source === "RiskyHosting").score, -20);       // corroborated → not halved
-        assert.ok(CombinationScoring.combineHostResults(r.breakdown).firedRules.includes("C7"));
-        assert.equal(r.score, -35);
-        assert.equal(r.classification, ScoringEngineV2.Classification.PROBABLY_SUSPICIOUS);
+        assert.equal(r.breakdown.some(b => b.source === "ClassicLure"), false);
+        assert.ok(r.breakdown.some(b => b.source === "RiskyHosting"));
+        assert.ok(r.breakdown.some(b => b.source === "MessageOrigin"));
+        assert.ok(r.breakdown.some(b => b.source === "FileType"));
+        const d = WarnPolicy.downloadDecision({ entries: r.breakdown });
+        assert.equal(d.points, 2);
+        assert.ok(d.warn);
     });
-    test("C7 needs BOTH a file-sharing host and a chat/webmail origin", () => {
-        const host = [{ source: "RiskyHosting", score: -20, label: "x" }, { source: "SketchyUrl", score: -30, label: "y" }];
-        assert.ok(!CombinationScoring.combineHostResults(host).firedRules.includes("C7"));
-        const chat = [{ source: "MessageOrigin", score: -10, label: "x" }, { source: "SketchyUrl", score: -30, label: "y" }];
-        assert.ok(!CombinationScoring.combineHostResults(chat).firedRules.includes("C7"));
+    test("C7 and the ClassicLure sign are gone; a chat link is always MessageOrigin", () => {
+        assert.ok(!CombinationScoring.COMBO_RULES.some(rule => rule.id === "C7"));
+        const noPlatform = ScoringEngineV2.evaluateHostReputation(params({
+            url: "https://example.com/x.exe", referrer: "https://discord.com/channels/1061/1077" }));
+        assert.equal(noPlatform.breakdown.some(b => b.source === "ClassicLure"), false);
+        assert.ok(noPlatform.breakdown.some(b => b.source === "MessageOrigin"));
     });
-    test("same download at LOW keeps both signals", () => {
+    test("same download at any FP level: the vendor explanation applies (no per-level strategy)", () => {
         const r = ScoringEngineV2.evaluateHostReputation(params({
             url: CCLEANER, referrer: "https://www.ccleaner.com/", fpLevel: "LOW",
             obfuscation: { type: "UNKNOWN_REVEALED", confirmedExt: "exe", fromCategory: "none", toCategory: "executable" } }));
-        assert.equal(r.score, SCORING_CONFIG.OBFUSCATION_UNKNOWN_SCORE);
+        assert.equal(r.score, 0);
     });
     test("a webmail referrer adds the MessageOrigin signal (ORIGIN family, a ROUTE question)", () => {
         const r = ScoringEngineV2.evaluateHostReputation(params({ url: "https://x.example/a.exe", referrer: "https://mail.google.com/mail/u/0/" }));
@@ -225,15 +199,18 @@ describe("integration — evaluateHostReputation with the context step", () => {
         assert.equal(m?.score, SCORING_CONFIG.MESSAGE_ORIGIN_SCORE);
         assert.equal(CombinationScoring.questionOf("MessageOrigin"), CombinationScoring.QUESTION.ROUTE);
     });
-    test("young domain + extension hidden until landing still fires rule C2", () => {
+    // Next version (3P Matrix 6.2.0): rule C2 is gone; a young domain with a hidden extension is two separate signs
+    // that add up (the extension hidden until landing is never explained on a very new domain).
+    test("young domain + extension hidden until landing: both signs count (C2 is gone)", () => {
         const r = ScoringEngineV2.evaluateHostReputation(params({
             url: "https://get-secure-update.top/dl/1", rdap: { score: -30, label: "5 days" },
             obfuscation: { type: "UNKNOWN_REVEALED", confirmedExt: "exe", fromCategory: "none", toCategory: "executable" } }));
-        const combined = CombinationScoring.combineHostResults(r.breakdown);
-        assert.ok(combined.firedRules.includes("C2"), combined.firedRules.join(","));
+        assert.ok(r.breakdown.some(b => b.source === "RDAP" && !b.explained));
+        assert.ok(r.breakdown.some(b => b.source === "HiddenExtension" && !b.explained));
+        assert.ok(!CombinationScoring.combineHostResults(r.breakdown).firedRules.includes("C2"));
     });
     test("every source the engine can produce has a family (or is the post-combination credit)", () => {
-        for (const s of ["HiddenExtension", "MessageOrigin", "WeakSignalCluster", "ExtensionlessBinary"]) {
+        for (const s of ["HiddenExtension", "MessageOrigin", "ExtensionlessBinary"]) {
             assert.ok(CombinationScoring.FAMILY_MAP[s], s);
         }
     });

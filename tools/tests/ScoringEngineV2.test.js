@@ -107,7 +107,8 @@ describe("ScoringEngineV2.evaluateHostReputation", () => {
         assert.ok(r.breakdown.some(b => b.source === "IpAddressCheck"));
     });
 
-    test("HTTP-only penalty fires only when a configured DNS check ALLOWED the domain", () => {
+    // Next version (3P Matrix 6.2.0, design §5.7): plain HTTP is risky everywhere — the DNS condition is gone.
+    test("HTTP-only penalty fires whether or not a DNS check ALLOWED the domain", () => {
         const allowed = ScoringEngineV2.evaluateHostReputation({
             dnsChecks: [{ status: "ALLOWED" }], rdap: null, domainHit: null, tldHit: null,
             sketchyUrl: null, mimeResult: null, sizeResult: null, riskyHosting: null,
@@ -120,7 +121,7 @@ describe("ScoringEngineV2.evaluateHostReputation", () => {
             sketchyUrl: null, mimeResult: null, sizeResult: null, riskyHosting: null,
             url: "http://example.com/file.exe"
         });
-        assert.ok(!unknown.breakdown.some(b => b.source === "ProtocolCheck"));
+        assert.ok(unknown.breakdown.some(b => b.source === "ProtocolCheck" && b.score === SCORING_CONFIG.HTTP_PENALTY));
     });
 
     test("HTTPS-to-HTTP downgrade is detected independently of the HTTP-only check", () => {
@@ -151,16 +152,17 @@ describe("ScoringEngineV2.evaluateHostReputation", () => {
         assert.ok(!r.breakdown.some(b => b.source === "UrlCredentials"));
     });
 
-    test("double-extension chain and script format both surface in the breakdown", () => {
+    // Next version (3P Matrix 6.2.0): the file type is one OS-aware sign ("FileType", replaces ScriptFormat).
+    test("double-extension chain and the file-type sign both surface in the breakdown", () => {
         const r = ScoringEngineV2.evaluateHostReputation({
             dnsChecks: [{ status: "ALLOWED" }], rdap: null, domainHit: null, tldHit: null,
             sketchyUrl: null, mimeResult: null, sizeResult: null, riskyHosting: null,
             url: "https://example.com/invoice.pdf.exe",
             doubleExt: { decoy: ".pdf", dangerous: "exe", repeatedDots: false },
-            isScript: true
+            ext: "exe", os: "win"
         });
         assert.ok(r.breakdown.some(b => b.source === "DoubleExtension" && b.score === SCORING_CONFIG.DOUBLE_EXTENSION_SCORE));
-        assert.ok(r.breakdown.some(b => b.source === "ScriptFormat" && b.score === SCORING_CONFIG.SCRIPT_FORMAT_SCORE));
+        assert.ok(r.breakdown.some(b => b.source === "FileType" && b.score < 0));
     });
 
     test("suspicious domain-list hit is scaled from the 0-100 input score", () => {
@@ -303,7 +305,7 @@ describe("ScoringEngineV2.evaluateHostReputation", () => {
             dnsChecks: [{ status: "ALLOWED" }], rdap: null,
             domainHit: { score: 100, matchedDomain: "evil.example" },
             tldHit: null, sketchyUrl: null, mimeResult: null, sizeResult: null, riskyHosting: null,
-            url: "https://evil.example/malware.ps1", isScript: true
+            url: "https://evil.example/malware.ps1", ext: "ps1", os: "win"
         });
         const combined = ScoringEngineV2.evaluateHostReputation({
             dnsChecks: [{ status: "ALLOWED" }], rdap: null,
@@ -311,7 +313,7 @@ describe("ScoringEngineV2.evaluateHostReputation", () => {
             tldHit: null, sketchyUrl: null, mimeResult: null, sizeResult: null, riskyHosting: null,
             url: "https://evil.example/malware.ps1"
         });
-        // domainOnly also sets isScript (a second family, FILE_FORMAT) —
+        // domainOnly also carries the file-type sign (a second family, FILE_FORMAT; next version: ext + OS) —
         // its combined score must be more negative than domainHit alone.
         assert.ok(domainOnly.score < combined.score);
         assert.equal(domainOnly.label, `2 heuristic risk signals detected — ${domainOnly.classification.toLowerCase()}`);
@@ -332,13 +334,15 @@ describe("ScoringEngineV2.evaluateHostReputation", () => {
         assert.equal(rdapEntry.score, -30); // raw, not doubled — doubling only applies when RDAP is alone
     });
 
-    test("v2.9.0: RDAP alone (no other signal) is still doubled, same as pre-v2.9.0 standalone behavior", () => {
+    // Next version (3P Matrix 6.2.0, owner 2026-12-09): the HOST_AGE doubling is gone (a single sign never turns red on
+    // its own); a very new domain as the only sign is WarnPolicy.youngDomainOnly()'s decision.
+    test("RDAP alone (no other signal) is no longer doubled", () => {
         const r = ScoringEngineV2.evaluateHostReputation({
             dnsChecks: [{ status: "ALLOWED" }], rdap: { score: -30, label: "registered 10 days ago" },
             domainHit: null, tldHit: null, sketchyUrl: null, mimeResult: null, sizeResult: null, riskyHosting: null,
             url: "https://new-domain.example/file.exe"
         });
-        assert.equal(r.score, -60); // -30 * 2
+        assert.equal(r.score, -30);
     });
 
     test("v2.9.0: DNS threat-intel hard rule still short-circuits combination entirely, even with other signals present", () => {
@@ -471,6 +475,9 @@ describe("ScoringEngineV2.evaluateHostReputation — Check 10b: RiskyHosting sol
         mimeResult: null, sizeResult: null,
     });
 
+    // Next version (3P Matrix 6.2.0): the platform rating counts ×PLATFORM_SIGN_FACTOR (÷ deflator, 1 here) as a sign;
+    // the solo halving is kept (owner 2026-12-09).
+    const platformSign = (rating) => Math.round(rating * SCORING_CONFIG.PLATFORM_SIGN_FACTOR);
     test("RiskyHosting alone (nothing else at all) is halved", () => {
         const r = ScoringEngineV2.evaluateHostReputation({
             ...baseParams(),
@@ -479,8 +486,8 @@ describe("ScoringEngineV2.evaluateHostReputation — Check 10b: RiskyHosting sol
         });
         const entry = r.breakdown.find(b => b.source === "RiskyHosting");
         assert.ok(entry);
-        assert.equal(entry.score, Math.round(-25 / SCORING_CONFIG.RISKY_HOSTING_SOLO_DIVISOR));
-        assert.match(entry.label, /halved/);
+        assert.equal(entry.score, Math.round(platformSign(-25) / SCORING_CONFIG.RISKY_HOSTING_SOLO_DIVISOR));
+        assert.doesNotMatch(entry.label, /halved/);   // the user never sees the calculation (design §5c level 5)
     });
 
     test("a weak signal below the stacking floor (e.g. dots/hyphens) does NOT block the halving", () => {
@@ -491,7 +498,7 @@ describe("ScoringEngineV2.evaluateHostReputation — Check 10b: RiskyHosting sol
             url: "https://downloads.sourceforge.net/project/x-y-z/x.exe",
         });
         const entry = r.breakdown.find(b => b.source === "RiskyHosting");
-        assert.equal(entry.score, Math.round(-25 / SCORING_CONFIG.RISKY_HOSTING_SOLO_DIVISOR));
+        assert.equal(entry.score, Math.round(platformSign(-25) / SCORING_CONFIG.RISKY_HOSTING_SOLO_DIVISOR));
     });
 
     test("a signal at or above the stacking floor (e.g. a MIME mismatch) blocks the halving", () => {
@@ -502,7 +509,7 @@ describe("ScoringEngineV2.evaluateHostReputation — Check 10b: RiskyHosting sol
             url: "https://downloads.sourceforge.net/project/x/x.exe",
         });
         const entry = r.breakdown.find(b => b.source === "RiskyHosting");
-        assert.equal(entry.score, -25); // full strength — not halved
+        assert.equal(entry.score, platformSign(-25)); // full sign strength — not halved
         assert.ok(!entry.label.includes("halved"));
     });
 
@@ -574,7 +581,8 @@ describe("ScoringEngineV2.evaluateHostReputation — v3.0.6: two-of-three DNS ch
         assert.equal(r.classification, ScoringEngineV2.classifyByScore(SCORING_CONFIG.HTTP_PENALTY));
     });
 
-    test("neither check ALLOWED (both UNKNOWN) — RDAP/HTTP gating stays closed, matching the old single-Quad9-UNKNOWN behavior", () => {
+    // Next version (3P Matrix 6.2.0): plain HTTP counts without the DNS gate (design §5.7).
+    test("neither check ALLOWED (both UNKNOWN) — plain HTTP still counts (no DNS gate since 3P Matrix 6.2.0)", () => {
         const r = ScoringEngineV2.evaluateHostReputation({
             dnsChecks: [
                 { status: "UNKNOWN", provider: "quad9", providerLabel: "Quad9" },
@@ -584,7 +592,7 @@ describe("ScoringEngineV2.evaluateHostReputation — v3.0.6: two-of-three DNS ch
             mimeResult: null, sizeResult: null, riskyHosting: null,
             url: "http://example.com/file.exe"
         });
-        assert.ok(!r.breakdown.some(b => b.source === "ProtocolCheck"));
+        assert.ok(r.breakdown.some(b => b.source === "ProtocolCheck"));
     });
 
     test("legacy single `quad9` param still works unchanged (backward compatibility)", () => {

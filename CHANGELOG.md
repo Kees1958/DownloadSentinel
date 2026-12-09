@@ -2,6 +2,27 @@
 
 Short, per-release summary of what changed. The full technical account is CHANGELOG_HISTORY.md.
 
+## Next version
+- **A warning only when it matters — the points rule** (with 3P Matrix, owner 2026-12-09): a program or script is a
+  starting point, not a warning. Each other sign gives points: serious ones 2 (a very new domain, a free DDNS address,
+  a risky-host list, a disguised file type), small ones 1 (a file-sharing site such as GitHub, a link from a chat or
+  webmail, HTTP, a redirect chain, lure words …). From **2 points** the warning window opens; known threats and
+  disguised files always warn. Git from GitHub stays quiet; the same file linked in a chat warns.
+- **A file that cannot run on your computer** (a .sh or .py on Windows, an .exe on Linux) gets a small notice "No issue
+  on this computer" with the reason, and a tick box to stop these notices.
+- **A file without any file type on Windows** gets a warning, with a tick box to stop these warnings. A missing
+  extension is read from the server's file type first (an .exe sent without a name is still an .exe).
+- **Shell scripts (.sh) on macOS and Linux** count as programs; a tick box on the warning page stops that.
+- **"Silent when inconclusive" is gone** (the points rule decides for everyone); **the false-positive setting now only
+  chooses which VirusTotal engines count**. Options shows the three new switches under "When a warning appears".
+- **The warning shows the signs with a line on why they count**, never the score (as in 3P Matrix 6.2.0). **The
+  verdict follows the decision**: Probably Safe (no sign), Probably Inconclusive (one small sign, quiet), Probably
+  Suspicious (a warning), Probably Malicious (a known threat or a disguised file) — also in the popup's quiet list.
+- **Files from a home NAS or router address** (synology.me, myfritz.net, myqnapcloud.com …) are not on the risk lists
+  any more; their standard ports count as usual.
+- **Shared library from 3P Matrix 6.2.0 and the redesign**: one extension list per OS, file-sharing sites rated by how
+  hard they make abuse, the classic-lure, cluster and active-threat rules removed. Lists release 2026.12.09.
+
 ## 3.8.0
 - **Two new small signs in the download check** (from 3P Matrix 6.1.0, owner 2026-12-07): a download host with an odd
   domain name (very long, five or more hyphens, "--" outside punycode, or an underscore), and a file served from a

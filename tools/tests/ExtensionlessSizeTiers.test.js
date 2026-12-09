@@ -15,6 +15,7 @@ import { RiskyHostingSites } from "../../util/RiskyHostingSites.js";
 
 const SOURCE = "ExtensionlessBinary";
 const SIZE_SOURCE = "SizeCheck";
+const FILE_TYPE_SOURCE = "FileType";                         // next version: the OS-aware file-type sign
 const FILE_HOST = "cdn.discordapp.com";                      // the real case (3P Matrix 4.5.6)
 const risky = RiskyHostingSites.lookup(FILE_HOST);
 const LARGE = SCORING_CONFIG.LARGE_EXTENSIONLESS_BINARY_MIN_BYTES;
@@ -36,14 +37,23 @@ describe("Check 26 size tiers (v3.5.5)", () => {
         assert.equal(HUGE, MimeCheck.VT_MAX_BYTES);
         assert.equal(HUGE, SCORING_CONFIG.VT_MAX_BYTES);
     });
-    test("tiers get heavier with size", () => {
-        assert.ok(SCORING_CONFIG.LARGE_EXTENSIONLESS_BINARY_SCORE < SCORING_CONFIG.EXTENSIONLESS_BINARY_SCORE);
+    // Next version (3P Matrix 6.2.0): the NORMAL tier is the file type × OS sign ("FileType"); only the large and huge
+    // tiers keep their own "ExtensionlessBinary" row (owner 2026-12-09: a large program without an extension is
+    // suspicious by itself).
+    test("tiers get heavier with size (large below the normal file-type sign's base)", () => {
+        assert.ok(SCORING_CONFIG.LARGE_EXTENSIONLESS_BINARY_SCORE < SCORING_CONFIG.FILE_TYPE_BASE);
         assert.ok(SCORING_CONFIG.HUGE_EXTENSIONLESS_BINARY_SCORE < SCORING_CONFIG.LARGE_EXTENSIONLESS_BINARY_SCORE);
     });
-    test("size unknown (0) → normal signal (re-scored at completion)", () =>
-        assert.equal(entry(run(0)).score, SCORING_CONFIG.EXTENSIONLESS_BINARY_SCORE));
-    test("just below the large limit → normal signal", () =>
-        assert.equal(entry(run(LARGE - 1)).score, SCORING_CONFIG.EXTENSIONLESS_BINARY_SCORE));
+    test("size unknown (0) → only the file-type sign (re-scored at completion)", () => {
+        const r = run(0);
+        assert.equal(has(r, SOURCE), false);
+        assert.equal(has(r, FILE_TYPE_SOURCE), true);
+    });
+    test("just below the large limit → only the file-type sign", () => {
+        const r = run(LARGE - 1);
+        assert.equal(has(r, SOURCE), false);
+        assert.equal(has(r, FILE_TYPE_SOURCE), true);
+    });
     test("at the large limit → large signal, Probably Suspicious", () => {
         const r = run(LARGE);
         assert.equal(entry(r).score, SCORING_CONFIG.LARGE_EXTENSIONLESS_BINARY_SCORE);
@@ -63,9 +73,10 @@ describe("Check 26 size tiers (v3.5.5)", () => {
         assert.ok(huge.score < large.score);
         assert.equal(huge.classification, C.PROBABLY_SUSPICIOUS);
     });
-    test("huge but not from a file-sharing host → normal signal, SizeCheck kept", () => {
+    test("huge but not from a file-sharing host → only the file-type sign, SizeCheck kept", () => {
         const r = run(HUGE + ONE_MB, { riskyHosting: null });
-        assert.equal(entry(r).score, SCORING_CONFIG.EXTENSIONLESS_BINARY_SCORE);
+        assert.equal(has(r, SOURCE), false);
+        assert.equal(has(r, FILE_TYPE_SOURCE), true);
         assert.equal(has(r, SIZE_SOURCE), true);
     });
     test("a file with an extension: SizeCheck kept, no Check 26", () => {

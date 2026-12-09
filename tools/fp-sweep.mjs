@@ -40,13 +40,13 @@
 //      exactly as BrowserProtection.checkHostReputation() gets them.
 //
 // v3.5.0 — FLOWS (corpus "flows"): complete download journeys (referrer,
-// redirect, domain age, extension hidden at start), each scored at every FP
-// reduction level with VirusTotal unknown, exactly as background.js scales it
-// (ScoringEngineV2.scaleHostScoreForUnknownVt). Gates (FLOW_GATES below):
-//   expect "quiet" (legit) — below Probably Suspicious at HIGH and MEDIUM,
-//                            never Probably Malicious at LOW (NONE: listed only)
-//   expect "flag"  (attack) — Probably Suspicious or worse, or always-warned
-//                            (R1), at MEDIUM, LOW and NONE (HIGH: listed only)
+// redirect, domain age, extension hidden at start), scored with VirusTotal unknown.
+// Next version (owner 2026-12-09, project doc claude/warning-redesign-2026-12-09.md §I): the POINTS RULE decides the
+// window (protection/WarnPolicy.js), the same for every FP level (that level only selects VirusTotal engines), so a
+// flow is scored once. Gates:
+//   expect "quiet" (legit)  — no warning window (a "No issue on this computer" notice is fine)
+//   expect "flag"  (attack) — the warning window opens
+// knownGood (as-is) must not open the warning window either, unless the entry carries "acceptedRisk".
 //
 // Usage:
 //   node tools/fp-sweep.mjs              — run the sweep against the saved baseline
@@ -63,10 +63,11 @@ import { SuspiciousTlds } from "../util/SuspiciousTlds.js";
 import { RiskyHostingSites } from "../util/RiskyHostingSites.js";
 import { HostList } from "../util/HostList.js";
 import { SketchyUrlCheck } from "../protection/SketchyUrlCheck.js";
+import { StagingCheck } from "../protection/StagingCheck.js";   // next version — lure words / staging format, as BrowserProtection
 import { MimeCheck } from "../protection/MimeCheck.js";
 import { ScoringEngineV2 } from "../protection/ScoringEngineV2.js";
 import { DownloadShape } from "../util/DownloadShape.js";
-import { WarnPolicy } from "../protection/WarnPolicy.js";   // v3.5.2 — window shown yes/no
+import { WarnPolicy } from "../protection/WarnPolicy.js";   // v3.5.2 — window shown yes/no (next version: points)
 
 const { TOOLS_ROOT: ROOT } = repoPaths(import.meta.url);   // v3.6.0 layout: tools/ holds tests/fixtures/
 const CORPUS_FILE   = path.join(ROOT, "tests", "fixtures", "fp-corpus.json");
@@ -77,6 +78,7 @@ const SHOULD_UPDATE = process.argv.includes("--update");
 // ── Warning-level ranking — must match ScoringEngineV2's own tier order so
 // "did this get worse" is a simple integer comparison. ──────────────────────
 const LEVEL_RANK = Object.freeze({
+    [WarnPolicy.CONFIG.LABEL.NOT_RUNNABLE]: 0,   // next version: "No issue on this computer" (the notice)
     "Probably Safe":          0,
     "Probably Inconclusive":  1,
     "Probably Suspicious":    2,
@@ -98,26 +100,14 @@ const GATE_RANK = Object.freeze({
 });
 const REVIEW_RANK = LEVEL_RANK["Probably Suspicious"];          // variants at/above this are listed
 
-// v3.5.0 — flow gates per FP reduction level: [lowest allowed rank, highest allowed rank]
-// (inclusive); null = that level is only listed, never gated.
-const FP_LEVELS = Object.freeze(["HIGH", "MEDIUM", "LOW", "NONE"]);
-const FLOW_GATES = Object.freeze({
-    quiet: Object.freeze({
-        HIGH:   [LEVEL_RANK["Probably Safe"], LEVEL_RANK["Probably Inconclusive"]],
-        MEDIUM: [LEVEL_RANK["Probably Safe"], LEVEL_RANK["Probably Inconclusive"]],
-        LOW:    [LEVEL_RANK["Probably Safe"], LEVEL_RANK["Probably Suspicious"]],
-        // NONE = "count everything in full, ×2 when VT is unknown" by design, so a
-        // legit download may reach Malicious there (e.g. an HTTP mirror) — listed only.
-        NONE:   null,
-    }),
-    flag: Object.freeze({
-        HIGH:   null,
-        MEDIUM: [LEVEL_RANK["Probably Suspicious"], LEVEL_RANK["Probably Malicious"]],
-        LOW:    [LEVEL_RANK["Probably Suspicious"], LEVEL_RANK["Probably Malicious"]],
-        NONE:   [LEVEL_RANK["Probably Suspicious"], LEVEL_RANK["Probably Malicious"]],
-    }),
-});
+// Next version — the window each flow expectation needs (points rule, protection/WarnPolicy.js).
+const FLOW_EXPECT = Object.freeze({ QUIET: "quiet", FLAG: "flag" });
+// One letter per outcome in the reports: W = warning window, N = notice ("No issue on this computer"), · = quiet.
+const OUTCOME_MARK = Object.freeze({ [WarnPolicy.OUTCOME.WARN]: "W", [WarnPolicy.OUTCOME.NOTICE]: "N", [WarnPolicy.OUTCOME.QUIET]: "·" });
 const VT_UNKNOWN = true; // flows are scored as background.js does when VirusTotal has no verdict
+// Next version (3P Matrix 6.2.0): the file type is judged against the user's OS — the sweep scores as on Windows,
+// where most DownloadSentinel users are and where most programs run directly (the strictest case for known-good files).
+const SWEEP_OS = "win";
 
 const DEFAULT_MOCK_QUAD9 = Object.freeze({ status: "ALLOWED" });
 const DEFAULT_MOCK_RDAP  = Object.freeze({ score: 0, label: "established domain (mocked)" });
@@ -130,7 +120,7 @@ function toPlainHttp(u) {
     return u.replace(/^https:\/\//i, "http://");
 }
 
-function scoreEntry(entry, variant = VARIANT.AS_IS, fpLevel = null) {
+function scoreEntry(entry, variant = VARIANT.AS_IS) {
     const http        = variant === VARIANT.PLAIN_HTTP;
     const url         = http ? toPlainHttp(entry.url) : entry.url;
     const originalUrl = http ? toPlainHttp(entry.originalUrl ?? entry.url) : (entry.originalUrl ?? url);
@@ -142,7 +132,7 @@ function scoreEntry(entry, variant = VARIANT.AS_IS, fpLevel = null) {
     // Not a monitored file type at all — Download Sentinel would never have
     // scored this download in the first place. Report as a pass-through.
     if (!classified) {
-        return { classification: "Not monitored", score: 0, breakdown: [] };
+        return { classification: "Not monitored", score: 0, breakdown: [], outcome: WarnPolicy.OUTCOME.QUIET };
     }
     const { ext, fileType, isScript, isLinuxLauncher } = classified;
     const shape = DownloadShape.contextOf(classified); // v3.4.0 — R1/R4 inputs, as in checkHostReputation()
@@ -158,6 +148,13 @@ function scoreEntry(entry, variant = VARIANT.AS_IS, fpLevel = null) {
     const sizeResult    = MimeCheck.checkSize(totalBytes || 0);
     const riskyHosting  = RiskyHostingSites.lookup(finalHostname);
     const doubleExt     = FilenameAnalysis.getDoubleExtension(filename);
+    // Next version: the staging checks exactly as BrowserProtection.checkHostReputation() runs them (the sweep left
+    // them out until now, so lure words such as "invoice" never counted here).
+    const fileCategory = isScript ? "script"
+        : (fileType === FilenameAnalysis.FILE_TYPE.UNKNOWN_BINARY ? FilenameAnalysis.FILE_TYPE.EXECUTABLE : fileType);
+    const stagingKeywords = StagingCheck.checkKeywords({ finalUrl: url, originalUrl, filename,
+        registeredDomain: UrlUtils.getRegisteredDomain(finalHostname), fileCategory });
+    const stagingFormat = StagingCheck.checkFormat({ ext, totalBytes, sizeKnown: totalBytes > 0 });
 
     const quad9 = entry.mockQuad9 ?? DEFAULT_MOCK_QUAD9;
     const rdap  = entry.mockRdap  ?? DEFAULT_MOCK_RDAP;
@@ -171,12 +168,14 @@ function scoreEntry(entry, variant = VARIANT.AS_IS, fpLevel = null) {
 
     const evaluation = ScoringEngineV2.evaluateHostReputation({
         quad9, rdap,
-        domainHit, tldHit, hostListHit,
+        domainHit, tldHit, hostListHit, stagingKeywords, stagingFormat,
         sketchyUrl, mimeResult, sizeResult, riskyHosting,
         url, originalUrl, fileType, isScript, doubleExt, isLinuxLauncher,
         filename, referrer,
         isUnknownBinary: shape.isUnknownBinary,
-        fpLevel,                                       // v3.5.0 — FP-level strategy (null = default)
+        // Next version: as BrowserProtection passes them — the file type × OS base value, the MIME type.
+        ext: shape.isUnknownBinary ? "" : (ext || shape.visibleExt || ""),
+        os: SWEEP_OS, noClick: null, mime,
         // onCreated-vs-onChanged signal: null for the as-is entry; the
         // HIDDEN_EXT variant (v3.4.0) asks the real builder what it would
         // report had nothing been visible at the start.
@@ -186,46 +185,29 @@ function scoreEntry(entry, variant = VARIANT.AS_IS, fpLevel = null) {
     // v3.5.6 — scored as background.js does when VirusTotal does not know the file
     // (the worst case: small signals stack on a dubious source; ScoringEngineV2.hostVerdict).
     const verdict = ScoringEngineV2.hostVerdict(evaluation, VT_UNKNOWN);
+    const decision = WarnPolicy.downloadDecision({ entries: verdict.breakdown });   // next version: points, default switches
     return {
-        classification: verdict.classification,
+        classification: decision.label,      // next version: the label users see follows the decision (WarnPolicy)
         score:          verdict.score,
         breakdown:       verdict.breakdown.map(b => `${b.source}: ${b.score}`),
         entries:         verdict.breakdown,                    // v3.5.2 — raw entries for WarnPolicy
+        outcome:         decision.outcome,
+        points:          decision.points,
     };
 }
 
-// v3.5.0 — one flow at one FP level, with background.js's VT-unknown scaling.
-function scoreFlow(flow, fpLevel) {
-    const r = scoreEntry(flow, flow.hiddenExt ? VARIANT.HIDDEN_EXT : VARIANT.AS_IS, fpLevel);
-    if (r.classification === "Not monitored") return { ...r, alwaysWarn: false };
-    const { scaled } = ScoringEngineV2.scaleHostScoreForUnknownVt(r.score, fpLevel, VT_UNKNOWN);
-    const clamped = Math.max(-100, Math.min(100, scaled));
-    const classified = FilenameAnalysis.classifyDownload(flow.url, flow.originalUrl ?? flow.url, flow.filename ?? "", flow.mime ?? "");
-    const alwaysWarn = DownloadShape.mustAlwaysWarn(classified);
-    // v3.5.2 — would the warning WINDOW open? (background.js: R1 always-warn, then WarnPolicy)
-    const window = alwaysWarn || WarnPolicy.downloadDecision({ combinedScore: clamped, fpLevel, entries: r.entries }).warn;
-    return { ...r, score: clamped, classification: ScoringEngineV2.classifyByScore(clamped), alwaysWarn, window };
-}
-
-// Returns the number of gate failures; prints one row per flow.
+// Next version — every flow once (the points rule is the same at every FP level); returns the number of gate failures.
 function reportFlows(flows) {
     let failures = 0;
-    console.log(`\nflows (${flows.length}) — score per FP level with VirusTotal unknown; W = warning window opens, · = quiet; ✗ = gate failed:`);
-    console.log(`  ${"flow".padEnd(40)} ${FP_LEVELS.map(l => l.padStart(12)).join("")}`);
+    console.log(`\nflows (${flows.length}) — VirusTotal unknown; W = warning window, N = notice, · = quiet; ✗ = gate failed:`);
     for (const flow of flows) {
-        const cells = FP_LEVELS.map(level => {
-            const r = scoreFlow(flow, level);
-            const rank = LEVEL_RANK[r.classification] ?? 0;
-            const gate = FLOW_GATES[flow.expect]?.[level];
-            const warned = flow.expect === "flag" && r.alwaysWarn;
-            // v3.5.2 — an attack flow must also get a WINDOW wherever it is gated (Medium, Low, None)
-            const windowOk = flow.expect !== "flag" || !gate || r.window;
-            const pass = (!gate || warned || (rank >= gate[0] && rank <= gate[1])) && windowOk;
-            if (!pass) failures++;
-            const tag = r.classification === "Not monitored" ? "n/m" : r.classification.replace("Probably ", "").slice(0, 5);
-            return `${pass ? " " : "✗"}${String(r.score).padStart(4)} ${tag.padEnd(5)}${r.window ? "W" : "·"}`;
-        });
-        console.log(`  ${(flow.expect === "flag" ? "⚠ " : "  ") + flow.id.padEnd(38)}${cells.join(" ")}`);
+        const r = scoreEntry(flow, flow.hiddenExt ? VARIANT.HIDDEN_EXT : VARIANT.AS_IS);
+        const warned = r.outcome === WarnPolicy.OUTCOME.WARN;
+        const pass = flow.expect === FLOW_EXPECT.FLAG ? warned : !warned;
+        if (!pass) failures++;
+        const tag = r.classification === "Not monitored" ? "n/m" : r.classification.replace("Probably ", "").slice(0, 5);
+        console.log(`  ${pass ? " " : "✗"} ${(flow.expect === FLOW_EXPECT.FLAG ? "⚠ " : "  ") + flow.id.padEnd(38)}` +
+                    `${OUTCOME_MARK[r.outcome]} ${String(r.points ?? 0)}pt ${String(r.score).padStart(4)} ${tag.padEnd(5)}  [${r.breakdown.join(", ")}]`);
     }
     return failures;
 }
@@ -294,12 +276,12 @@ function main() {
         }
     }
 
-    // ── v3.4.0 gate 1: absolute level for as-is knownGood entries ──────────
+    // ── v3.4.0 gate 1 (next version: the window) — an as-is knownGood entry must not open the warning window ──
     let absoluteFailures = 0;
-    console.log(`\nknownGood absolute gate — as-is must stay below Probably Suspicious:`);
+    console.log(`\nknownGood window gate — as-is must not open the warning window (points rule):`);
     for (const entry of corpus.knownGood) {
         const current = results.knownGood[entry.url];
-        if ((LEVEL_RANK[current.classification] ?? 0) < GATE_RANK[VARIANT.AS_IS]) continue;
+        if (current.outcome !== WarnPolicy.OUTCOME.WARN) continue;
         if (entry.acceptedRisk) {
             console.log(`  ~ accepted  ${current.classification} (${current.score})  ${entry.url}`);
             console.log(`          ${entry.acceptedReason || "(no reason given)"}`);
@@ -329,7 +311,7 @@ function main() {
     console.log(`\nstagingSynthetic corpus (${corpus.stagingSynthetic.length} entries) — informational only, no gate yet (see heuristics plan Step 3 / v2.9.0):`);
     for (const entry of corpus.stagingSynthetic) {
         const current = results.stagingSynthetic[entry.url];
-        console.log(`  ${current.classification.padEnd(22)} (${String(current.score).padStart(4)})  ${entry.url}`);
+        console.log(`  ${OUTCOME_MARK[current.outcome]} ${current.classification.padEnd(22)} (${String(current.score).padStart(4)})  ${entry.url}`);
     }
 
     console.log();

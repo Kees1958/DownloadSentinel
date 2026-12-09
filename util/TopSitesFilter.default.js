@@ -11,7 +11,7 @@
  *          International License (https://developer.chrome.com/docs/crux/methodology).
  * Bloom filter at a 0.01 false-positive rate (util/BloomFilter.js).
  * Content: 80359 entries.
- * Generated: 2026-11-28T16:21:08.443Z
+ * Generated: 2026-12-08T07:25:34.732Z
  *
  * Precompiled format (3P Matrix 4.5.4): the data is ONE JSON string, parsed by util/TopSitesFilter.js on its
  * first lookup (util/LazyJson.js) — never at service-worker start. Format: tools/list-modules.mjs.

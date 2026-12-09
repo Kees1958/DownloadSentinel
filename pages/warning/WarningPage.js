@@ -32,6 +32,7 @@ import { MessageGate } from "../../util/MessageGate.js";   // v3.6.0 — sender 
 import { Settings } from "../../util/Settings.js";
 import { UrlUtils } from "../../util/UrlUtils.js";
 import { SCORING_CONFIG } from "../../protection/ScoringEngineV2.js";
+import { WarnPolicy } from "../../protection/WarnPolicy.js";   // next version: outcome / reason names
 import { FocusRing } from "./FocusRing.js";
 
 // ── DNS threat-intel UNKNOWN display text ───────────────────────────────────
@@ -54,6 +55,21 @@ const DNS_UNKNOWN_TEXT = Object.freeze({
     ERROR:          "lookup failed (network error)"
 });
 const DNS_UNKNOWN_FALLBACK = "could not be verified";
+
+// ── Next version (owner 2026-12-09) — the points rule's page looks ──────────
+const BASE_SOURCE = WarnPolicy.CONFIG.BASE_SOURCE;            // the file-type row (its line explains the notice)
+const NOTICE = Object.freeze({
+    TITLE:    "No issue on this computer",
+    BUTTON:   "OK",
+    FALLBACK: "This file type cannot run on this computer.",
+});
+const OK_BUTTON_TEXT = "Proceed anyway";
+// "Don't warn me about this again" — the text per APP.DOWNLOAD_SILENCE kind (background.js picks the kind).
+const SILENCE_TEXT = Object.freeze({
+    [APP.DOWNLOAD_SILENCE.NOT_RUNNABLE]:  "Don't show this notice again for files that cannot run on this computer",
+    [APP.DOWNLOAD_SILENCE.NO_FILE_TYPE]:  "Don't warn me again about files without a file type",
+    [APP.DOWNLOAD_SILENCE.SHELL_SCRIPTS]: "Don't warn me again about shell scripts (.sh)",
+});
 
 (function () {
 
@@ -84,14 +100,15 @@ const DNS_UNKNOWN_FALLBACK = "could not be verified";
     const heuristicsBox         = document.getElementById("heuristicsBox");
     const hostDetailsList       = document.getElementById("hostDetailsList");
 
-    const worstScoreBox         = document.getElementById("worstScoreBox");
-    const worstScoreValue       = document.getElementById("worstScoreValue");
-    const worstScoreBarFill     = document.getElementById("worstScoreBarFill");
-    const scoreExplanation      = document.getElementById("scoreExplanation");
 
     const btnOk                 = document.getElementById("btn-ok");
     const btnVt                 = document.getElementById("btn-vt");
     const disclaimer            = document.getElementById("disclaimerText");
+    const silenceRow            = document.getElementById("silenceRow");     // next version
+    const silenceBox            = document.getElementById("silenceBox");
+    const silenceText           = document.getElementById("silenceText");
+    const warningTitleEl        = document.getElementById("warningTitle");
+    const warningSubtitleEl     = document.getElementById("warningSubtitle");
 
     // v3.5.4 (3P Matrix 4.4.6): the careful choice is the keyboard default —
     // Enter checks the download instead of proceeding; no ring until Tab.
@@ -105,6 +122,7 @@ const DNS_UNKNOWN_FALLBACK = "could not be verified";
     let currentHostScore = null;  // host-reputation axis score
     let lastHostData     = null;  // last full host-reputation result object
     let lastVtData       = null;  // last full VT data received
+    let decision         = { outcome: null, reason: null, label: null, silenceKind: null };   // next version: from the record
 
     // ── Settings ───────────────────────────────────────────────────────────────
 
@@ -125,7 +143,8 @@ const DNS_UNKNOWN_FALLBACK = "could not be verified";
             // that adds markup to APP.WARNING_TITLE_DEFAULT without noticing
             // this call site. textContent costs nothing here.
             const custom = (settings.warningTitle || "").trim();
-            titleEl.textContent = custom || APP.WARNING_TITLE_DEFAULT;
+            // Next version: the notice keeps its own title, whichever answer (settings or record) arrives first.
+            if (decision.outcome !== WarnPolicy.OUTCOME.NOTICE) titleEl.textContent = custom || APP.WARNING_TITLE_DEFAULT;
         }
     }
 
@@ -203,20 +222,7 @@ const DNS_UNKNOWN_FALLBACK = "could not be verified";
         }
     }
 
-    // ── Score bar ──────────────────────────────────────────────────────────────
-
-    function renderScoreBar(valueEl, fillEl, score) {
-        const isPositive = score >= 0;
-        const magnitude  = Math.min(100, Math.abs(score));
-        valueEl.textContent = `${isPositive ? "+" : ""}${score}%`;
-        valueEl.className   = "score-bar-value " + (isPositive ? "positive" : "negative");
-        fillEl.className    = "score-bar-fill "  + (isPositive ? "positive" : "negative");
-        fillEl.style.width  = `${magnitude}%`;
-    }
-
-    function confidenceLabel(score) {
-        return `${score >= 0 ? "+" : ""}${score}%`;
-    }
+    // ── Score colour (next version: the score itself is never shown — 3P Matrix 6.2.0 design §5c level 5) ────
 
     function confidenceColor(score) {
         // Colour thresholds mirror SCORING_CONFIG so UI matches scoring logic
@@ -231,19 +237,15 @@ const DNS_UNKNOWN_FALLBACK = "could not be verified";
         const hasVt   = currentVtScore   !== null;
         const hasHost = currentHostScore !== null;
 
-        if (!hasVt && !hasHost) {
-            worstScoreBox.style.display = "none";
-            return;
-        }
+        if (!hasVt && !hasHost) return;
 
         const combined = Math.max(-100, Math.min(100,
             (hasVt   ? currentVtScore   : 0) +
             (hasHost ? currentHostScore : 0)
         ));
 
-        worstScoreBox.style.display = "";
-        renderScoreBar(worstScoreValue, worstScoreBarFill, combined);
-        scoreExplanation.style.display = "none";
+        // Next version (3P Matrix 6.2.0, design §5c level 5): users see the signs and their explanation lines, never the
+        // calculation — the score bar and the two score rows are gone; the score only colours the title and label.
 
         // Colour the warning title to match the combined score category
         const titleEl = document.getElementById("warningTitle");
@@ -251,24 +253,6 @@ const DNS_UNKNOWN_FALLBACK = "could not be verified";
 
         // Colour the "Download URL Reputation" label
         if (hostLabel) hostLabel.className = "label label-" + vtScoreToStyle(combined);
-
-        // VT confidence score row
-        const vtScoreRow = document.getElementById("vtScoreRow");
-        const vtScoreVal = document.getElementById("vtScoreValue");
-        if (vtScoreRow && hasVt) {
-            vtScoreRow.style.display = "";
-            vtScoreVal.textContent   = confidenceLabel(currentVtScore);
-            vtScoreVal.style.color   = confidenceColor(currentVtScore);
-        }
-
-        // Heuristics confidence score row
-        const hostScoreRow      = document.getElementById("hostScoreRow");
-        const hostConfidenceVal = document.getElementById("hostConfidenceValue");
-        if (hostScoreRow && hasHost) {
-            hostScoreRow.style.display    = "";
-            hostConfidenceVal.textContent = confidenceLabel(currentHostScore);
-            hostConfidenceVal.style.color = confidenceColor(currentHostScore);
-        }
     }
 
     // ── Classification helpers ─────────────────────────────────────────────────
@@ -368,7 +352,7 @@ const DNS_UNKNOWN_FALLBACK = "could not be verified";
         vtSectionHeader.style.display = "none";
         if (vtEngineCounts) vtEngineCounts.style.display = "none";
 
-        vtDetailsList.innerHTML        = "";
+        vtDetailsList.replaceChildren();
         vtClassificationLine.style.display = "none";
         vtUnknownLine.style.display        = "none";
 
@@ -499,7 +483,7 @@ const DNS_UNKNOWN_FALLBACK = "could not be verified";
         }
 
         combinedDetailsBox.style.display = "";
-        hostDetailsList.innerHTML = "";
+        hostDetailsList.replaceChildren();
 
         // DNS threat-intel checks (user's chosen first/second, v3.0.6) —
         // always shown here, regardless of VT's own status. UNKNOWN gets its
@@ -536,6 +520,19 @@ const DNS_UNKNOWN_FALLBACK = "could not be verified";
             const li = document.createElement("li");
             li.textContent = sanitizeLabel(row.label);
             if (rowClass) li.className = rowClass;
+            // Next version (3P Matrix 6.2.0): a sign's own explanation lines (a platform's upload barrier and malware
+            // check) under it, as text only.
+            const lines = rowClass === null && Array.isArray(row.meta?.lines) ? row.meta.lines : [];
+            if (lines.length) {
+                const sub = document.createElement("ul");
+                sub.className = "host-signal-lines";
+                for (const line of lines) {
+                    const item = document.createElement("li");
+                    item.textContent = sanitizeLabel(line);
+                    sub.appendChild(item);
+                }
+                li.appendChild(sub);
+            }
             hostDetailsList.appendChild(li);
         }
 
@@ -561,11 +558,76 @@ const DNS_UNKNOWN_FALLBACK = "could not be verified";
         }
     }
 
+    // ── Next version — notice look and the "don't warn me about this again" tick ──────────────────
+    // The file-type line of the host verdict (the notice and the "no file type" warning explain themselves by it).
+    function baseLine(hostData) {
+        const row = (hostData?.breakdown || []).find(r => r && r.source === BASE_SOURCE);
+        return row ? sanitizeLabel(row.label) : "";
+    }
+
+    function renderSilence() {
+        const text = SILENCE_TEXT[decision.silenceKind];
+        if (silenceRow) silenceRow.hidden = !text;
+        if (text && silenceText) silenceText.textContent = text;
+    }
+
+    // The notice look ("No issue on this computer"): title + the file-type line, one OK button, no check boxes.
+    // Applied after the regular render, so a late VirusTotal verdict that turns it into a warning re-renders cleanly.
+    // Next version (owner 2026-12-09): the verdict users see is the DECISION's label (WarnPolicy) — never the score, so
+    // the label never says more than the window does. Colours: the same verdict colours by label.
+    const LABEL_COLOR = Object.freeze({
+        "vt-safe": "var(--verdict-safe)", "vt-questionable": "var(--verdict-questionable)",
+        "vt-suspicious": "var(--verdict-suspicious)", "vt-malicious": "var(--verdict-malicious)",
+    });
+    function renderLabel() {
+        if (!decision.label) return;
+        const style = classifyToStyle(decision.label);
+        if (hostResult) { hostResult.textContent = decision.label; hostResult.className = "value value-prominent " + style; }
+        if (hostLabel) hostLabel.className = "label label-" + style;
+        if (warningTitleEl && LABEL_COLOR[style]) warningTitleEl.style.color = LABEL_COLOR[style];
+    }
+
+    function renderDecision(hostData) {
+        renderSilence();
+        renderLabel();
+        const notice = decision.outcome === WarnPolicy.OUTCOME.NOTICE;
+        // Boxes are shown by style.display elsewhere: the notice hides them the same way; the warning look keeps
+        // what the regular render set (it ran just before).
+        if (notice) {
+            for (const el of [hostBox, combinedDetailsBox, heuristicsBox, disclaimer]) if (el) el.style.display = "none";
+        }
+        if (btnVt) btnVt.style.display = notice ? "none" : "";
+        if (btnOk) {
+            btnOk.textContent = notice ? NOTICE.BUTTON : OK_BUTTON_TEXT;
+            btnOk.classList.toggle("btn-safe", notice);
+            btnOk.classList.toggle("btn-risky", !notice);
+        }
+        if (notice) {
+            if (warningTitleEl) warningTitleEl.textContent = NOTICE.TITLE;
+            document.title = `DownloadSentinel — ${NOTICE.TITLE}`;
+            if (warningSubtitleEl) warningSubtitleEl.textContent = baseLine(hostData) || NOTICE.FALLBACK;
+            btnOk?.focus();
+        } else if (decision.reason === WarnPolicy.REASON.NO_FILE_TYPE && baseLine(hostData) && warningSubtitleEl) {
+            warningSubtitleEl.textContent = baseLine(hostData);
+        }
+    }
+
+    function takeDecision(data) {
+        decision = { outcome: data?.decisionOutcome ?? null, reason: data?.decisionReason ?? null,
+                     label: data?.decisionLabel ?? null, silenceKind: data?.silenceKind ?? null };
+    }
+
+    // DISMISS_CHECK, with the ticked "don't warn me about this again" choice (background.js validates it).
+    function dismissMessage() {
+        const silence = silenceRow && !silenceRow.hidden && silenceBox?.checked ? decision.silenceKind : undefined;
+        return silence ? { type: MSG.DISMISS_CHECK, downloadId, silence } : { type: MSG.DISMISS_CHECK, downloadId };
+    }
+
     // ── Button handlers ───────────────────────────────────────────────────────
 
     btnOk?.addEventListener("click", () => {
         chrome.runtime.sendMessage(
-            { type: MSG.DISMISS_CHECK, downloadId },
+            dismissMessage(),
             () => window.close()
         );
     });
@@ -584,7 +646,7 @@ const DNS_UNKNOWN_FALLBACK = "could not be verified";
             targetUrl = "https://www.virustotal.com/gui/home/url";
         }
         chrome.runtime.sendMessage(
-            { type: MSG.DISMISS_CHECK, downloadId },
+            dismissMessage(),
             () => {
                 chrome.tabs.create({ url: targetUrl });
                 window.close();
@@ -620,6 +682,8 @@ const DNS_UNKNOWN_FALLBACK = "could not be verified";
         renderDisclaimer(merged);
         if (msg.hostVerdict) renderHostReputation(msg.hostVerdict);   // v3.5.6 — VirusTotal's answer can switch it
         else if (lastHostData) renderHostReputation(lastHostData);
+        if (msg.decisionOutcome) takeDecision(msg);                    // next version: notice → warning possible
+        renderDecision(lastHostData);
     });
 
     // ── Initial render ────────────────────────────────────────────────────────
@@ -638,6 +702,8 @@ const DNS_UNKNOWN_FALLBACK = "could not be verified";
             renderDisclaimer(data);
             const host = data.hostVerdict ?? data.hostResult;   // v3.5.6 — the host verdict that applies
             if (host) renderHostReputation(host);
+            takeDecision(data);                                  // next version: notice look / silence tick
+            renderDecision(host);
         }
     );
 

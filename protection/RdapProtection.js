@@ -30,6 +30,7 @@
  *
  * Adapted from CallRDAP.js for use as an ES module.
  */
+import { ReadCapped } from "../util/ReadCapped.js";
 import { APP } from "../util/AppConstants.js";
 import { domainAgeNotApplicable } from "../util/DomainAge.js";
 
@@ -53,7 +54,7 @@ export const RdapProtection = (function () {
             return { status: "UNKNOWN", reason: `RDAP lookup failed (${response.status})` };
         }
 
-        const rdap = await response.json();
+        const rdap = await ReadCapped.json(response, ReadCapped.LIMIT.RDAP);   // 3P Matrix 6.2.0 (L2): size cap
 
         const regEvent = rdap.events?.find(
             e => e.eventAction === "registration" || e.eventAction === "registered"

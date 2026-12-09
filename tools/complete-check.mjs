@@ -115,7 +115,7 @@ function checkLint() {
   console.log("\n── 2. ESLint ──");
   const localBin = path.join(TOOLS_ROOT, "node_modules", ".bin", process.platform === "win32" ? "eslint.cmd" : "eslint");
   if (!existsSync(localBin)) {
-    warn("eslint not installed locally — run `npm install` first; skipping lint step");
+    warn("eslint not installed locally — run `npm ci` first (the lockfile decides the versions); skipping lint step");
     return;
   }
   try {
@@ -311,7 +311,7 @@ function checkCircularDeps() {
   console.log("\n── 7. Circular dependency check (madge) ──");
   const localBin = path.join(TOOLS_ROOT, "node_modules", ".bin", process.platform === "win32" ? "madge.cmd" : "madge");
   if (!existsSync(localBin)) {
-    warn("madge not installed locally — run `npm install` first; skipping");
+    warn("madge not installed locally — run `npm ci` first (the lockfile decides the versions); skipping");
     return;
   }
   try {
@@ -349,7 +349,7 @@ function checkUnusedCode() {
   console.log("\n── 8. Unused files / exports (knip) ──");
   const runner = path.join(TOOLS_ROOT, "run-knip.mjs");
   if (!existsSync(path.join(TOOLS_ROOT, "node_modules", ".bin", process.platform === "win32" ? "knip.cmd" : "knip"))) {
-    warn("knip not installed locally — run `npm install` first; skipping");
+    warn("knip not installed locally — run `npm ci` first (the lockfile decides the versions); skipping");
     return;
   }
   try {
@@ -372,7 +372,7 @@ function checkUnusedDeps() {
   console.log("\n── 9. Unused dependencies (depcheck) ──");
   const localBin = path.join(TOOLS_ROOT, "node_modules", ".bin", process.platform === "win32" ? "depcheck.cmd" : "depcheck");
   if (!existsSync(localBin)) {
-    warn("depcheck not installed locally — run `npm install` first; skipping");
+    warn("depcheck not installed locally — run `npm ci` first (the lockfile decides the versions); skipping");
     return;
   }
   try {
@@ -399,7 +399,7 @@ function checkDuplicateCode() {
   console.log("\n── 10. Duplicate code (jscpd) ──");
   const localBin = path.join(TOOLS_ROOT, "node_modules", ".bin", process.platform === "win32" ? "jscpd.cmd" : "jscpd");
   if (!existsSync(localBin)) {
-    warn("jscpd not installed locally — run `npm install` first; skipping");
+    warn("jscpd not installed locally — run `npm ci` first (the lockfile decides the versions); skipping");
     return;
   }
   const args = [

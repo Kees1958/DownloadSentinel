@@ -4,6 +4,10 @@ import { test, describe, beforeEach, afterEach } from "node:test";
 import assert from "node:assert/strict";
 import { RdapProtection } from "../../protection/RdapProtection.js";
 
+// Next version (3P Matrix 6.2.0, review L2): the online checks read answers with a size cap (util/ReadCapped.js),
+// as a stream — so the mocks are real Response objects, as Chrome hands them over.
+function jsonResponse(body) { return new Response(JSON.stringify(body), { status: 200 }); }
+
 // No live network in this test file — every test installs its own
 // fully-synthetic globalThis.fetch stub.
 let originalFetch;
@@ -35,10 +39,7 @@ describe("RdapProtection.check — a real response with no date stays -10 (v3.2.
     // still evidence (the registry answered), unlike the lookup itself
     // failing below — unchanged from v3.2.0.
     test("a real RDAP response with no registration event (NO_DATE) scores -10", async () => {
-        globalThis.fetch = async () => ({
-            ok: true,
-            json: async () => ({ events: [{ eventAction: "last changed", eventDate: "2020-01-01" }] }),
-        });
+        globalThis.fetch = async () => (jsonResponse({ events: [{ eventAction: "last changed", eventDate: "2020-01-01" }] }));
         const r = await RdapProtection.check("example.com");
         assert.equal(r.status, "NO_DATE");
         assert.equal(r.score, -10);
@@ -105,10 +106,7 @@ describe("RdapProtection.check — not-applicable domains skip the lookup entire
 describe("RdapProtection.check — a real registration date still scores normally", () => {
     test("a young domain (registered 5 days ago) scores -30, not -10", async () => {
         const fiveDaysAgo = new Date(Date.now() - 5 * 86400000).toISOString();
-        globalThis.fetch = async () => ({
-            ok: true,
-            json: async () => ({ events: [{ eventAction: "registration", eventDate: fiveDaysAgo }] }),
-        });
+        globalThis.fetch = async () => (jsonResponse({ events: [{ eventAction: "registration", eventDate: fiveDaysAgo }] }));
         const r = await RdapProtection.check("example.com");
         assert.equal(r.status, "YOUNG_DOMAIN");
         assert.equal(r.score, -30);
@@ -116,10 +114,7 @@ describe("RdapProtection.check — a real registration date still scores normall
 
     test("an established domain (registered 2000 days ago) scores 0", async () => {
         const longAgo = new Date(Date.now() - 2000 * 86400000).toISOString();
-        globalThis.fetch = async () => ({
-            ok: true,
-            json: async () => ({ events: [{ eventAction: "registered", eventDate: longAgo }] }),
-        });
+        globalThis.fetch = async () => (jsonResponse({ events: [{ eventAction: "registered", eventDate: longAgo }] }));
         const r = await RdapProtection.check("example.com");
         assert.equal(r.status, "ESTABLISHED_DOMAIN");
         assert.equal(r.score, 0);

@@ -13,7 +13,6 @@ import { ScoringEngineV2 } from "../../protection/ScoringEngineV2.js";
 import { SuspiciousDomains } from "../../util/SuspiciousDomains.js";
 import { SketchyUrlCheck } from "../../protection/SketchyUrlCheck.js";
 import { FilenameAnalysis } from "../../util/FilenameAnalysis.js";
-import { ActiveThreatHosts } from "../../util/ActiveThreatHosts.js";
 import { APP } from "../../util/AppConstants.js";
 import { BrowserProtection } from "../../protection/BrowserProtection.js";
 
@@ -29,7 +28,6 @@ const DRIVE_LINK = "https://drive.google.com/uc?export=download&id=1N6hYIxV2EXw5
 const DRIVE_FILE = "https://drive.usercontent.google.com/download?id=1N6hYIxV2EXw5gdNAOzoymk4NA2IzPQGi&export=download";
 const HIDDEN_EXT = "bin";
 const HIDDEN_NAME = "file.bin", HIDDEN_MIME = "application/octet-stream";
-const ACTIVE_THREAT_URL = "https://raw.githubusercontent.com/user/repo/main/payload.zip";   // a campaign-host shape
 
 function entry(source, score, extra = {}) { return { source, score, label: `${source} label`, ...extra }; }
 const decayed = (score, rank) => score * Math.pow(CONFIG.STACK_DECAY, rank);
@@ -58,11 +56,6 @@ describe("v3.5.6 — when do small signals stack?", () => {
     test("domain age counts as dubious only at 'very young'", () => {
         assert.equal(isDubiousSource([entry(CONFIG.DUBIOUS_AGE_SOURCE, APP.RDAP_YOUNG_SCORE)]), true);
         assert.equal(isDubiousSource([entry(CONFIG.DUBIOUS_AGE_SOURCE, APP.RDAP_YOUNG_SCORE + 1)]), false);
-    });
-
-    test("a weak-signal cluster already summed them: no second, individual stacking", () => {
-        const withCluster = [entry(DUBIOUS, STRONG), entry("WeakSignalCluster", STRONG), entry(SMALL_SOURCE, SMALL)];
-        assert.equal(smallSignalsStack(withCluster, HEURISTICS_ONLY), false);
     });
 
     test("the one stacking test", () => {
@@ -96,16 +89,6 @@ describe("v3.5.6 — the engine returns both verdicts; hostVerdict() picks one",
         const r = { ...driveBin(), rdap: { label: "kept" } };
         assert.equal(ScoringEngineV2.hostVerdict(r, true).rdap.label, "kept");
         assert.equal(ScoringEngineV2.hostVerdict(r, true).heuristicsOnly, undefined);
-    });
-
-    test("the active-threat floor covers both verdicts", () => {
-        const r = ScoringEngineV2.evaluateHostReputation({
-            dnsChecks: [{ status: "ALLOWED" }], rdap: null, domainHit: null, tldHit: null, sketchyUrl: null,
-            mimeResult: null, sizeResult: null, riskyHosting: null, url: ACTIVE_THREAT_URL, fileType: "archive",
-        });
-        const floored = ActiveThreatHosts.applyFloor(r, ACTIVE_THREAT_URL);
-        assert.ok(floored.score <= ActiveThreatHosts.CONFIG.FLOOR_SCORE);
-        assert.ok(ScoringEngineV2.hostVerdict(floored, true).score <= ActiveThreatHosts.CONFIG.FLOOR_SCORE);
     });
 });
 
