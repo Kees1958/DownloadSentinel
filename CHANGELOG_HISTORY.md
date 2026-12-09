@@ -5,7 +5,7 @@ The brief user-facing summary is CHANGELOG.md.
 
 ---
 
-## Next version — 3P Matrix 6.2.0 lib + the points rule (owner 2026-12-09)
+## 3.9.0 — 3P Matrix 6.2.0 lib + the points rule (2026-12-09)
 
 Design: project doc `claude/warning-redesign-2026-12-09.md` §I (downloads). Shared library files copied unchanged
 from 3P Matrix `next-version` (the master): `protection/{BrowserProtection, CombinationScoring, DeliveryContext,
@@ -47,7 +47,7 @@ RiskyHostingSites, ScriptExts}.js`. Lists 2026.12.09 (e503483) synced.
 - Removed: `util/ActiveThreatHostList.js`, `util/ActiveThreatHosts.js` and their test (covered by the platform rating
   and the file type × OS base value).
 
-- **tools:** unit tests updated to the points rule (WarnPolicy rewritten; DeliveryContext, DownloadShapeHeuristics,
+- **tools 3.9.0:** unit tests updated to the points rule (WarnPolicy rewritten; DeliveryContext, DownloadShapeHeuristics,
   CombinationScoring, ScoringEngineV2, SmallSignalStacking, SketchyUrlCheck, ExtensionlessSizeTiers) — 582 pass.
   fp-sweep: one decision per flow (W / N / ·), the knownGood gate is "no warning window", the staging checks run as in
   BrowserProtection (lure words were missing from the sweep).

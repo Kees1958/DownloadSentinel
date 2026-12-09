@@ -2,7 +2,7 @@
 
 Short, per-release summary of what changed. The full technical account is CHANGELOG_HISTORY.md.
 
-## Next version
+## 3.9.0
 - **A warning only when it matters — the points rule** (with 3P Matrix, owner 2026-12-09): a program or script is a
   starting point, not a warning. Each other sign gives points: serious ones 2 (a very new domain, a free DDNS address,
   a risky-host list, a disguised file type), small ones 1 (a file-sharing site such as GitHub, a link from a chat or
