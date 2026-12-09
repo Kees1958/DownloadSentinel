@@ -131,9 +131,9 @@ describe("Extensionless binary — the OS-aware file-type sign", () => {
         url: DISCORD_URL, fileType: FILE_TYPE.UNKNOWN_BINARY, isUnknownBinary: true, ext: "",
     });
     const fileType = (os) => ScoringEngineV2.evaluateHostReputation({ ...baseParams(), os }).breakdown.find(b => b.source === "FileType");
-    // Next version (owner 2026-12-09): on Windows a file without any file type is the "no file type" case (a warning
-    // of its own, no base value); macOS / Linux need it made executable (action base); an unknown OS = direct.
-    test("adds a FileType base value by the OS; Windows = the no-file-type case", () => {
+    // Next version (owner 2026-12-09): on Windows a file without any file type cannot run (the notice, no base value);
+    // macOS / Linux need it made executable (action base); an unknown OS = direct.
+    test("adds a FileType base value by the OS; Windows = the notice", () => {
         const win = fileType("win"), linux = fileType("linux"), unknown = fileType(null);
         assert.ok(win && linux && unknown);
         // With no other sign the base value is dropped (shown at 0, baseDropped, rawScore = the base value).
@@ -143,7 +143,7 @@ describe("Extensionless binary — the OS-aware file-type sign", () => {
         assert.equal(linux.meta.noFileType, false);
         assert.ok(base(linux) < 0, "macOS / Linux: the action base value");
         assert.ok(base(linux) > base(unknown), "OS unknown counts as a direct threat: heaviest");
-        assert.equal(WarnPolicy.downloadDecision({ entries: [{ ...win, source: "FileType" }] }).reason, WarnPolicy.REASON.NO_FILE_TYPE);
+        assert.equal(WarnPolicy.downloadDecision({ entries: [{ ...win, source: "FileType" }] }).outcome, WarnPolicy.OUTCOME.NOTICE);
     });
     test("absent when the file is not an extensionless binary (older callers unchanged)", () => {
         const r = ScoringEngineV2.evaluateHostReputation({ ...baseParams(), fileType: undefined, isUnknownBinary: false });

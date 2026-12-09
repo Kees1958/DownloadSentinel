@@ -59,7 +59,7 @@ import { repoPaths } from "./repoPaths.mjs";
 import { FilenameAnalysis } from "../util/FilenameAnalysis.js";
 import { UrlUtils } from "../util/UrlUtils.js";
 import { SuspiciousDomains } from "../util/SuspiciousDomains.js";
-import { SuspiciousTlds } from "../util/SuspiciousTlds.js";
+import { AbusedTlds } from "../util/AbusedTlds.js";   // next version — HaGeZi TLD with exceptions
 import { RiskyHostingSites } from "../util/RiskyHostingSites.js";
 import { HostList } from "../util/HostList.js";
 import { SketchyUrlCheck } from "../protection/SketchyUrlCheck.js";
@@ -138,10 +138,9 @@ function scoreEntry(entry, variant = VARIANT.AS_IS) {
     const shape = DownloadShape.contextOf(classified); // v3.4.0 — R1/R4 inputs, as in checkHostReputation()
 
     const finalHostname = UrlUtils.getHostname(url);
-    const finalTld      = UrlUtils.getTld(finalHostname);
 
     const domainHit   = SuspiciousDomains.lookup(finalHostname);
-    const tldHit       = SuspiciousTlds.lookup(finalTld);
+    const tldHit       = AbusedTlds.lookup(finalHostname, UrlUtils.getRegisteredDomain(finalHostname));
     const hostListHit  = HostList.lookup(finalHostname);
     const sketchyUrl    = SketchyUrlCheck.check(url);
     const mimeResult    = MimeCheck.checkMime(ext || shape.visibleExt || "", mime || "");

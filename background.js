@@ -191,9 +191,8 @@ function validDnsProviderId(id, fallback) {
 function buildSettingsSnapshot(settings) {
     return {
         // Next version (owner 2026-12-09): the FP level only selects VirusTotal engines (read when VirusTotal is asked);
-        // the "don't warn me about this again" choices (APP.DOWNLOAD_SILENCE) decide the notice / no-file-type / .sh.
+        // the "don't warn me about this again" choices (APP.DOWNLOAD_SILENCE) decide the notice and the .sh base value.
         notRunnableNotice:  settings.notRunnableNotice !== false,
-        noFileTypeWarning:  settings.noFileTypeWarning !== false,
         quietExts:          settings.shellScriptWarning === false ? DangerousExts.SHELL.list.slice() : [],
         autoAllow:          !!settings.autoAllow,
         autoAllowThreshold: settings.autoAllowThreshold ?? APP.AUTO_ALLOW_THRESHOLD_DEFAULT,
@@ -320,14 +319,13 @@ chrome.windows.onRemoved.addListener(windowId => {
 // v3.5.2 — WarnPolicy's download decision for a record (one place for onChanged and the late-VirusTotal path).
 // Next version (owner 2026-12-09, project doc claude/warning-redesign-2026-12-09.md §I): the points rule — the file
 // type is the base value, other signs give 2/1/0 points, 2 points open the window, a hard fact always does; a file
-// that cannot run on this computer → the notice; a file without any file type (Windows) → the window.
+// that cannot run on this computer (also a file without any type on Windows) → the notice.
 function warnDecision(record) {
     const entries = (record.hostVerdict ?? record.hostResult)?.breakdown;   // v3.5.6 — the verdict that applies
     return WarnPolicy.downloadDecision({
         entries,
         vtMalicious:       record.vtRawStats?.malicious,
         notRunnableNotice: record.notRunnableNotice !== false,
-        noFileTypeWarning: record.noFileTypeWarning !== false,
     });
 }
 
@@ -336,7 +334,6 @@ function warnDecision(record) {
 function applyDecision(record, decision) {
     let kind = null;
     if (decision.reason === WarnPolicy.REASON.NOT_RUNNABLE) kind = APP.DOWNLOAD_SILENCE.NOT_RUNNABLE;
-    else if (decision.reason === WarnPolicy.REASON.NO_FILE_TYPE) kind = APP.DOWNLOAD_SILENCE.NO_FILE_TYPE;
     else if (DangerousExts.SHELL.set.has(String(record.confirmedExt || record.ext || "").toLowerCase())) {
         kind = APP.DOWNLOAD_SILENCE.SHELL_SCRIPTS;
     }

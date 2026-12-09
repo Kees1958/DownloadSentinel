@@ -3,506 +3,2259 @@
     "https://go.microsoft.com/fwlink/?linkid=2203531": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType",
+          "baseDropped": true,
+          "rawScore": -25
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://dl.google.com/chrome/install/ChromeSetup.exe": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType",
+          "baseDropped": true,
+          "rawScore": -25
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://dl.google.com/android/studio/install/2024.1.1.1/android-studio-2024.1.1.1-windows.exe": {
-      "classification": "Probably Inconclusive",
-      "score": -20,
+      "classification": "Probably Safe",
+      "score": -25,
       "breakdown": [
+        "FileType: -25",
         "SizeCheck: -20"
-      ]
+      ],
+      "entries": [
+        {
+          "score": -25,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -20,
+          "label": "File size exceeds scan maximum, only use if you are 100% certain it is safe",
+          "source": "SizeCheck"
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://download.mozilla.org/?product=firefox-latest&os=win64": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType",
+          "baseDropped": true,
+          "rawScore": -25
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://ardownload2.adobe.com/pub/adobe/reader/win/AcroRdrDC2400120432_en_US.exe": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType",
+          "baseDropped": true,
+          "rawScore": -25
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://zoom.us/client/latest/ZoomInstaller.exe": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType",
+          "baseDropped": true,
+          "rawScore": -25
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://slack.com/downloads/instructions/windows?build=x64": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType",
+          "baseDropped": true,
+          "rawScore": -25
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://desktop.docker.com/win/main/amd64/Docker%20Desktop%20Installer.exe": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType",
+          "baseDropped": true,
+          "rawScore": -25
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://nodejs.org/dist/v22.11.0/node-v22.11.0-x64.msi": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.msi) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType",
+          "baseDropped": true,
+          "rawScore": -25
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://www.python.org/ftp/python/3.13.0/python-3.13.0-amd64.exe": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType",
+          "baseDropped": true,
+          "rawScore": -25
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://update.code.visualstudio.com/latest/win32-x64/stable": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType",
+          "baseDropped": true,
+          "rawScore": -25
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://github.com/git-for-windows/git/releases/download/v2.47.0.windows.1/Git-2.47.0-64-bit.exe": {
-      "classification": "Probably Safe",
-      "score": 0,
-      "breakdown": []
+      "classification": "Probably Inconclusive",
+      "score": -47,
+      "breakdown": [
+        "RiskyHosting: -35",
+        "FileType: -25"
+      ],
+      "entries": [
+        {
+          "score": -35,
+          "label": "Download hosted on risky file sharing platform (github.com)",
+          "source": "RiskyHosting",
+          "meta": {
+            "lines": [
+              "Anyone can upload here with just an e-mail address.",
+              "Files here are not checked for malware."
+            ],
+            "rating": -70,
+            "kind": "pages"
+          }
+        },
+        {
+          "score": -25,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        }
+      ],
+      "outcome": "quiet",
+      "points": 1
     },
     "https://objects.githubusercontent.com/github-production-release-asset-2e65be/1234567/abcdef": {
       "classification": "Probably Inconclusive",
-      "score": -5,
+      "score": -17,
       "breakdown": [
-        "RiskyHosting: -5"
-      ]
+        "RiskyHosting: -17"
+      ],
+      "entries": [
+        {
+          "score": -17,
+          "label": "Download hosted on risky file sharing platform (objects.githubusercontent.com)",
+          "source": "RiskyHosting",
+          "meta": {
+            "lines": [
+              "Anyone can upload here with just an e-mail address.",
+              "Files here are not checked for malware."
+            ],
+            "rating": -70,
+            "kind": "uploads"
+          }
+        }
+      ],
+      "outcome": "quiet",
+      "points": 1
     },
     "https://codeload.github.com/nodejs/node/zip/refs/heads/main": {
       "classification": "Probably Inconclusive",
-      "score": -5,
+      "score": -17,
       "breakdown": [
-        "RiskyHosting: -5"
-      ]
+        "RiskyHosting: -17"
+      ],
+      "entries": [
+        {
+          "score": -17,
+          "label": "Download hosted on risky file sharing platform (codeload.github.com)",
+          "source": "RiskyHosting",
+          "meta": {
+            "lines": [
+              "Anyone can upload here with just an e-mail address.",
+              "Files here are not checked for malware."
+            ],
+            "rating": -70,
+            "kind": "uploads"
+          }
+        }
+      ],
+      "outcome": "quiet",
+      "points": 1
     },
     "https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh": {
-      "classification": "Probably Inconclusive",
-      "score": -25,
+      "classification": "No issue on this computer",
+      "score": -17,
       "breakdown": [
-        "ScriptFormat: -25",
-        "RiskyHosting: -10"
-      ]
+        "RiskyHosting: -17",
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": -17,
+          "label": "Download hosted on risky file sharing platform (raw.githubusercontent.com)",
+          "source": "RiskyHosting",
+          "meta": {
+            "lines": [
+              "Anyone can upload here with just an e-mail address.",
+              "Files here are not checked for malware."
+            ],
+            "rating": -70,
+            "kind": "uploads"
+          }
+        },
+        {
+          "score": 0,
+          "label": "This file type (.sh) cannot run on your Windows computer unless Git Bash or WSL is installed.",
+          "meta": {
+            "runClass": "none",
+            "directThreat": false,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        }
+      ],
+      "outcome": "notice",
+      "points": 1
     },
     "https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh": {
-      "classification": "Probably Inconclusive",
-      "score": -25,
+      "classification": "No issue on this computer",
+      "score": -17,
       "breakdown": [
-        "ScriptFormat: -25",
-        "RiskyHosting: -10"
-      ]
+        "RiskyHosting: -17",
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": -17,
+          "label": "Download hosted on risky file sharing platform (raw.githubusercontent.com)",
+          "source": "RiskyHosting",
+          "meta": {
+            "lines": [
+              "Anyone can upload here with just an e-mail address.",
+              "Files here are not checked for malware."
+            ],
+            "rating": -70,
+            "kind": "uploads"
+          }
+        },
+        {
+          "score": 0,
+          "label": "This file type (.sh) cannot run on your Windows computer unless Git Bash or WSL is installed.",
+          "meta": {
+            "runClass": "none",
+            "directThreat": false,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        }
+      ],
+      "outcome": "notice",
+      "points": 1
     },
     "https://sh.rustup.rs": {
-      "classification": "Probably Inconclusive",
-      "score": -25,
+      "classification": "No issue on this computer",
+      "score": 0,
       "breakdown": [
-        "ScriptFormat: -25"
-      ]
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.sh) cannot run on your Windows computer unless Git Bash or WSL is installed.",
+          "meta": {
+            "runClass": "none",
+            "directThreat": false,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        }
+      ],
+      "outcome": "notice",
+      "points": 0
     },
     "https://ohmyz.sh/install": {
-      "classification": "Probably Inconclusive",
-      "score": -25,
+      "classification": "No issue on this computer",
+      "score": 0,
       "breakdown": [
-        "ScriptFormat: -25"
-      ]
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.sh) cannot run on your Windows computer unless Git Bash or WSL is installed.",
+          "meta": {
+            "runClass": "none",
+            "directThreat": false,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        }
+      ],
+      "outcome": "notice",
+      "points": 0
     },
     "https://astral.sh/uv/install.sh": {
-      "classification": "Probably Inconclusive",
-      "score": -25,
+      "classification": "No issue on this computer",
+      "score": 0,
       "breakdown": [
-        "ScriptFormat: -25"
-      ]
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.sh) cannot run on your Windows computer unless Git Bash or WSL is installed.",
+          "meta": {
+            "runClass": "none",
+            "directThreat": false,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        }
+      ],
+      "outcome": "notice",
+      "points": 0
     },
     "https://get.docker.com": {
-      "classification": "Probably Inconclusive",
-      "score": -25,
+      "classification": "No issue on this computer",
+      "score": 0,
       "breakdown": [
-        "ScriptFormat: -25"
-      ]
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.sh) cannot run on your Windows computer unless Git Bash or WSL is installed.",
+          "meta": {
+            "runClass": "none",
+            "directThreat": false,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        }
+      ],
+      "outcome": "notice",
+      "points": 0
     },
     "https://releases.ubuntu.com/24.04/ubuntu-24.04.1-desktop-amd64.iso": {
-      "classification": "Probably Inconclusive",
-      "score": -20,
+      "classification": "Probably Safe",
+      "score": -10,
       "breakdown": [
-        "SizeCheck: -20"
-      ]
+        "SizeCheck: -20",
+        "EstablishedSite: 10"
+      ],
+      "entries": [
+        {
+          "score": -20,
+          "label": "File size exceeds scan maximum, only use if you are 100% certain it is safe",
+          "source": "SizeCheck"
+        },
+        {
+          "score": 10,
+          "label": "Established, well-known site (releases.ubuntu.com) with nothing wrong about the sender or the file",
+          "source": "EstablishedSite"
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-12.7.0-amd64-netinst.iso": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [],
+      "entries": [],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://download.fedoraproject.org/pub/fedora/linux/releases/41/Workstation/x86_64/iso/Fedora-Workstation-Live-x86_64-41-1.4.iso": {
-      "classification": "Probably Inconclusive",
+      "classification": "Probably Safe",
       "score": -20,
       "breakdown": [
         "SizeCheck: -20"
-      ]
+      ],
+      "entries": [
+        {
+          "score": -20,
+          "label": "File size exceeds scan maximum, only use if you are 100% certain it is safe",
+          "source": "SizeCheck"
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://files.pythonhosted.org/packages/ab/cd/requests-2.32.3-py3-none-any.whl": {
       "classification": "Not monitored",
       "score": 0,
-      "breakdown": []
+      "breakdown": [],
+      "outcome": "quiet"
     },
     "https://registry.npmjs.org/left-pad/-/left-pad-1.3.0.tgz": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [],
+      "entries": [],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://cdn.jsdelivr.net/npm/vue@3.5.12/dist/vue.global.js": {
       "classification": "Probably Suspicious",
       "score": -37,
       "breakdown": [
-        "ScriptFormat: -25",
+        "FileType: -25",
         "DomainList: -24"
-      ]
+      ],
+      "entries": [
+        {
+          "score": -25,
+          "label": "This file type (.js) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -24,
+          "label": "Suspicious domain \"jsdelivr.net\"",
+          "source": "DomainList"
+        }
+      ],
+      "outcome": "warn",
+      "points": 2
     },
     "https://dbeaver.io/files/dbeaver-ce-latest-x86_64-setup.exe": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType",
+          "baseDropped": true,
+          "rawScore": -25
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://download.jetbrains.com/idea/ideaIC-2024.3.exe": {
-      "classification": "Probably Inconclusive",
-      "score": -20,
+      "classification": "Probably Safe",
+      "score": -25,
       "breakdown": [
+        "FileType: -25",
         "SizeCheck: -20"
-      ]
+      ],
+      "entries": [
+        {
+          "score": -25,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -20,
+          "label": "File size exceeds scan maximum, only use if you are 100% certain it is safe",
+          "source": "SizeCheck"
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://downloads.sourceforge.net/project/sevenzip/7-Zip/23.01/7z2301-x64.exe": {
       "classification": "Probably Inconclusive",
-      "score": -12,
+      "score": -31,
       "breakdown": [
+        "FileType: -25",
         "RiskyHosting: -12"
-      ]
+      ],
+      "entries": [
+        {
+          "score": -25,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -12,
+          "label": "Download hosted on risky file sharing platform (downloads.sourceforge.net)",
+          "source": "RiskyHosting",
+          "meta": {
+            "lines": [
+              "Files here are checked for malware before download."
+            ],
+            "rating": -25,
+            "kind": "pages"
+          }
+        }
+      ],
+      "outcome": "quiet",
+      "points": 1
     },
     "https://dl.dropboxusercontent.com/s/abc123/project-report.pdf.zip": {
       "classification": "Probably Inconclusive",
-      "score": -7,
+      "score": -17,
       "breakdown": [
-        "RiskyHosting: -7"
-      ]
+        "RiskyHosting: -17"
+      ],
+      "entries": [
+        {
+          "score": -17,
+          "label": "Download hosted on risky file sharing platform (dl.dropboxusercontent.com)",
+          "source": "RiskyHosting",
+          "meta": {
+            "lines": [
+              "Anyone can upload here with just an e-mail address.",
+              "Files here are not checked for malware."
+            ],
+            "rating": -70,
+            "kind": "uploads"
+          }
+        }
+      ],
+      "outcome": "quiet",
+      "points": 1
     },
     "https://dl.dropbox.com/s/xyz987/presentation.pptx": {
       "classification": "Not monitored",
       "score": 0,
-      "breakdown": []
+      "breakdown": [],
+      "outcome": "quiet"
     },
     "https://www.virtualbox.org/download/7.1.4/VirtualBox-7.1.4-164913-Win.exe": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType",
+          "baseDropped": true,
+          "rawScore": -25
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://download.videolan.org/vlc/3.0.21/win64/vlc-3.0.21-win64.exe": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType",
+          "baseDropped": true,
+          "rawScore": -25
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://github.com/PowerShell/PowerShell/releases/download/v7.4.6/PowerShell-7.4.6-win-x64.msi": {
-      "classification": "Probably Safe",
-      "score": 0,
-      "breakdown": []
+      "classification": "Probably Inconclusive",
+      "score": -47,
+      "breakdown": [
+        "RiskyHosting: -35",
+        "FileType: -25"
+      ],
+      "entries": [
+        {
+          "score": -35,
+          "label": "Download hosted on risky file sharing platform (github.com)",
+          "source": "RiskyHosting",
+          "meta": {
+            "lines": [
+              "Anyone can upload here with just an e-mail address.",
+              "Files here are not checked for malware."
+            ],
+            "rating": -70,
+            "kind": "pages"
+          }
+        },
+        {
+          "score": -25,
+          "label": "This file type (.msi) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        }
+      ],
+      "outcome": "quiet",
+      "points": 1
     },
     "https://dl.bintray.com/anaconda-main/Anaconda3-2024.10-1-Windows-x86_64.exe": {
-      "classification": "Probably Inconclusive",
-      "score": -20,
+      "classification": "Probably Safe",
+      "score": -25,
       "breakdown": [
+        "FileType: -25",
         "SizeCheck: -20"
-      ]
+      ],
+      "entries": [
+        {
+          "score": -25,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -20,
+          "label": "File size exceeds scan maximum, only use if you are 100% certain it is safe",
+          "source": "SizeCheck"
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://repo.anaconda.com/archive/Anaconda3-2024.10-1-Linux-x86_64.sh": {
-      "classification": "Probably Inconclusive",
-      "score": -25,
+      "classification": "No issue on this computer",
+      "score": 10,
       "breakdown": [
-        "ScriptFormat: -25",
-        "SizeCheck: -20"
-      ]
+        "SizeCheck: -20",
+        "FileType: 0",
+        "EstablishedSite: 10"
+      ],
+      "entries": [
+        {
+          "score": -20,
+          "label": "File size exceeds scan maximum, only use if you are 100% certain it is safe",
+          "source": "SizeCheck"
+        },
+        {
+          "score": 0,
+          "label": "This file type (.sh) cannot run on your Windows computer unless Git Bash or WSL is installed.",
+          "meta": {
+            "runClass": "none",
+            "directThreat": false,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": 10,
+          "label": "Established, well-known site (repo.anaconda.com) with nothing wrong about the sender or the file",
+          "source": "EstablishedSite"
+        }
+      ],
+      "outcome": "notice",
+      "points": 0
     },
     "https://d2lang.com/tour/install.sh": {
-      "classification": "Probably Inconclusive",
-      "score": -25,
+      "classification": "No issue on this computer",
+      "score": 0,
       "breakdown": [
-        "ScriptFormat: -25"
-      ]
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.sh) cannot run on your Windows computer unless Git Bash or WSL is installed.",
+          "meta": {
+            "runClass": "none",
+            "directThreat": false,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        }
+      ],
+      "outcome": "notice",
+      "points": 0
     },
     "https://sdk.cloud.google.com": {
-      "classification": "Probably Inconclusive",
-      "score": -25,
+      "classification": "No issue on this computer",
+      "score": 0,
       "breakdown": [
-        "ScriptFormat: -25"
-      ]
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.sh) cannot run on your Windows computer unless Git Bash or WSL is installed.",
+          "meta": {
+            "runClass": "none",
+            "directThreat": false,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        }
+      ],
+      "outcome": "notice",
+      "points": 0
     },
     "https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_windows_amd64.zip": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [],
+      "entries": [],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://golang.org/dl/go1.23.3.windows-amd64.msi": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.msi) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType",
+          "baseDropped": true,
+          "rawScore": -25
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://ftp.gnu.org/gnu/wget/wget-1.24.5.tar.gz": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [],
+      "entries": [],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://ftp.openbsd.org/pub/OpenBSD/7.6/amd64/install76.iso": {
-      "classification": "Probably Inconclusive",
+      "classification": "Probably Safe",
       "score": -20,
       "breakdown": [
         "SizeCheck: -20"
-      ]
+      ],
+      "entries": [
+        {
+          "score": -20,
+          "label": "File size exceeds scan maximum, only use if you are 100% certain it is safe",
+          "source": "SizeCheck"
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://download.libreoffice.org/libreoffice/stable/24.8.3/win/x86_64/LibreOffice_24.8.3_Win_x86-64.msi": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.msi) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType",
+          "baseDropped": true,
+          "rawScore": -25
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://cran.r-project.org/bin/windows/base/R-4.4.2-win.exe": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType",
+          "baseDropped": true,
+          "rawScore": -25
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://download.docker.com/linux/debian/dists/bookworm/pool/stable/amd64/docker-ce_27.3.1-1_amd64.deb": {
-      "classification": "Probably Safe",
+      "classification": "No issue on this computer",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.deb) cannot run on your Windows computer; it can on Linux.",
+          "meta": {
+            "runClass": "none",
+            "directThreat": false,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        }
+      ],
+      "outcome": "notice",
+      "points": 0
     },
     "https://cachefly.cdn.unrealengine.com/Builds/UnrealEngine-5.4.4/UnrealEngine-5.4.4.exe": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType",
+          "baseDropped": true,
+          "rawScore": -25
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://aka.ms/vs/17/release/vs_community.exe": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType",
+          "baseDropped": true,
+          "rawScore": -25
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://releases.hugo.io/hugo_extended_0.136.5_windows-amd64.zip": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [],
+      "entries": [],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://download.blender.org/release/Blender4.2/blender-4.2.3-windows-x64.msi": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.msi) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType",
+          "baseDropped": true,
+          "rawScore": -25
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://www.gimp.org/downloads/gimp-2.10.38-setup.exe": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType",
+          "baseDropped": true,
+          "rawScore": -25
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://nodejs.org/dist/v22.11.0/node-v22.11.0-linux-x64.tar.xz": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [],
+      "entries": [],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://download.sublimetext.com/sublime_text_build_4169_x64_setup.exe": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType",
+          "baseDropped": true,
+          "rawScore": -25
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://www.amazon.com/clouddrive/downloads/AmazonPhotosSetup.exe": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType",
+          "baseDropped": true,
+          "rawScore": -25
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://www.paypal.com/myaccount/transfer/PayPalAppSetup.exe": {
       "classification": "Probably Safe",
       "score": 0,
-      "breakdown": []
+      "breakdown": [
+        "FileType: 0"
+      ],
+      "entries": [
+        {
+          "score": 0,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType",
+          "baseDropped": true,
+          "rawScore": -25
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://www.microsoft.com/en-us/software-download/windows11.iso": {
-      "classification": "Probably Inconclusive",
-      "score": -20,
+      "classification": "Probably Safe",
+      "score": -10,
       "breakdown": [
-        "SizeCheck: -20"
-      ]
+        "SizeCheck: -20",
+        "EstablishedSite: 10"
+      ],
+      "entries": [
+        {
+          "score": -20,
+          "label": "File size exceeds scan maximum, only use if you are 100% certain it is safe",
+          "source": "SizeCheck"
+        },
+        {
+          "score": 10,
+          "label": "Established, well-known site (www.microsoft.com) with nothing wrong about the sender or the file",
+          "source": "EstablishedSite"
+        }
+      ],
+      "outcome": "quiet",
+      "points": 0
     },
     "https://www.apple.com/itunes/download/win64": {
       "classification": "Probably Inconclusive",
-      "score": -7,
+      "score": -25,
       "breakdown": [
+        "FileType: -25",
         "SketchyUrl: -7"
-      ]
+      ],
+      "entries": [
+        {
+          "score": -25,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -7,
+          "label": "Suspicious URL pattern: Opaque download path — file served via script or parameter",
+          "source": "SketchyUrl"
+        }
+      ],
+      "outcome": "quiet",
+      "points": 1
     }
   },
   "stagingSynthetic": {
     "https://invoice-portal.duckdns.org/Remittance_Advice.iso": {
-      "classification": "Probably Malicious",
-      "score": -66,
+      "classification": "Probably Suspicious",
+      "score": -86,
       "breakdown": [
-        "DomainList: -66"
-      ]
+        "DomainList: -66",
+        "StagingFormat: -35",
+        "FileType: -20",
+        "StagingKeywords: -10"
+      ],
+      "entries": [
+        {
+          "score": -66,
+          "label": "Suspicious domain \"duckdns.org\"",
+          "source": "DomainList"
+        },
+        {
+          "score": -35,
+          "label": "Disk-image container \".iso\" is unusually small (2.0 MB) for a real OS image",
+          "source": "StagingFormat"
+        },
+        {
+          "score": -20,
+          "label": "An archive (.iso) from a suspicious site — its contents are unknown.",
+          "meta": {
+            "runClass": "archive",
+            "directThreat": false,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -10,
+          "label": "Possible malware staging signal: Lure word group: FINANCE (+25)",
+          "source": "StagingKeywords",
+          "meta": {
+            "hasCommandSignal": false,
+            "hasLureSignal": true
+          }
+        }
+      ],
+      "outcome": "warn",
+      "points": 3
     },
     "https://secure-update.hopto.org/update.hta": {
       "classification": "Probably Malicious",
-      "score": -98,
+      "score": -92,
       "breakdown": [
         "DomainList: -63",
         "MimeCheck: -45",
-        "ScriptFormat: -25"
-      ]
+        "FileType: -25"
+      ],
+      "entries": [
+        {
+          "score": -63,
+          "label": "Suspicious domain \"hopto.org\"",
+          "source": "DomainList"
+        },
+        {
+          "score": -45,
+          "label": "File extension \".hta\" does not match MIME type \"text/html\"",
+          "source": "MimeCheck"
+        },
+        {
+          "score": -25,
+          "label": "This file type (.hta) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        }
+      ],
+      "outcome": "warn",
+      "points": 3
     },
     "https://tracking-dhl.sytes.net/Shipment_Tracking.one": {
-      "classification": "Probably Malicious",
-      "score": -63,
+      "classification": "Probably Suspicious",
+      "score": -87,
       "breakdown": [
-        "DomainList: -63"
-      ]
+        "DomainList: -63",
+        "StagingFormat: -40",
+        "StagingKeywords: -17",
+        "FileType: -15"
+      ],
+      "entries": [
+        {
+          "score": -63,
+          "label": "Suspicious domain \"sytes.net\"",
+          "source": "DomainList"
+        },
+        {
+          "score": -40,
+          "label": "File format \".one\" is a known first-stage staging format",
+          "source": "StagingFormat"
+        },
+        {
+          "score": -17,
+          "label": "Possible malware staging signal: Lure word group: DELIVERY (+25)",
+          "source": "StagingKeywords",
+          "meta": {
+            "hasCommandSignal": false,
+            "hasLureSignal": true
+          }
+        },
+        {
+          "score": -15,
+          "label": "This file type (.one) only runs on your Windows computer after an extra step (made executable, or another program installed first).",
+          "meta": {
+            "runClass": "action",
+            "directThreat": false,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        }
+      ],
+      "outcome": "warn",
+      "points": 3
     },
     "https://cdn-docs.examplefiles.top/remit/Remittance_Advice_0923.iso": {
       "classification": "Probably Suspicious",
-      "score": -37,
+      "score": -52,
       "breakdown": [
-        "TldList: -37"
-      ]
+        "StagingFormat: -35",
+        "TldList: -30",
+        "FileType: -20",
+        "StagingKeywords: -10"
+      ],
+      "entries": [
+        {
+          "score": -35,
+          "label": "Disk-image container \".iso\" is unusually small (2.1 MB) for a real OS image",
+          "source": "StagingFormat"
+        },
+        {
+          "score": -30,
+          "label": "Top Level Domain .top is on the much abused TLD list",
+          "source": "TldList"
+        },
+        {
+          "score": -20,
+          "label": "An archive (.iso) from a suspicious site — its contents are unknown.",
+          "meta": {
+            "runClass": "archive",
+            "directThreat": false,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -10,
+          "label": "Possible malware staging signal: Lure word group: FINANCE (+25)",
+          "source": "StagingKeywords",
+          "meta": {
+            "hasCommandSignal": false,
+            "hasLureSignal": true
+          }
+        }
+      ],
+      "outcome": "warn",
+      "points": 2
     },
     "https://files.myfirewall.org/invoice.zip.url": {
-      "classification": "Probably Suspicious",
-      "score": -50,
+      "classification": "Probably Malicious",
+      "score": -81,
       "breakdown": [
-        "DoubleExtension: -50"
-      ]
+        "DoubleExtension: -50",
+        "HostList: -42",
+        "StagingFormat: -30",
+        "FileType: -25",
+        "StagingKeywords: -17"
+      ],
+      "entries": [
+        {
+          "score": -50,
+          "label": "The filename contains a misleading extension chain: \".zip\" hiding \".url\"",
+          "source": "DoubleExtension"
+        },
+        {
+          "score": -42,
+          "label": "Host \"myfirewall.org\" is on a known free-hosting/dynamic-DNS risk list (HaGeZi-DynDNS)",
+          "source": "HostList"
+        },
+        {
+          "score": -30,
+          "label": "File format \".url\" is a known first-stage staging format",
+          "source": "StagingFormat"
+        },
+        {
+          "score": -25,
+          "label": "This file type (.url) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -17,
+          "label": "Possible malware staging signal: Lure word group: FINANCE (+25)",
+          "source": "StagingKeywords",
+          "meta": {
+            "hasCommandSignal": false,
+            "hasLureSignal": true
+          }
+        }
+      ],
+      "outcome": "warn",
+      "points": 4
     },
     "https://portal-login.mooo.com/secure-document.settingcontent-ms": {
-      "classification": "Probably Malicious",
-      "score": -63,
+      "classification": "Probably Suspicious",
+      "score": -87,
       "breakdown": [
-        "DomainList: -63"
-      ]
+        "DomainList: -63",
+        "StagingFormat: -40",
+        "FileType: -25",
+        "StagingKeywords: -17"
+      ],
+      "entries": [
+        {
+          "score": -63,
+          "label": "Suspicious domain \"mooo.com\"",
+          "source": "DomainList"
+        },
+        {
+          "score": -40,
+          "label": "File format \".settingcontent-ms\" is a known first-stage staging format",
+          "source": "StagingFormat"
+        },
+        {
+          "score": -25,
+          "label": "This file type (.settingcontent-ms) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -17,
+          "label": "Possible malware staging signal: Lure word group: DOCUMENT (+25)",
+          "source": "StagingKeywords",
+          "meta": {
+            "hasCommandSignal": false,
+            "hasLureSignal": true
+          }
+        }
+      ],
+      "outcome": "warn",
+      "points": 3
     },
     "https://update-required.shop/chrome-update.hta": {
       "classification": "Probably Malicious",
-      "score": -68,
+      "score": -71,
       "breakdown": [
         "MimeCheck: -45",
-        "TldList: -34",
-        "ScriptFormat: -25"
-      ]
+        "StagingKeywords: -31",
+        "TldList: -30",
+        "FileType: -25"
+      ],
+      "entries": [
+        {
+          "score": -45,
+          "label": "File extension \".hta\" does not match MIME type \"text/html\"",
+          "source": "MimeCheck"
+        },
+        {
+          "score": -31,
+          "label": "Possible malware staging signal: Lure word group: FAKE_UPDATE (+45)",
+          "source": "StagingKeywords",
+          "meta": {
+            "hasCommandSignal": false,
+            "hasLureSignal": true
+          }
+        },
+        {
+          "score": -30,
+          "label": "Top Level Domain .shop is on the much abused TLD list",
+          "source": "TldList"
+        },
+        {
+          "score": -25,
+          "label": "This file type (.hta) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        }
+      ],
+      "outcome": "warn",
+      "points": 3
     },
     "https://keygen-crack.top/activator.exe": {
       "classification": "Probably Suspicious",
-      "score": -37,
+      "score": -48,
       "breakdown": [
-        "TldList: -37"
-      ]
+        "TldList: -30",
+        "FileType: -25",
+        "StagingKeywords: -24"
+      ],
+      "entries": [
+        {
+          "score": -30,
+          "label": "Top Level Domain .top is on the much abused TLD list",
+          "source": "TldList"
+        },
+        {
+          "score": -25,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -24,
+          "label": "Possible malware staging signal: Lure word group: PIRACY (+35)",
+          "source": "StagingKeywords",
+          "meta": {
+            "hasCommandSignal": false,
+            "hasLureSignal": true
+          }
+        }
+      ],
+      "outcome": "warn",
+      "points": 2
     },
     "https://overdue-payment.zip/statement.exe": {
       "classification": "Probably Suspicious",
-      "score": -50,
+      "score": -47,
       "breakdown": [
-        "TldList: -50"
-      ]
+        "TldList: -30",
+        "FileType: -25",
+        "StagingKeywords: -17"
+      ],
+      "entries": [
+        {
+          "score": -30,
+          "label": "Top Level Domain .zip is on the much abused TLD list",
+          "source": "TldList"
+        },
+        {
+          "score": -25,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -17,
+          "label": "Possible malware staging signal: Lure word group: FINANCE (+25)",
+          "source": "StagingKeywords",
+          "meta": {
+            "hasCommandSignal": false,
+            "hasLureSignal": true
+          }
+        }
+      ],
+      "outcome": "warn",
+      "points": 2
     },
     "https://aimbot-injector.click/wallhack.exe": {
       "classification": "Probably Suspicious",
-      "score": -42,
+      "score": -48,
       "breakdown": [
-        "TldList: -42"
-      ]
+        "TldList: -30",
+        "FileType: -25",
+        "StagingKeywords: -24"
+      ],
+      "entries": [
+        {
+          "score": -30,
+          "label": "Top Level Domain .click is on the much abused TLD list",
+          "source": "TldList"
+        },
+        {
+          "score": -25,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -24,
+          "label": "Possible malware staging signal: Lure word group: GAME_CHEAT (+35)",
+          "source": "StagingKeywords",
+          "meta": {
+            "hasCommandSignal": false,
+            "hasLureSignal": true
+          }
+        }
+      ],
+      "outcome": "warn",
+      "points": 2
     },
     "https://free-robux-generator.cfd/spoofer.exe": {
       "classification": "Probably Suspicious",
-      "score": -42,
+      "score": -48,
       "breakdown": [
-        "TldList: -42"
-      ]
+        "TldList: -30",
+        "FileType: -25",
+        "StagingKeywords: -24"
+      ],
+      "entries": [
+        {
+          "score": -30,
+          "label": "Top Level Domain .cfd is on the much abused TLD list",
+          "source": "TldList"
+        },
+        {
+          "score": -25,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -24,
+          "label": "Possible malware staging signal: Lure word group: GAME_CHEAT (+35)",
+          "source": "StagingKeywords",
+          "meta": {
+            "hasCommandSignal": false,
+            "hasLureSignal": true
+          }
+        }
+      ],
+      "outcome": "warn",
+      "points": 2
     },
     "https://waybill-customs.serveftp.com/tracking.iqy": {
-      "classification": "Probably Malicious",
-      "score": -63,
+      "classification": "Probably Suspicious",
+      "score": -82,
       "breakdown": [
-        "DomainList: -63"
-      ]
+        "DomainList: -63",
+        "StagingFormat: -30",
+        "StagingKeywords: -17",
+        "FileType: -15"
+      ],
+      "entries": [
+        {
+          "score": -63,
+          "label": "Suspicious domain \"serveftp.com\"",
+          "source": "DomainList"
+        },
+        {
+          "score": -30,
+          "label": "File format \".iqy\" is a known first-stage staging format",
+          "source": "StagingFormat"
+        },
+        {
+          "score": -17,
+          "label": "Possible malware staging signal: Lure word group: DELIVERY (+25)",
+          "source": "StagingKeywords",
+          "meta": {
+            "hasCommandSignal": false,
+            "hasLureSignal": true
+          }
+        },
+        {
+          "score": -15,
+          "label": "This file type (.iqy) only runs on your Windows computer after an extra step (made executable, or another program installed first).",
+          "meta": {
+            "runClass": "action",
+            "directThreat": false,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        }
+      ],
+      "outcome": "warn",
+      "points": 3
     },
     "https://fax-voicemail.zapto.org/voicemail-fax.appx": {
-      "classification": "Probably Malicious",
-      "score": -63,
+      "classification": "Probably Suspicious",
+      "score": -80,
       "breakdown": [
-        "DomainList: -63"
-      ]
+        "DomainList: -63",
+        "FileType: -25",
+        "StagingKeywords: -17"
+      ],
+      "entries": [
+        {
+          "score": -63,
+          "label": "Suspicious domain \"zapto.org\"",
+          "source": "DomainList"
+        },
+        {
+          "score": -25,
+          "label": "This file type (.appx) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -17,
+          "label": "Possible malware staging signal: Lure word group: DOCUMENT (+25)",
+          "source": "StagingKeywords",
+          "meta": {
+            "hasCommandSignal": false,
+            "hasLureSignal": true
+          }
+        }
+      ],
+      "outcome": "warn",
+      "points": 3
     },
     "https://final-notice-action-required.online/past-due-statement.iso": {
       "classification": "Probably Suspicious",
-      "score": -32,
+      "score": -55,
       "breakdown": [
-        "TldList: -32",
+        "StagingFormat: -35",
+        "TldList: -30",
+        "FileType: -20",
+        "StagingKeywords: -19",
         "SketchyUrl: -4"
-      ]
+      ],
+      "entries": [
+        {
+          "score": -35,
+          "label": "Disk-image container \".iso\" is unusually small (1.8 MB) for a real OS image",
+          "source": "StagingFormat"
+        },
+        {
+          "score": -30,
+          "label": "Top Level Domain .online is on the much abused TLD list",
+          "source": "TldList"
+        },
+        {
+          "score": -20,
+          "label": "An archive (.iso) from a suspicious site — its contents are unknown.",
+          "meta": {
+            "runClass": "archive",
+            "directThreat": false,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -19,
+          "label": "Possible malware staging signal: Lure word group: FINANCE (+25)",
+          "source": "StagingKeywords",
+          "meta": {
+            "hasCommandSignal": false,
+            "hasLureSignal": true
+          }
+        },
+        {
+          "score": -4,
+          "label": "Suspicious URL pattern: Possible typo of brand \"o2online\" in hostname",
+          "source": "SketchyUrl"
+        }
+      ],
+      "outcome": "warn",
+      "points": 3
     },
     "https://nulled-warez.icu/full-version-activator.exe": {
       "classification": "Probably Suspicious",
-      "score": -35,
+      "score": -48,
       "breakdown": [
-        "TldList: -35"
-      ]
+        "TldList: -30",
+        "FileType: -25",
+        "StagingKeywords: -24"
+      ],
+      "entries": [
+        {
+          "score": -30,
+          "label": "Top Level Domain .icu is on the much abused TLD list",
+          "source": "TldList"
+        },
+        {
+          "score": -25,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -24,
+          "label": "Possible malware staging signal: Lure word group: PIRACY (+35)",
+          "source": "StagingKeywords",
+          "meta": {
+            "hasCommandSignal": false,
+            "hasLureSignal": true
+          }
+        }
+      ],
+      "outcome": "warn",
+      "points": 2
     },
     "https://secure-esignature.servehttp.com/document.library-ms": {
-      "classification": "Probably Malicious",
-      "score": -63,
+      "classification": "Probably Suspicious",
+      "score": -78,
       "breakdown": [
-        "DomainList: -63"
-      ]
+        "DomainList: -63",
+        "StagingFormat: -30",
+        "FileType: -25"
+      ],
+      "entries": [
+        {
+          "score": -63,
+          "label": "Suspicious domain \"servehttp.com\"",
+          "source": "DomainList"
+        },
+        {
+          "score": -30,
+          "label": "File format \".library-ms\" is a known first-stage staging format",
+          "source": "StagingFormat"
+        },
+        {
+          "score": -25,
+          "label": "This file type (.library-ms) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        }
+      ],
+      "outcome": "warn",
+      "points": 2
     },
     "https://123freehost.co.uk/scan-document.xll": {
-      "classification": "Probably Suspicious",
-      "score": -45,
+      "classification": "Probably Inconclusive",
+      "score": -48,
       "breakdown": [
-        "HostList: -45"
-      ]
+        "StagingFormat: -40",
+        "StagingKeywords: -17",
+        "FileType: -15"
+      ],
+      "entries": [
+        {
+          "score": -40,
+          "label": "File format \".xll\" is a known first-stage staging format",
+          "source": "StagingFormat"
+        },
+        {
+          "score": -17,
+          "label": "Possible malware staging signal: Lure word group: DOCUMENT (+25)",
+          "source": "StagingKeywords",
+          "meta": {
+            "hasCommandSignal": false,
+            "hasLureSignal": true
+          }
+        },
+        {
+          "score": -15,
+          "label": "This file type (.xll) only runs on your Windows computer after an extra step (made executable, or another program installed first).",
+          "meta": {
+            "runClass": "action",
+            "directThreat": false,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        }
+      ],
+      "outcome": "quiet",
+      "points": 1
     },
     "https://flow.page/receipt-payment-refund.exe": {
       "classification": "Probably Suspicious",
-      "score": -35,
+      "score": -52,
       "breakdown": [
-        "HostList: -35"
-      ]
+        "HostList: -35",
+        "FileType: -25",
+        "StagingKeywords: -17"
+      ],
+      "entries": [
+        {
+          "score": -35,
+          "label": "Host \"flow.page\" is on a known free-hosting/dynamic-DNS risk list (Kees-Suspicious)",
+          "source": "HostList"
+        },
+        {
+          "score": -25,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -17,
+          "label": "Possible malware staging signal: Lure word group: FINANCE (+25)",
+          "source": "StagingKeywords",
+          "meta": {
+            "hasCommandSignal": false,
+            "hasLureSignal": true
+          }
+        }
+      ],
+      "outcome": "warn",
+      "points": 3
     },
     "https://000webhostapp.com/purchase-order-quotation.exe": {
       "classification": "Probably Suspicious",
-      "score": -45,
+      "score": -62,
       "breakdown": [
-        "HostList: -45"
-      ]
+        "HostList: -45",
+        "FileType: -25",
+        "StagingKeywords: -17"
+      ],
+      "entries": [
+        {
+          "score": -45,
+          "label": "Host \"000webhostapp.com\" is on a known free-hosting/dynamic-DNS risk list (HaGeZi-Hoster+Kees-Suspicious)",
+          "source": "HostList"
+        },
+        {
+          "score": -25,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -17,
+          "label": "Possible malware staging signal: Lure word group: FINANCE (+25)",
+          "source": "StagingKeywords",
+          "meta": {
+            "hasCommandSignal": false,
+            "hasLureSignal": true
+          }
+        }
+      ],
+      "outcome": "warn",
+      "points": 3
     },
     "https://mywire.org/customs-waybill-tracking.diagcab": {
-      "classification": "Probably Malicious",
-      "score": -63,
+      "classification": "Probably Suspicious",
+      "score": -82,
       "breakdown": [
-        "DomainList: -63"
-      ]
+        "DomainList: -63",
+        "StagingFormat: -30",
+        "FileType: -25",
+        "StagingKeywords: -17"
+      ],
+      "entries": [
+        {
+          "score": -63,
+          "label": "Suspicious domain \"mywire.org\"",
+          "source": "DomainList"
+        },
+        {
+          "score": -30,
+          "label": "File format \".diagcab\" is a known first-stage staging format",
+          "source": "StagingFormat"
+        },
+        {
+          "score": -25,
+          "label": "This file type (.diagcab) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -17,
+          "label": "Possible malware staging signal: Lure word group: DELIVERY (+25)",
+          "source": "StagingKeywords",
+          "meta": {
+            "hasCommandSignal": false,
+            "hasLureSignal": true
+          }
+        }
+      ],
+      "outcome": "warn",
+      "points": 3
     },
     "https://invoice-portal.duckdns.org/invoice.exe": {
       "classification": "Probably Malicious",
       "score": -100,
       "breakdown": [
         "RloObfuscation: -80",
-        "DomainList: -66"
-      ]
+        "DomainList: -66",
+        "FileType: -25",
+        "StagingKeywords: -17"
+      ],
+      "entries": [
+        {
+          "score": -80,
+          "label": "Filename contains a right-to-left/bidi override character — a classic technique for disguising a dangerous extension",
+          "source": "RloObfuscation"
+        },
+        {
+          "score": -66,
+          "label": "Suspicious domain \"duckdns.org\"",
+          "source": "DomainList"
+        },
+        {
+          "score": -25,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -17,
+          "label": "Possible malware staging signal: Lure word group: FINANCE (+25)",
+          "source": "StagingKeywords",
+          "meta": {
+            "hasCommandSignal": false,
+            "hasLureSignal": true
+          }
+        }
+      ],
+      "outcome": "warn",
+      "points": 4
     },
     "https://free-software.hopto.org/Invoice_PDF_download.exe": {
       "classification": "Probably Malicious",
       "score": -100,
       "breakdown": [
         "PaddedDoubleExtension: -80",
-        "DomainList: -63"
-      ]
+        "DomainList: -63",
+        "FileType: -25",
+        "StagingKeywords: -17"
+      ],
+      "entries": [
+        {
+          "score": -80,
+          "label": "The filename contains a padded extension chain: \"pdf\" followed by 20 padding characters hiding \".exe\"",
+          "source": "PaddedDoubleExtension"
+        },
+        {
+          "score": -63,
+          "label": "Suspicious domain \"hopto.org\"",
+          "source": "DomainList"
+        },
+        {
+          "score": -25,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -17,
+          "label": "Possible malware staging signal: Lure word group: FINANCE (+25)",
+          "source": "StagingKeywords",
+          "meta": {
+            "hasCommandSignal": false,
+            "hasLureSignal": true
+          }
+        }
+      ],
+      "outcome": "warn",
+      "points": 4
     },
     "https://arnazon.com/order/confirm-payment.exe": {
-      "classification": "Probably Safe",
-      "score": 0,
-      "breakdown": []
+      "classification": "Probably Malicious",
+      "score": -82,
+      "breakdown": [
+        "LookalikeDomain: -65",
+        "FileType: -25",
+        "StagingKeywords: -17"
+      ],
+      "entries": [
+        {
+          "score": -65,
+          "label": "Host \"arnazon.com\" closely resembles the brand \"amazon\" (amazon.com) via imitation-character substitution",
+          "source": "LookalikeDomain"
+        },
+        {
+          "score": -25,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -17,
+          "label": "Possible malware staging signal: Lure word group: FINANCE (+25)",
+          "source": "StagingKeywords",
+          "meta": {
+            "hasCommandSignal": false,
+            "hasLureSignal": true
+          }
+        }
+      ],
+      "outcome": "warn",
+      "points": 2
     },
     "https://bit.ly/3xFakeInvoice": {
       "classification": "Probably Suspicious",
-      "score": -49,
+      "score": -61,
       "breakdown": [
         "DomainList: -42",
+        "FileType: -25",
+        "StagingKeywords: -17",
         "UrlShortener: -15"
-      ]
+      ],
+      "entries": [
+        {
+          "score": -42,
+          "label": "Suspicious domain \"bit.ly\"",
+          "source": "DomainList"
+        },
+        {
+          "score": -25,
+          "label": "This file type (.exe) can run directly on your Windows computer.",
+          "meta": {
+            "runClass": "direct",
+            "directThreat": true,
+            "noFileType": false,
+            "quiet": false
+          },
+          "source": "FileType"
+        },
+        {
+          "score": -17,
+          "label": "Possible malware staging signal: Lure word group: FINANCE (+25)",
+          "source": "StagingKeywords",
+          "meta": {
+            "hasCommandSignal": false,
+            "hasLureSignal": true
+          }
+        },
+        {
+          "score": -15,
+          "label": "Download host \"bit.ly\" is a known URL-shortener service",
+          "source": "UrlShortener"
+        }
+      ],
+      "outcome": "warn",
+      "points": 4
     }
   }
 }

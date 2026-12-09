@@ -50,7 +50,7 @@
 import { APP } from "../util/AppConstants.js";
 import { UrlUtils } from "../util/UrlUtils.js";
 import { SuspiciousDomains } from "../util/SuspiciousDomains.js";
-import { SuspiciousTlds } from "../util/SuspiciousTlds.js";
+import { AbusedTlds } from "../util/AbusedTlds.js";   // next version — HaGeZi TLD with exceptions (site check too)
 import { RiskyHostingSites } from "../util/RiskyHostingSites.js";
 import { HostList } from "../util/HostList.js"; // merged HaGeZi/Kees list — v2.7.0 Step 1
 import { DeviceVendorHosts } from "../util/DeviceVendorHosts.js"; // next version — a NAS / router maker's DDNS: no sign
@@ -179,7 +179,7 @@ export const BrowserProtection = (function () {
             hostname,
             tld,
             domainHit:   vendor ? null : SuspiciousDomains.lookup(hostname),
-            tldHit:      SuspiciousTlds.lookup(tld),
+            tldHit:      AbusedTlds.lookup(hostname, UrlUtils.getRegisteredDomain(hostname)),   // tld: kept for callers
             hostListHit: vendor ? null : HostList.lookup(hostname), // v2.7.0 Step 1 — merged HaGeZi/Kees list
             sketchyUrl:  SketchyUrlCheck.check(url),
         };

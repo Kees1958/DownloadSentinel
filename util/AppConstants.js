@@ -252,7 +252,6 @@ export const APP = Object.freeze({
     // kind (sent by the warning page with DISMISS_CHECK) → the setting it turns off (util/Settings.js, on by default).
     DOWNLOAD_SILENCE: Object.freeze({
         NOT_RUNNABLE:  "notRunnableNotice",    // notice "No issue on this computer" (the file cannot run here)
-        NO_FILE_TYPE:  "noFileTypeWarning",    // Windows: a file without any file type
         SHELL_SCRIPTS: "shellScriptWarning",   // macOS / Linux: .sh and other shell scripts get the base value
     }),
     // The notice window ("No issue on this computer") is small; the warning window stays maximized.

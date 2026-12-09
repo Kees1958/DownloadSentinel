@@ -46,8 +46,8 @@ export const Settings = (function () {
         // Next version (owner 2026-12-09): "Silent when inconclusive" is gone (migration 3 removes the stored key) —
         // the points rule (protection/WarnPolicy.js) always decides: fewer than 2 points = quiet. These three are the
         // "don't warn me about this again" choices (APP.DOWNLOAD_SILENCE), on by default, offered on the warning page.
+        // (A file without any type on Windows gets the notice — owner 2026-12-09 — so there is no switch of its own.)
         notRunnableNotice:  true,    // notice "No issue on this computer" (the file cannot run here)
-        noFileTypeWarning:  true,    // Windows: warn about a file without any file type
         shellScriptWarning: true,    // macOS / Linux: .sh and other shell scripts get the base value
 
         // Auto-allow when combined score exceeds threshold

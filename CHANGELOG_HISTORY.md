@@ -33,7 +33,11 @@ RiskyHostingSites, ScriptExts}.js`. Lists 2026.12.09 (e503483) synced.
   (`APP.NOTICE_WINDOW_WIDTH/HEIGHT`); DISMISS_CHECK accepts `silence` (one of `APP.DOWNLOAD_SILENCE`, else refused) and
   turns that setting off. The late VirusTotal path re-decides and pushes the decision to the open page.
 - **Settings** — schema 3: migration removes the stored `silentWhenInconclusive`; new keys notRunnableNotice,
-  noFileTypeWarning, shellScriptWarning (all true).
+  shellScriptWarning (both true).
+- **No file type on Windows** (owner: L07 = B) — the notice (REASON.NOT_RUNNABLE), but 2 points still warn; no switch
+  of its own. **RDAP no date = 0 points** (`meta.noDate`). **TLD sign = `util/AbusedTlds.js`** (HaGeZi TLD with
+  exceptions, copy `util/AbusedTlds.default.js` of the shared data/spam-tlds.js); `util/SuspiciousTlds*` removed.
+  fp-sweep baseline updated (owner OK: Git / PowerShell from GitHub Safe → Inconclusive, quiet).
 - **Label follows the decision** — `WarnPolicy.CONFIG.LABEL`, `downloadDecision().label`; background.js stores
   `record.decisionLabel` (warning page summary + colours, popup quiet list without the score); fp-sweep ranks by it.
 - **WarningPage** — notice look ("No issue on this computer", the file-type line, one OK button) and the "don't warn me

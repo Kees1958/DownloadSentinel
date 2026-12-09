@@ -10,11 +10,14 @@ Short, per-release summary of what changed. The full technical account is CHANGE
   disguised files always warn. Git from GitHub stays quiet; the same file linked in a chat warns.
 - **A file that cannot run on your computer** (a .sh or .py on Windows, an .exe on Linux) gets a small notice "No issue
   on this computer" with the reason, and a tick box to stop these notices.
-- **A file without any file type on Windows** gets a warning, with a tick box to stop these warnings. A missing
-  extension is read from the server's file type first (an .exe sent without a name is still an .exe).
+- **A file without any file type on Windows** cannot run there either: the same notice — unless it has 2 points
+  (a renamed program sent through a chat, for example), then it warns. A missing extension is read from the server's
+  file type first (an .exe sent without a name is still an .exe).
+- **The domain-ending sign uses HaGeZi's abused-TLD list with its exceptions** (the same list as 3P Matrix's site
+  check); the own 38-TLD table is gone. A domain whose age the registry does not publish no longer counts.
 - **Shell scripts (.sh) on macOS and Linux** count as programs; a tick box on the warning page stops that.
 - **"Silent when inconclusive" is gone** (the points rule decides for everyone); **the false-positive setting now only
-  chooses which VirusTotal engines count**. Options shows the three new switches under "When a warning appears".
+  chooses which VirusTotal engines count**. Options shows the two new switches under "When a warning appears".
 - **The warning shows the signs with a line on why they count**, never the score (as in 3P Matrix 6.2.0). **The
   verdict follows the decision**: Probably Safe (no sign), Probably Inconclusive (one small sign, quiet), Probably
   Suspicious (a warning), Probably Malicious (a known threat or a disguised file) — also in the popup's quiet list.

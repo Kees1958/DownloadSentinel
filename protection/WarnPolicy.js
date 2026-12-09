@@ -19,8 +19,9 @@
 //
 // DOWNLOADS — the points rule (owner 2026-12-09, project doc claude/warning-redesign-2026-12-09.md §I):
 //   - The file type on the user's OS is the BASE VALUE (ScoringEngineV2.fileTypeSign, source "FileType"), never a
-//     point: a file that cannot run here → NOTICE "No issue on this computer" (the user can switch the notice off);
-//     a file without any file type on Windows → WARN (the user can switch that warning off).
+//     point: a file that cannot run here → NOTICE "No issue on this computer" (the user can switch the notice off).
+//     A file without any file type on Windows cannot run there either (owner 2026-12-09, L07 = B) → the notice, but
+//     unlike a typed file its points still count (renamed-program trick): 2 points or more → WARN.
 //   - Every other sign gives 2, 1 or 0 points (CONFIG.SIGN_POINTS); 2 points or more → WARN, fewer → quiet.
 //     Fixed for everyone: the FP reduction level only selects the VirusTotal engines.
 // SITES — scores and a line per 3P Matrix protection level (data/constants.js SITE_DIALOG_FROM) + hard facts.
@@ -30,7 +31,7 @@
 //   WarnPolicy.exceptionsFound(check, entries, { vtMalicious }) -> EXCEPTION[]   (the hard facts present)
 //   WarnPolicy.isHardFact(entries, { vtMalicious }) -> boolean
 //   WarnPolicy.pointsOf(entries) -> number   (the base value and explained entries never count)
-//   WarnPolicy.downloadDecision({ entries, vtMalicious, notRunnableNotice, noFileTypeWarning })
+//   WarnPolicy.downloadDecision({ entries, vtMalicious, notRunnableNotice })
 //       -> { warn, outcome, reason, points, exceptions, hardFact, label }
 //          label (next version, owner 2026-12-09): the verdict users see FOLLOWS THE DECISION, never the score — a label
 //          never says more than the window does (CONFIG.LABEL)
@@ -61,7 +62,6 @@ export const WarnPolicy = (function () {
     const REASON = Object.freeze({
         HARD_FACT:    "hard-fact",
         POINTS:       "points",         // 2 points or more
-        NO_FILE_TYPE: "no-file-type",   // Windows: a file without any file type
         NOT_RUNNABLE: "not-runnable",   // cannot run on this computer → "No issue on this computer"
         FEW_SIGNS:    "few-signs",      // quiet: fewer points than CONFIG.WARN_FROM_POINTS
     });
@@ -115,11 +115,13 @@ export const WarnPolicy = (function () {
             EstablishedSite: 0,
         }),
         UNLISTED_POINTS:       1,
-        // Domain age (RDAP): very new (≤ APP.RDAP_YOUNG_DAYS) = 2 points; 1–3 months or no date published = 1.
+        // Domain age (RDAP): very new (≤ APP.RDAP_YOUNG_DAYS) = 2 points; 1–3 months = 1; no date published = 0
+        // (owner 2026-12-09 — the entry's meta.noDate).
         RDAP_SOURCE:           "RDAP",
         RDAP_YOUNG_AT:         APP.RDAP_YOUNG_SCORE,
         RDAP_YOUNG_POINTS:     2,
         RDAP_RECENT_POINTS:    1,
+        RDAP_NO_DATE_POINTS:   0,
         // Signs that are one fact: only the highest of a group counts.
         SIGN_GROUPS: Object.freeze({ ProtocolCheck: "http", ProtocolDowngrade: "http" }),
 
@@ -171,6 +173,7 @@ export const WarnPolicy = (function () {
     function pointsOfEntry(entry) {
         if (!isCountable(entry) || entry.source === CONFIG.BASE_SOURCE) return 0;
         if (entry.source === CONFIG.RDAP_SOURCE) {
+            if (entry.meta?.noDate) return CONFIG.RDAP_NO_DATE_POINTS;
             return entry.score <= CONFIG.RDAP_YOUNG_AT ? CONFIG.RDAP_YOUNG_POINTS : CONFIG.RDAP_RECENT_POINTS;
         }
         return CONFIG.SIGN_POINTS[entry.source] ?? CONFIG.UNLISTED_POINTS;
@@ -195,9 +198,8 @@ export const WarnPolicy = (function () {
      * @param {Array}  p.entries            the scoring entries (breakdown)
      * @param {number} [p.vtMalicious]      VirusTotal "malicious" engine count
      * @param {boolean} [p.notRunnableNotice] false = the user switched the "cannot run here" notice off
-     * @param {boolean} [p.noFileTypeWarning] false = the user switched the "no file type" warning off
      */
-    function downloadDecision({ entries = [], vtMalicious = 0, notRunnableNotice = true, noFileTypeWarning = true } = {}) {
+    function downloadDecision({ entries = [], vtMalicious = 0, notRunnableNotice = true } = {}) {
         const list = Array.isArray(entries) ? entries : [];
         const exceptions = exceptionsFound(CHECK.DOWNLOAD, list, { vtMalicious });
         const points = pointsOf(list);
@@ -207,8 +209,9 @@ export const WarnPolicy = (function () {
         }
         if (exceptions.length > 0) return result(OUTCOME.WARN, REASON.HARD_FACT);
         const base = list.find(e => e && e.source === CONFIG.BASE_SOURCE);
-        if (base?.meta?.noFileType && noFileTypeWarning) return result(OUTCOME.WARN, REASON.NO_FILE_TYPE);
-        if (base?.meta?.runClass === DangerousExts.RUN.NONE && !base.meta.noFileType) {
+        const noFileType = !!base?.meta?.noFileType;
+        if (noFileType && points >= CONFIG.WARN_FROM_POINTS) return result(OUTCOME.WARN, REASON.POINTS);
+        if (noFileType || base?.meta?.runClass === DangerousExts.RUN.NONE) {
             return result(notRunnableNotice ? OUTCOME.NOTICE : OUTCOME.QUIET, REASON.NOT_RUNNABLE);
         }
         return points >= CONFIG.WARN_FROM_POINTS ? result(OUTCOME.WARN, REASON.POINTS) : result(OUTCOME.QUIET, REASON.FEW_SIGNS);

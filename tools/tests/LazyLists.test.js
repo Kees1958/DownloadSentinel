@@ -14,7 +14,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
 
 const EXT_ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const LIST_WRAPPERS = Object.freeze(["PublicSuffixList", "HostList", "TopSitesFilter", "Brands", "SuspiciousTlds",
+// Next version: no curated SuspiciousTlds list — the TLD sign is util/AbusedTlds.js (HaGeZi TLD with exceptions).
+const LIST_WRAPPERS = Object.freeze(["PublicSuffixList", "HostList", "TopSitesFilter", "Brands",
     "SuspiciousDomains", "RiskyHostingSites", "UrlShorteners", "GovSuffixes", "RdapCctlds", "PlatformSuffixes"]);
 const SET_LISTS = Object.freeze(["UrlShorteners", "GovSuffixes", "RdapCctlds", "PlatformSuffixes"]);
 
@@ -52,8 +53,6 @@ describe("lazy list modules (v3.5.5)", () => {
         assert.equal(W.PublicSuffixList.getRegisteredDomain(`a.b.${plain}`), `b.${plain}`);
         const [host, hit] = Object.entries(data.HostList)[0];
         assert.equal(W.HostList.lookup(host)?.score, hit.score);
-        const [tld, tScore] = Object.entries(data.SuspiciousTlds)[0];
-        assert.equal(W.SuspiciousTlds.lookup(tld)?.score, tScore);
         const [dom, dScore] = Object.entries(data.SuspiciousDomains)[0];
         assert.equal(W.SuspiciousDomains.lookup(dom)?.score, dScore);
         const site = data.RiskyHostingSites[0];

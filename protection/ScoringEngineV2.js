@@ -574,7 +574,7 @@ export const ScoringEngineV2 = (function () {
      *        a bare `quad9: {...}` continue to work unchanged.
      * @param {object} params.rdap           - result from RdapProtection.check()
      * @param {object|null} params.domainHit  - result from SuspiciousDomains.lookup()
-     * @param {object|null} params.tldHit     - result from SuspiciousTlds.lookup()
+     * @param {object|null} params.tldHit     - result from AbusedTlds.lookup() (next version: HaGeZi TLD with exceptions)
      * @param {object|null} params.hostListHit - result from HostList.lookup()
      *        (v2.7.0 — merged HaGeZi/Kees list; see SCORING_CONFIG.HOST_LIST_BASE_SCORE)
      * @param {object|null} params.stagingKeywords - result from
@@ -614,6 +614,7 @@ export const ScoringEngineV2 = (function () {
     //   meta.runClass   DangerousExts.RUN.* on the user's OS ("none" = cannot run here → "No issue on this computer")
     //   meta.noFileType true = Windows got a file without any file type (no extension, no telling MIME type)
     //   meta.quiet      true = the user silenced this file type: no base value, shown as an explanation line
+    const RDAP_STATUS_NO_DATE = "NO_DATE";   // RdapProtection.checkDomainAge(): the registry publishes no date
     const BASE_SOURCE = "FileType";   // next version — the points rule's base value (WarnPolicy CONFIG.BASE_SOURCE)
     const OS_NAME = Object.freeze({ win: "Windows", mac: "macOS", linux: "Linux", cros: "ChromeOS", android: "Android" });
     const NO_FILE_TYPE_OS = Object.freeze(["win"]);   // where a file without any type is strange (owner 2026-12-09)
@@ -627,7 +628,7 @@ export const ScoringEngineV2 = (function () {
         const noFileType = !e && NO_FILE_TYPE_OS.includes(os);
         const meta = { runClass: run, directThreat: run === DangerousExts.RUN.DIRECT, noFileType, quiet: false };
         if (noFileType) {
-            return { score: 0, label: `A file without a file type was downloaded — unusual on ${where}.`, meta };
+            return { score: 0, label: `A file without a file type was downloaded — it cannot run on ${where} unless renamed.`, meta };
         }
         const shown = e ? `.${e}` : "A file without an extension";
         const what = e ? `This file type (${shown})` : shown;
@@ -733,7 +734,9 @@ export const ScoringEngineV2 = (function () {
             results.push({
                 score:  rdapRaw,
                 label:  `New domain registration: ${rdap.label}`,
-                source: "RDAP"
+                source: "RDAP",
+                // Next version (owner 2026-12-09): "no registration date published" is its own case — 0 points.
+                meta:   { noDate: rdap?.status === RDAP_STATUS_NO_DATE }
             });
         }
 

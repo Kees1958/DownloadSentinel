@@ -37,10 +37,11 @@ describe("WarnPolicy — the points rule (downloads)", () => {
         assert.equal(decide([base("direct"), e("DomainList", -60)]).warn, true);
         assert.equal(decide([base("direct"), e("HostList", -35)]).warn, true);
     });
-    test("domain age: very new = 2 points, moderately new or no date = 1", () => {
+    test("domain age: very new = 2 points, moderately new = 1, no date published = 0", () => {
         assert.equal(WarnPolicy.pointsOf([e("RDAP", APP.RDAP_YOUNG_SCORE)]), CONFIG.RDAP_YOUNG_POINTS);
         assert.equal(WarnPolicy.pointsOf([e("RDAP", APP.RDAP_RECENT_SCORE)]), CONFIG.RDAP_RECENT_POINTS);
-        assert.equal(WarnPolicy.pointsOf([e("RDAP", APP.RDAP_NO_DATE_SCORE)]), CONFIG.RDAP_RECENT_POINTS);
+        assert.equal(WarnPolicy.pointsOf([e("RDAP", APP.RDAP_NO_DATE_SCORE, { meta: { noDate: true } })]), CONFIG.RDAP_NO_DATE_POINTS);
+        assert.equal(CONFIG.RDAP_NO_DATE_POINTS, 0);
     });
     test("HTTP and an HTTPS→HTTP downgrade are one fact (one point)", () => {
         assert.equal(WarnPolicy.pointsOf([e("ProtocolCheck", -15), e("ProtocolDowngrade", -35)]), 1);
@@ -58,11 +59,12 @@ describe("WarnPolicy — the points rule (downloads)", () => {
         assert.equal(decide([none]).reason, REASON.NOT_RUNNABLE);
         assert.equal(decide([none], 0, { notRunnableNotice: false }).outcome, OUTCOME.QUIET);
     });
-    test("no file type (Windows) → the window, unless switched off (then the points rule)", () => {
+    test("no file type (Windows) → the notice; 2 points still warn (a renamed program)", () => {
         const noType = e("FileType", 0, { meta: { runClass: "none", noFileType: true } });
-        assert.equal(decide([noType]).reason, REASON.NO_FILE_TYPE);
-        assert.equal(decide([noType]).warn, true);
-        assert.equal(decide([noType], 0, { noFileTypeWarning: false }).warn, false);
+        assert.equal(decide([noType]).outcome, OUTCOME.NOTICE);
+        assert.equal(decide([noType]).reason, REASON.NOT_RUNNABLE);
+        assert.equal(decide([noType, e("RiskyHosting", -27), e("MessageOrigin", -16)]).warn, true);
+        assert.equal(REASON.NO_FILE_TYPE, undefined);
     });
     test("the label follows the decision, never the score (owner 2026-12-09)", () => {
         const L = CONFIG.LABEL;

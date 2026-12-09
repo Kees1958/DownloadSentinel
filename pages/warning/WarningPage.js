@@ -67,7 +67,6 @@ const OK_BUTTON_TEXT = "Proceed anyway";
 // "Don't warn me about this again" — the text per APP.DOWNLOAD_SILENCE kind (background.js picks the kind).
 const SILENCE_TEXT = Object.freeze({
     [APP.DOWNLOAD_SILENCE.NOT_RUNNABLE]:  "Don't show this notice again for files that cannot run on this computer",
-    [APP.DOWNLOAD_SILENCE.NO_FILE_TYPE]:  "Don't warn me again about files without a file type",
     [APP.DOWNLOAD_SILENCE.SHELL_SCRIPTS]: "Don't warn me again about shell scripts (.sh)",
 });
 
@@ -607,8 +606,6 @@ const SILENCE_TEXT = Object.freeze({
             document.title = `DownloadSentinel — ${NOTICE.TITLE}`;
             if (warningSubtitleEl) warningSubtitleEl.textContent = baseLine(hostData) || NOTICE.FALLBACK;
             btnOk?.focus();
-        } else if (decision.reason === WarnPolicy.REASON.NO_FILE_TYPE && baseLine(hostData) && warningSubtitleEl) {
-            warningSubtitleEl.textContent = baseLine(hostData);
         }
     }
 
