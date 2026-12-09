@@ -50,9 +50,10 @@
 import { APP } from "../util/AppConstants.js";
 import { UrlUtils } from "../util/UrlUtils.js";
 import { SuspiciousDomains } from "../util/SuspiciousDomains.js";
-import { SuspiciousTlds } from "../util/SuspiciousTlds.js";
+import { AbusedTlds } from "../util/AbusedTlds.js";   // next version — HaGeZi TLD with exceptions (site check too)
 import { RiskyHostingSites } from "../util/RiskyHostingSites.js";
 import { HostList } from "../util/HostList.js"; // merged HaGeZi/Kees list — v2.7.0 Step 1
+import { DeviceVendorHosts } from "../util/DeviceVendorHosts.js"; // next version — a NAS / router maker's DDNS: no sign
 import { StagingCheck } from "./StagingCheck.js"; // lure/command keywords + staging formats — v2.8.0 Step 2
 import { ProtectionResult } from "./ProtectionResult.js";
 import { ScoringEngineV2 } from "./ScoringEngineV2.js";
@@ -62,6 +63,7 @@ import { DnsThreatProtection } from "./DnsThreatProtection.js";
 import { RdapProtection } from "./RdapProtection.js";
 import { DnsDefaults } from "../util/DnsDefaults.js"; // region-aware DNS threat-intel defaults (v3.3.1)
 import { FilenameAnalysis } from "../util/FilenameAnalysis.js"; // FILE_TYPE enum (v3.4.0)
+import { ReadCapped } from "../util/ReadCapped.js"; // 3P Matrix 6.2.0 — size cap on the VirusTotal answer
 
 export const BrowserProtection = (function () {
 
@@ -124,7 +126,9 @@ export const BrowserProtection = (function () {
         );
         if (!response.ok) return null;
 
-        const data    = await response.json();
+        // 3P Matrix 6.2.0 (security review L2): the answer is read with a size cap (an over-long answer throws and is
+        // handled like a network error by the caller).
+        const data    = await ReadCapped.json(response, ReadCapped.LIMIT.VIRUSTOTAL);
         const attrs   = data?.data?.attributes ?? {};
         const results = attrs.last_analysis_results ?? {};
         if (Object.keys(results).length === 0) return null; // no engines rated it — unknown
@@ -169,12 +173,14 @@ export const BrowserProtection = (function () {
     function getUrlHeuristics(url) {
         const hostname = UrlUtils.getHostname(url);
         const tld      = UrlUtils.getTld(hostname);
+        // Next version (owner 2026-12-09): a device maker's DDNS (synology.me …) is on no list for this check.
+        const vendor   = DeviceVendorHosts.isVendorHost(hostname);
         return {
             hostname,
             tld,
-            domainHit:   SuspiciousDomains.lookup(hostname),
-            tldHit:      SuspiciousTlds.lookup(tld),
-            hostListHit: HostList.lookup(hostname), // v2.7.0 Step 1 — merged HaGeZi/Kees list
+            domainHit:   vendor ? null : SuspiciousDomains.lookup(hostname),
+            tldHit:      AbusedTlds.lookup(hostname, UrlUtils.getRegisteredDomain(hostname)),   // tld: kept for callers
+            hostListHit: vendor ? null : HostList.lookup(hostname), // v2.7.0 Step 1 — merged HaGeZi/Kees list
             sketchyUrl:  SketchyUrlCheck.check(url),
         };
     }
@@ -200,10 +206,8 @@ export const BrowserProtection = (function () {
         return (DNS_STATUS_RANK[b?.status] || 0) > (DNS_STATUS_RANK[a?.status] || 0) ? b : a;
     }
 
-    // downloadContext (v3.4.0, renamed and + fpLevel in v3.5.0) —
-    // DownloadShape.contextOf(record): { visibleExt, isUnknownBinary, fpLevel };
-    // null/omitted = none of them (older callers and tests are unaffected).
-    //   fpLevel         FP reduction level → DeliveryContext strategy (v3.5.0)
+    // downloadContext (v3.4.0) — DownloadShape.contextOf(record): { visibleExt, isUnknownBinary, os, noClick,
+    // redirectSites, quietExts }; null/omitted = none of them (older callers and tests are unaffected).
     //   visibleExt      the name's visible extension even when it is not a
     //                   dangerous one ("pdf") — lets MimeCheck see the R4
     //                   mismatch "invoice.pdf served as an executable type"
@@ -222,7 +226,6 @@ export const BrowserProtection = (function () {
         const finalTld      = UrlUtils.getTld(finalHostname);
         const mimeResult    = MimeCheck.checkMime(ext || downloadContext?.visibleExt || "", mime || "");
         const isUnknownBinary = !!downloadContext?.isUnknownBinary;
-        const fpLevel         = downloadContext?.fpLevel ?? null;
         const sizeResult    = MimeCheck.checkSize(totalBytes || 0);
         const riskyHosting  = RiskyHostingSites.lookup(finalHostname);
 
@@ -290,14 +293,18 @@ export const BrowserProtection = (function () {
         const needsOriginalAsync = originalRegisteredDomain &&
             originalRegisteredDomain !== registeredDomain;
 
+        // 6.2.0 (3P Matrix): a caller may pass its own lookups (downloadContext.lookups = { dns, rdap }, same result
+        // shapes) so the download, site and Tamper Guard checks share ONE lookup and one answer memory.
+        const dnsCheck  = downloadContext?.lookups?.dns  || DnsThreatProtection.check;
+        const rdapCheck = downloadContext?.lookups?.rdap || RdapProtection.check;
         const asyncChecks = [
-            DnsThreatProtection.check(dnsFirst,  finalHostname),
-            DnsThreatProtection.check(dnsSecond, finalHostname),
-            RdapProtection.check(registeredDomain),
+            dnsCheck(dnsFirst,  finalHostname),
+            dnsCheck(dnsSecond, finalHostname),
+            rdapCheck(registeredDomain),
             ...(needsOriginalAsync ? [
-                DnsThreatProtection.check(dnsFirst,  originalHostname),
-                DnsThreatProtection.check(dnsSecond, originalHostname),
-                RdapProtection.check(originalRegisteredDomain)
+                dnsCheck(dnsFirst,  originalHostname),
+                dnsCheck(dnsSecond, originalHostname),
+                rdapCheck(originalRegisteredDomain)
             ] : [])
         ];
 
@@ -342,8 +349,15 @@ export const BrowserProtection = (function () {
             filename,
             referrer,
             isUnknownBinary,
-            fpLevel,
-            totalBytes: totalBytes || 0                  // 3P Matrix 4.5.6: large extensionless binary rule
+            totalBytes: totalBytes || 0,                 // 3P Matrix 4.5.6: large extensionless binary rule
+            // 6.2.0 (3P Matrix): file type × OS and the click flag. Next version: the MIME type (extensionless
+            // files) and the file types the user silenced.
+            ext:              ext || downloadContext?.visibleExt || "",
+            os:               downloadContext?.os ?? null,
+            noClick:          downloadContext?.noClick ?? null,
+            redirectSites:    downloadContext?.redirectSites ?? 0,    // next version (3P Matrix redirect chain)
+            mime:             mime || "",
+            quietExts:        downloadContext?.quietExts ?? []
         });
 
         return {

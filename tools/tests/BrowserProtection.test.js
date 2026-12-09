@@ -6,6 +6,10 @@ import { BrowserProtection } from "../../protection/BrowserProtection.js";
 import { ProtectionResult } from "../../protection/ProtectionResult.js";
 import { APP } from "../../util/AppConstants.js";
 
+// Next version (3P Matrix 6.2.0, review L2): the online checks read answers with a size cap (util/ReadCapped.js),
+// as a stream — so the mocks are real Response objects, as Chrome hands them over.
+function jsonResponse(body) { return new Response(JSON.stringify(body), { status: 200 }); }
+
 // No live network in this test file — every test installs its own
 // fully-synthetic globalThis.fetch stub. Timers are mocked (node:test's
 // experimental MockTimers) so the item-16 retry-on-timeout tests don't
@@ -34,8 +38,11 @@ afterEach(() => {
 
 // Flush pending microtasks (promise .then callbacks queued by a tick()-fired
 // timer) without advancing virtual time any further.
+// Next version: reading a real Response body as a stream (util/ReadCapped.js) takes more promise steps than the old
+// json() mock, so the flush allows MICROTASK_FLUSH_STEPS of them.
+const MICROTASK_FLUSH_STEPS = 50;
 async function flushMicrotasks() {
-    for (let i = 0; i < 5; i++) await Promise.resolve();
+    for (let i = 0; i < MICROTASK_FLUSH_STEPS; i++) await Promise.resolve();
 }
 
 // Realistic enough engine counts to actually cross evaluate()'s
@@ -48,12 +55,9 @@ function vtJsonResponse(verdict /* "clean" | "malicious" */) {
             EngineC: { category: "malicious", result: "Trojan" }, EngineD: { category: "malicious", result: "Trojan" },
             EngineE: { category: "malicious", result: "Trojan" } } // 5+ malicious -> hard-rule PROBABLY_MALICIOUS
         : { EngineA: { category: "harmless" }, EngineB: { category: "harmless" }, EngineC: { category: "undetected" } };
-    return {
-        ok: true,
-        json: async () => ({
+    return jsonResponse({
             data: { attributes: { last_analysis_results: results, first_submission_date: oneYearAgoUnix } },
-        }),
-    };
+        });
 }
 
 describe("BrowserProtection.checkIfUrlIsMalicious — basic contract", () => {

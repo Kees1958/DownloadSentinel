@@ -5,6 +5,55 @@ The brief user-facing summary is CHANGELOG.md.
 
 ---
 
+## 3.9.0 — 3P Matrix 6.2.0 lib + the points rule (2026-12-09)
+
+Design: project doc `claude/warning-redesign-2026-12-09.md` §I (downloads). Shared library files copied unchanged
+from 3P Matrix `next-version` (the master): `protection/{BrowserProtection, CombinationScoring, DeliveryContext,
+DnsThreatProtection, RdapProtection, ScoringEngineV2, SketchyUrlCheck, StagingCheck, WarnPolicy}.js`,
+`util/{DangerousExts, DangerousMimes, DeliveryPatterns, DeviceVendorHosts (new), DownloadShape, ReadCapped (new),
+RiskyHostingSites, ScriptExts}.js`. Lists 2026.12.09 (e503483) synced.
+
+- **WarnPolicy — the points rule** replaces the score line per FP level: `CONFIG.SIGN_POINTS` (2 / 1 / 0 per source,
+  unlisted negative = 1), RDAP very new = 2 / recent or no date = 1, HTTP + downgrade = one fact (`SIGN_GROUPS`),
+  `WARN_FROM_POINTS` 2. `downloadDecision()` → `{ warn, outcome (WARN | NOTICE | QUIET), reason, points, … }`. The
+  file-type sign is the base value (`BASE_SOURCE`), never a point. `youngDomainOnly()`, `DOWNLOAD_WARN_FROM` and the
+  per-level `windowHint()` are gone; `windowHint()` is one fixed sentence.
+- **ScoringEngineV2** — `FILE_TYPE_OS_FACTOR` direct 1.25 (−25) · action 0.75 (−15) · none 0; `fileTypeSign()` marks
+  `noFileType` (Windows, no type at all) and `quiet` (silenced types); `extFromMime()` names the type of an
+  extensionless file; a download whose only negative row is the base value is Probably Safe (row kept at 0,
+  `baseDropped`, `rawScore`). Removed: `scaleHostScoreForUnknownVt` + `FP_UNKNOWN_MULTIPLIERS`, the platform deflator,
+  the ClassicLure sign (`CLASSIC_LURE_SCORE`, `RISKY_HOSTING_CORROBORATING_SOURCES`). New inputs `mime`, `quietExts`.
+- **DeliveryContext** — no per-FP-level strategy: explaining and the established-site credit always run.
+- **DangerousExts** — Unix shells and script languages cannot run on a standard Windows (`ifInstalled` note: Git Bash
+  or WSL / Python, Perl, Ruby or PHP); `SHELL` list and `installNote()`.
+- **DeviceVendorHosts (new)** — NAS / router makers' DDNS: no list hit (BrowserProtection), vendor ports usual.
+- **background.js** — settings snapshot without fpLevel / silentWhenInconclusive / platformDeflator, with
+  notRunnableNotice, noFileTypeWarning and quietExts; `warnDecision(record)` + `applyDecision()` store outcome,
+  reason and `silenceKind` on the record; NOTICE opens the warning page in a small window
+  (`APP.NOTICE_WINDOW_WIDTH/HEIGHT`); DISMISS_CHECK accepts `silence` (one of `APP.DOWNLOAD_SILENCE`, else refused) and
+  turns that setting off. The late VirusTotal path re-decides and pushes the decision to the open page.
+- **Settings** — schema 3: migration removes the stored `silentWhenInconclusive`; new keys notRunnableNotice,
+  shellScriptWarning (both true).
+- **No file type on Windows** (owner: L07 = B) — the notice (REASON.NOT_RUNNABLE), but 2 points still warn; no switch
+  of its own. **RDAP no date = 0 points** (`meta.noDate`). **TLD sign = `util/AbusedTlds.js`** (HaGeZi TLD with
+  exceptions, copy `util/AbusedTlds.default.js` of the shared data/spam-tlds.js); `util/SuspiciousTlds*` removed.
+  fp-sweep baseline updated (owner OK: Git / PowerShell from GitHub Safe → Inconclusive, quiet).
+- **Label follows the decision** — `WarnPolicy.CONFIG.LABEL`, `downloadDecision().label`; background.js stores
+  `record.decisionLabel` (warning page summary + colours, popup quiet list without the score); fp-sweep ranks by it.
+- **WarningPage** — notice look ("No issue on this computer", the file-type line, one OK button) and the "don't warn me
+  about this again" tick; no score shown; signs with their explanation lines. **OptionsPage** — "When a warning
+  appears" (window sentence + three switches) replaces "Silent when inconclusive"; the FP hint is VirusTotal only.
+- **AppConstants** — PLATFORM_DEFLATOR removed; DOWNLOAD_SILENCE and the notice window size added.
+- Removed: `util/ActiveThreatHostList.js`, `util/ActiveThreatHosts.js` and their test (covered by the platform rating
+  and the file type × OS base value).
+
+- **tools 3.9.0:** unit tests updated to the points rule (WarnPolicy rewritten; DeliveryContext, DownloadShapeHeuristics,
+  CombinationScoring, ScoringEngineV2, SmallSignalStacking, SketchyUrlCheck, ExtensionlessSizeTiers) — 582 pass.
+  fp-sweep: one decision per flow (W / N / ·), the knownGood gate is "no warning window", the staging checks run as in
+  BrowserProtection (lure words were missing from the sweep).
+
+---
+
 ## 3.8.0 — domain-shape and WordPress-folder signals from 3P Matrix 6.1.0 (2026-12-08)
 
 `protection/SketchyUrlCheck.js` and `protection/CombinationScoring.js` copied unchanged from 3P Matrix 6.1.0 (the

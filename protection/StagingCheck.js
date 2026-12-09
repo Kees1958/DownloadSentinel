@@ -154,6 +154,12 @@ export const StagingCheck = (function () {
                     `mod${S}menu`, `free${S}robux`, "spoofer"],
         },
         {
+            // 6.2.0 (owner 2026-12-09): money, card, nft from the owner's URLhaus examples (raw GitHub
+            // …/my-money-client/…/init, …/nft-card-new/…/init) + wallet, airdrop, crypto, token, drainer; weight as FINANCE.
+            id: "CRYPTO_MONEY", weight: 25,
+            words: ["money", "card", "nft", "wallet", "airdrop", "crypto", "token", "drainer"],
+        },
+        {
             id: "FAKE_UPDATE", weight: 45,
             words: [`(?:chrome|browser|firefox|edge|flash|java)${S}(?:update|updater|upgrade)`,
                     "flashplayer", `update${S}(?:required|now|critical)`],
@@ -176,7 +182,7 @@ export const StagingCheck = (function () {
     // Staging file formats (2b) — first-stage formats used to bypass
     // Windows' Mark-of-the-Web warning or launch the next stage. Formats
     // already scored as scripts (lnk, hta, wsf, chm, msc) are excluded here
-    // to avoid double counting with SCORING_CONFIG.SCRIPT_FORMAT_SCORE.
+    // to avoid double counting with the script sign (6.2.0: the file-type × OS sign).
     //
     // RESOLVED (v2.8.0, alongside this module's own release — see CHANGELOG):
     // every extension in the FORMATS table below is now also in
@@ -364,20 +370,21 @@ export const StagingCheck = (function () {
     // Lure word scan (2a, step 6) — filename + path fields only.
     // ─────────────────────────────────────────────────────────────────────────
     function scanLureWords(sources, registeredDomain) {
-        const hitGroups = new Set();
+        const hitGroups = new Map();   // 6.2.0: group id → its best field-weighted weight
         const signals    = [];
 
-        for (const { value } of sources) {
+        for (const { fieldType, value } of sources) {
             if (!value) continue;
             const { text } = normaliseField(value);
+            const factor = FIELD_FACTOR[fieldType] ?? 1;
 
             for (const group of LURE_GROUPS) {
-                if (hitGroups.has(group.id)) continue; // already counted (distinct groups only)
                 if (group.id === "FAKE_UPDATE" && registeredDomain && FAKE_UPDATE_VENDOR_DOMAINS.has(registeredDomain)) continue;
-                if (group.re.test(text)) {
-                    hitGroups.add(group.id);
-                    signals.push(`Lure word group: ${group.id} (+${group.weight})`);
-                }
+                if (!group.re.test(text)) continue;
+                const weight = group.weight * factor;
+                if ((hitGroups.get(group.id) ?? -Infinity) >= weight) continue;   // distinct groups; best field counts
+                if (!hitGroups.has(group.id)) signals.push(`Lure word group: ${group.id} (+${group.weight})`);
+                hitGroups.set(group.id, weight);
             }
         }
 
@@ -396,9 +403,10 @@ export const StagingCheck = (function () {
      * @param {string|null} params.registeredDomain - final URL's registered domain (FAKE_UPDATE exception)
      * @param {string} params.fileCategory    - "executable" | "script" | "staging" | "archive" | "other"
      *        — controls lure-word weighting (full for executable/script/staging, ×0.6 for archive, 0 otherwise)
+     * @param {boolean} [params.alwaysCount] - 6.2.0: the site check — lure words count whatever the file type
      * @returns {{ score: number, signals: string[] }}
      */
-    function checkKeywords({ finalUrl, originalUrl = null, filename = "", registeredDomain = null, fileCategory = "other" }) {
+    function checkKeywords({ finalUrl, originalUrl = null, filename = "", registeredDomain = null, fileCategory = "other", alwaysCount = false }) {
         const finalFields    = extractFields(finalUrl);
         const originalFields = (originalUrl && originalUrl !== finalUrl) ? extractFields(originalUrl) : null;
 
@@ -408,7 +416,7 @@ export const StagingCheck = (function () {
 
         if (filename) {
             commandSources.push({ fieldType: "filename", value: filename });
-            lureSources.push({ value: filename });
+            lureSources.push({ fieldType: "filename", value: filename });
             rawSources.push({ value: filename });
         }
         for (const fields of [finalFields, originalFields]) {
@@ -416,20 +424,23 @@ export const StagingCheck = (function () {
             commandSources.push({ fieldType: "path",     value: fields.path });
             commandSources.push({ fieldType: "query",    value: fields.query });
             commandSources.push({ fieldType: "fragment", value: fields.fragment });
-            lureSources.push({ value: fields.path });
+            lureSources.push({ fieldType: "path", value: fields.path });
             rawSources.push({ value: fields.path }, { value: fields.query }, { value: fields.fragment });
         }
 
         const { hitWeights, signals: commandSignals } = scanCommandPatterns(commandSources);
         const { bonus: payloadBonus, signals: payloadSignals } = scanHiddenPayloads(rawSources);
 
+        // 6.2.0 (owner 2026-12-09, D1): in the DOWNLOAD check lure words count only for files that can do harm
+        // (programs, scripts, staging files, archives, extensionless programs — never README/images/text); the SITE
+        // check passes alwaysCount: on a listed platform lure words count whatever the file type.
         let lureMultiplier = 0;
-        if (fileCategory === "executable" || fileCategory === "script" || fileCategory === "staging") lureMultiplier = 1.0;
+        if (alwaysCount || fileCategory === "executable" || fileCategory === "script" || fileCategory === "staging") lureMultiplier = 1.0;
         else if (fileCategory === "archive") lureMultiplier = 0.6;
 
         const { hitGroups, signals: lureSignalsRaw } = lureMultiplier > 0
             ? scanLureWords(lureSources, registeredDomain)
-            : { hitGroups: new Set(), signals: [] };
+            : { hitGroups: new Map(), signals: [] };
 
         // ── Combine (step 7) ───────────────────────────────────────────────
         const commandWeights = [...hitWeights.values()];
@@ -437,7 +448,7 @@ export const StagingCheck = (function () {
         const otherGroups    = Math.max(0, hitWeights.size - 1);
         const command        = Math.min(100, maxCommand + (10 * otherGroups) + payloadBonus);
 
-        const lureGroupWeights = [...hitGroups].map(id => LURE_GROUPS.find(g => g.id === id).weight * lureMultiplier);
+        const lureGroupWeights = [...hitGroups.values()].map(w => w * lureMultiplier);
         const lure = Math.min(CONFIG.LURE_MAX, lureGroupWeights.reduce((sum, w) => sum + w, 0));
 
         const score = Math.min(100, Math.round(command + lure));

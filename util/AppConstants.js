@@ -158,10 +158,12 @@ export const APP = Object.freeze({
     // falls through as ALLOWED (neutral score, never a false "malicious") —
     // update the list here.
     DNS_BLOCK_STYLE,
+    // 3P Matrix 6.2.0 (owner 2026-12-09): `name` = the service's short name for warning lines
+    // ("Control D threat-intelligence classifies this site as malicious."); `label` = the profile shown in Options.
     DNS_PROVIDERS: Object.freeze({
-        quad9:      Object.freeze({ id: "quad9",      label: "Quad9",                          host: "dns.quad9.net",               url: "https://dns.quad9.net/dns-query",               blockStyle: DNS_BLOCK_STYLE.NXDOMAIN_NO_AUTHORITY }),
-        cloudflare: Object.freeze({ id: "cloudflare", label: "Cloudflare Security (malware)",   host: "security.cloudflare-dns.com", url: "https://security.cloudflare-dns.com/dns-query", blockStyle: DNS_BLOCK_STYLE.ZERO_IP }),
-        controld:   Object.freeze({ id: "controld",   label: "Control D (malware)",             host: "freedns.controld.com",        url: "https://freedns.controld.com/p1",               blockStyle: DNS_BLOCK_STYLE.ZERO_IP }),
+        quad9:      Object.freeze({ id: "quad9",      name: "Quad9", label: "Quad9",                          host: "dns.quad9.net",               url: "https://dns.quad9.net/dns-query",               blockStyle: DNS_BLOCK_STYLE.NXDOMAIN_NO_AUTHORITY }),
+        cloudflare: Object.freeze({ id: "cloudflare", name: "Cloudflare", label: "Cloudflare Security (malware)",   host: "security.cloudflare-dns.com", url: "https://security.cloudflare-dns.com/dns-query", blockStyle: DNS_BLOCK_STYLE.ZERO_IP }),
+        controld:   Object.freeze({ id: "controld",   name: "Control D", label: "Control D (malware)",             host: "freedns.controld.com",        url: "https://freedns.controld.com/p1",               blockStyle: DNS_BLOCK_STYLE.ZERO_IP }),
         // v3.3.1 — DNS4EU "Protective" profile (EU-backed, run by Whalebone):
         // blocks malware, phishing and botnet C&C. Note: DNS4EU also applies
         // court-ordered blocks on every profile, so a domain blocked by a
@@ -170,7 +172,7 @@ export const APP = Object.freeze({
         //   malware.wicar.org.          A   51.15.69.11   ← block page → BLOCKED
         //   thisdoesnotexist-12345.com  NXDOMAIN, "com." registry SOA → UNKNOWN
         //   example / clean domains     real A records → ALLOWED
-        dns4eu:     Object.freeze({ id: "dns4eu",     label: "DNS4EU Protective (malware)",     host: "protective.joindns4.eu",      url: "https://protective.joindns4.eu/dns-query",      blockStyle: DNS_BLOCK_STYLE.BLOCKPAGE_IP,
+        dns4eu:     Object.freeze({ id: "dns4eu",     name: "DNS4EU", label: "DNS4EU Protective (malware)",     host: "protective.joindns4.eu",      url: "https://protective.joindns4.eu/dns-query",      blockStyle: DNS_BLOCK_STYLE.BLOCKPAGE_IP,
                                     blockPageIps: Object.freeze(["51.15.69.11"]),
                                     optionalPermission: true }),
         // v3.3.1 — CleanBrowsing "Security Filter" (free; malware/phishing
@@ -180,7 +182,7 @@ export const APP = Object.freeze({
         // whereas a genuinely non-existent name returns the TLD registry's
         // own SOA (e.g. "com. SOA a.gtld-servers.net. …") — so the MNAME
         // suffix separates "blocked" from "doesn't exist" exactly.
-        cleanbrowsing: Object.freeze({ id: "cleanbrowsing", label: "CleanBrowsing Security (malware)", host: "doh.cleanbrowsing.org", url: "https://doh.cleanbrowsing.org/doh/security-filter/", blockStyle: DNS_BLOCK_STYLE.RPZ_SOA,
+        cleanbrowsing: Object.freeze({ id: "cleanbrowsing", name: "CleanBrowsing", label: "CleanBrowsing Security (malware)", host: "doh.cleanbrowsing.org", url: "https://doh.cleanbrowsing.org/doh/security-filter/", blockStyle: DNS_BLOCK_STYLE.RPZ_SOA,
                                     rpzSoaMnameSuffix: "rpz.noc.org",
                                     optionalPermission: true }),
     }),
@@ -243,20 +245,26 @@ export const APP = Object.freeze({
     // Default auto-allow threshold when not set.
     AUTO_ALLOW_THRESHOLD_DEFAULT: 80,
 
+    // (Next version, owner 2026-12-09: no platform deflator — the points rule decides the window, project doc
+    //  claude/warning-redesign-2026-12-09.md §I.)
+
+    // ── "Don't warn me about this again" (next version, owner 2026-12-09) ─────────────────────────────────────
+    // kind (sent by the warning page with DISMISS_CHECK) → the setting it turns off (util/Settings.js, on by default).
+    DOWNLOAD_SILENCE: Object.freeze({
+        NOT_RUNNABLE:  "notRunnableNotice",    // notice "No issue on this computer" (the file cannot run here)
+        SHELL_SCRIPTS: "shellScriptWarning",   // macOS / Linux: .sh and other shell scripts get the base value
+    }),
+    // The notice window ("No issue on this computer") is small; the warning window stays maximized.
+    NOTICE_WINDOW_WIDTH:  560,
+    NOTICE_WINDOW_HEIGHT: 460,
+
     // (v3.4.0: the unused OBFUSCATION_UNKNOWN_SCORE −40 / _CATEGORY_CHANGE_SCORE
     // −20 copies that stood here were removed — they disagreed with the values
     // actually used. The obfuscation scores live only in SCORING_CONFIG,
     // protection/ScoringEngineV2.js.)
 
-    // ── Extensionless generic binary (v3.4.0, heuristic R1) — switch ─────────
-    // true  = such a download ALWAYS opens the warning page, even when
-    //         "Silent when probably safe" (autoAllow) would have let a good
-    //         combined score through. A fresh malicious upload is usually
-    //         still unknown to VirusTotal, so a "probably safe" verdict says
-    //         little here. Never blocks: the user decides on the warning page.
-    // false = treat it like any other signal (score only, autoAllow applies).
-    // Its score is SCORING_CONFIG.EXTENSIONLESS_BINARY_SCORE (ScoringEngineV2.js).
-    EXTENSIONLESS_BINARY_ALWAYS_WARN: true,
+    // (6.2.0, 3P Matrix: the extensionless-binary always-warn switch is gone — an extensionless program is an
+    //  OS-aware file-type sign now, owner 2026-12-09.)
 
     // ── Quiet downloads — toolbar badge + popup list (v3.5.2) ────────────────
     // A download that is checked but gets no warning window (protection/

@@ -6,7 +6,7 @@ import { APP } from "./util/AppConstants.js";       // all magic numbers and tim
 import { MSG } from "./util/MessageTypes.js";        // all message-type string constants
 import { Settings } from "./util/Settings.js";        // user preferences (read/write)
 import { UrlUtils } from "./util/UrlUtils.js";        // cleanUrl, getHostname, getTld, toVtUrlId
-import { ScoringEngineV2 } from "./protection/ScoringEngineV2.js"; // evaluate, evaluateFromAnalysisResults, evaluateHostReputation, scaleHostScoreForUnknownVt
+import { ScoringEngineV2 } from "./protection/ScoringEngineV2.js"; // evaluate, evaluateFromAnalysisResults, evaluateHostReputation
 import { BrowserProtection } from "./protection/BrowserProtection.js"; // checkIfUrlIsMalicious, checkHostReputation
 import { FilenameAnalysis } from "./util/FilenameAnalysis.js"; // pure filename/extension helpers, incl. classifyDownload — see that file's header
 import { DownloadTrust } from "./util/DownloadTrust.js"; // isTrustedDomain, isPageMadeDownload — see that file's header (v3.3.0, item 26)
@@ -15,7 +15,8 @@ import { DnsDefaults } from "./util/DnsDefaults.js"; // region-aware DNS threat-
 import { DownloadShape } from "./util/DownloadShape.js"; // heuristics R1/R4 decisions (v3.4.0) — shared with 3P Matrix
 import { WarnPolicy } from "./protection/WarnPolicy.js"; // v3.5.2 — window or quiet (thresholds + exceptions), shared with 3P Matrix
 import { QuietLog } from "./util/QuietLog.js"; // v3.5.2 — quiet downloads: toolbar badge + popup list
-import { ActiveThreatHosts } from "./util/ActiveThreatHosts.js"; // v3.5.4 — active-threat delivery floor (ported from 3P Matrix 4.5.1)
+import { DangerousExts } from "./util/DangerousExts.js"; // next version — the shell-script list (".sh" silence choice)
+import { userOs } from "./util/UserOs.js"; // next version — the user's OS for the file type × OS sign (3P Matrix 6.2.0)
 import { MessageGate } from "./util/MessageGate.js"; // v3.6.0 — router sender gate (3P Matrix 5.0.6 C46 / 5.0.7 C52)
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -189,13 +190,19 @@ function validDnsProviderId(id, fallback) {
 
 function buildSettingsSnapshot(settings) {
     return {
-        fpLevel:            settings.fpReductionLevel ?? "MEDIUM",
-        silentWhenInconclusive: !!settings.silentWhenInconclusive,   // off by default (user decision)
+        // Next version (owner 2026-12-09): the FP level only selects VirusTotal engines (read when VirusTotal is asked);
+        // the "don't warn me about this again" choices (APP.DOWNLOAD_SILENCE) decide the notice and the .sh base value.
+        notRunnableNotice:  settings.notRunnableNotice !== false,
+        quietExts:          settings.shellScriptWarning === false ? DangerousExts.SHELL.list.slice() : [],
         autoAllow:          !!settings.autoAllow,
         autoAllowThreshold: settings.autoAllowThreshold ?? APP.AUTO_ALLOW_THRESHOLD_DEFAULT,
         vtApiKeySet:        !!(settings.isVtApiKeySet && settings.vtApiKey),
         dnsFirst:           validDnsProviderId(settings.dnsFirst,  DnsDefaults.get().first),
         dnsSecond:          validDnsProviderId(settings.dnsSecond, DnsDefaults.get().second),
+        // Next version (3P Matrix 6.2.0): read by DownloadShape.contextOf() for the shared engine. os is set before
+        // the first host check (userOs()); DS has no click detection, so noClick stays unknown (null = no sign).
+        os:                 null,
+        noClick:            null,
     };
 }
 
@@ -221,41 +228,28 @@ function getAllDoNotCheckDomains(settings) {
     return [...BUILTIN_DO_NOT_CHECK_DOMAINS, ...aiDomains, ...custom];
 }
 
-// v3.5.4 — the ONE entry point to host reputation (all three call sites:
-// onCreated, late entry, re-check at completion). Runs DownloadSentinel's own
-// check unchanged, then applies the active-threat delivery floor
-// (util/ActiveThreatHosts.js) to its result — after the engine, never inside
-// CombinationScoring (see that module's header). Same signature as
-// BrowserProtection.checkHostReputation(). Both the final URL and the original
-// link are offered to the floor: a github.com/…/releases/download/…/tool.exe
-// link redirects to a release-assets CDN path WITHOUT an extension, so the
-// final URL alone would miss it (same redirect gap as the v2.0.1 fix).
-function checkHostReputationFloored(url, fileType, ext, mime, totalBytes, originalUrl, ...rest) {
-    return BrowserProtection.checkHostReputation(url, fileType, ext, mime, totalBytes, originalUrl, ...rest)
-        .then(hostResult => ActiveThreatHosts.applyFloor(hostResult, [url, originalUrl]));
+// v3.5.4 — the ONE entry point to host reputation (all three call sites: onCreated, late entry, re-check at
+// completion). Next version (3P Matrix 6.2.0, owner 2026-12-09): the active-threat floor is gone — covered by the
+// platform rating and the file type × OS sign inside the shared engine — so this is the engine's own check.
+function checkHostReputation(...args) {
+    return BrowserProtection.checkHostReputation(...args);
 }
 
 // v3.3.0 (item 16) — extracted from onChanged's own inline math (previously
 // the only call site) so handleLateVtResult() can recompute the identical
 // combined score from a record a late VT retry just updated, in one place.
 //
-// When VT has no data, negative heuristic signals are scaled by the FP
-// reduction level (High = conservative/less alarming, None = aggressive/more
-// alarming) — see SCORING_CONFIG.FP_UNKNOWN_MULTIPLIERS in ScoringEngineV2.js
-// for the rationale. The combined score is VT + the (possibly scaled) host
-// score, clamped to [-100, 100].
+// The combined score is VT + the host score, clamped to [-100, 100] — the LABEL only (next version, owner
+// 2026-12-09: no FP-level scaling any more; the points rule in protection/WarnPolicy.js decides the window).
 // v3.5.6 — the host verdict that applies is chosen here too (ScoringEngineV2.hostVerdict):
 // VirusTotal unknown → heuristics only, small signals stack on a dubious source.
 function computeCombinedScore(record) {
     const vtUnknown = record.vtDone && record.vtScore === null;
     const hostVerdict = ScoringEngineV2.hostVerdict(record.hostResult, vtUnknown);
     const hostScore = hostVerdict?.score ?? 0;
-    // v3.5.0 — the scaling itself is shared with tools/fp-sweep.mjs.
-    const { scaled: scaledHostScore, multiplier: fpMultiplier } =
-        ScoringEngineV2.scaleHostScoreForUnknownVt(hostScore, record.fpLevel, vtUnknown);
     const vtScore  = record.vtScore ?? 0;
-    const combined = Math.max(-100, Math.min(100, vtScore + scaledHostScore));
-    return { combined, scaledHostScore, fpMultiplier, vtUnknown, hostVerdict };
+    const combined = Math.max(-100, Math.min(100, vtScore + hostScore));
+    return { combined, vtUnknown, hostVerdict };
 }
 
 // v3.3.0 (item 26) — isTrustedDomain/isPageMadeDownload are now pure
@@ -294,10 +288,13 @@ function applyIconFromSettings() {
 }
 
 function openWarningPage(downloadId) {
+    // Next version: the notice outcome opens the same page in a small window (the page shows its notice look).
+    const notice = pendingChecks.get(downloadId)?.decisionOutcome === WarnPolicy.OUTCOME.NOTICE;
+    const shape = notice ? { width: APP.NOTICE_WINDOW_WIDTH, height: APP.NOTICE_WINDOW_HEIGHT } : { state: "maximized" };
     chrome.windows.create({
         url:   chrome.runtime.getURL(`pages/warning/WarningPage.html?downloadId=${downloadId}`),
         type:  "popup",
-        state: "maximized"
+        ...shape
     }).then(win => {
         // v3.3.0 (item 6) — track this window so its own ✕ releases resources
         // immediately via chrome.windows.onRemoved, not just the sweep.
@@ -319,15 +316,31 @@ chrome.windows.onRemoved.addListener(windowId => {
     releaseDownload(downloadId, "warning window closed");
 });
 
-// v3.5.2 — WarnPolicy's download decision for a record and a combined score
-// (one place for onChanged and the late-VirusTotal path).
-function warnDecision(record, combined) {
+// v3.5.2 — WarnPolicy's download decision for a record (one place for onChanged and the late-VirusTotal path).
+// Next version (owner 2026-12-09, project doc claude/warning-redesign-2026-12-09.md §I): the points rule — the file
+// type is the base value, other signs give 2/1/0 points, 2 points open the window, a hard fact always does; a file
+// that cannot run on this computer (also a file without any type on Windows) → the notice.
+function warnDecision(record) {
+    const entries = (record.hostVerdict ?? record.hostResult)?.breakdown;   // v3.5.6 — the verdict that applies
     return WarnPolicy.downloadDecision({
-        combinedScore: combined,
-        fpLevel:       record.fpLevel,
-        entries:       (record.hostVerdict ?? record.hostResult)?.breakdown,   // v3.5.6 — the verdict that applies
-        vtMalicious:   record.vtRawStats?.malicious,
+        entries,
+        vtMalicious:       record.vtRawStats?.malicious,
+        notRunnableNotice: record.notRunnableNotice !== false,
     });
+}
+
+// Next version — which "don't warn me about this again" choice the page offers for this decision (null = none),
+// stored with the decision on the record (the warning page reads both).
+function applyDecision(record, decision) {
+    let kind = null;
+    if (decision.reason === WarnPolicy.REASON.NOT_RUNNABLE) kind = APP.DOWNLOAD_SILENCE.NOT_RUNNABLE;
+    else if (DangerousExts.SHELL.set.has(String(record.confirmedExt || record.ext || "").toLowerCase())) {
+        kind = APP.DOWNLOAD_SILENCE.SHELL_SCRIPTS;
+    }
+    record.decisionOutcome = decision.outcome;
+    record.decisionReason  = decision.reason;
+    record.decisionLabel   = decision.label;     // the verdict users see follows the decision, never the score
+    record.silenceKind     = kind;
 }
 
 // v3.5.2 — display data for the popup's quiet list (no record kept).
@@ -335,7 +348,7 @@ function quietEntryOf(record, combined) {
     return {
         filename: (record.confirmedFilename || record.filename || "").split(/[\\/]/).pop(),
         host:     UrlUtils.getHostname(record.url) || "",
-        verdict:  ScoringEngineV2.classifyByScore(combined),
+        verdict:  record.decisionLabel || ScoringEngineV2.classifyByScore(combined),   // next version: the decision's label
         score:    combined,
         at:       Date.now(),
     };
@@ -364,6 +377,8 @@ function handleLateVtResult(downloadId, result) {
     const { combined, hostVerdict } = computeCombinedScore(record);
     record.combinedScore = combined;
     record.hostVerdict   = hostVerdict;   // v3.5.6 — VirusTotal's answer can switch the host verdict
+    const decision = warnDecision(record);   // next version: VirusTotal can turn a notice / quiet into a warning
+    if (previousCombined !== undefined) applyDecision(record, decision);
 
     if (!record.windowClosed) {
         // Warning page is (most likely) still open — push a live update
@@ -381,6 +396,10 @@ function handleLateVtResult(downloadId, result) {
             vtFilteredStats: record.vtFilteredStats,
             vtFpLevel:       record.vtFpLevel,
             hostVerdict:     record.hostVerdict,   // v3.5.6
+            decisionOutcome: record.decisionOutcome,   // next version: the page may switch from notice to warning
+            decisionReason:  record.decisionReason,
+            decisionLabel:   record.decisionLabel,
+            silenceKind:     record.silenceKind,
         }).catch(() => {}); // ignore — page closed in the gap between check and here
         return;
     }
@@ -394,7 +413,7 @@ function handleLateVtResult(downloadId, result) {
     // verdict now warrants a window (warnDecision); a dismissed window reopens
     // when the verdict got worse, as before.
     const isEscalation = previousCombined !== undefined &&
-        (record.quiet ? warnDecision(record, combined).warn : combined < previousCombined);
+        (record.quiet ? decision.warn : combined < previousCombined);
     if (isEscalation) {
         record.quiet = false;
         record.windowClosed = false; // a fresh window is about to open for it
@@ -528,7 +547,8 @@ chrome.downloads.onCreated.addListener(async downloadItem => {
     pendingChecks.set(downloadItem.id, record);
 
     // ── A. Host reputation (fast, no API key needed) ──────────────────────
-    checkHostReputationFloored(
+    // Next version: the OS first — the file type × OS sign is inside the shared engine.
+    userOs().then(os => { record.os = os; }).then(() => checkHostReputation(
         url, fileType, ext, record.mime, record.totalBytes, record.originalUrl, isScript,
         null,                                   // obfuscation — not yet known at creation time
         getDoubleExtension(downloadItem.filename || ""), // double-extension check
@@ -537,8 +557,8 @@ chrome.downloads.onCreated.addListener(async downloadItem => {
         record.sizeKnown,                       // v2.8.0 — StagingCheck.checkFormat() sizeKnown
         record.referrer,                        // v2.11.0 — FilenameUrlHeuristics.checkReferrerMismatch()
         { first: record.dnsFirst, second: record.dnsSecond }, // v3.0.6 — user's chosen DNS threat-intel checks
-        DownloadShape.contextOf(record)                 // v3.4.0 — R1/R4
-    ).then(hostResult => {
+        DownloadShape.contextOf(record)                 // v3.4.0 — R1/R4; next version + os, platform deflator
+    )).then(hostResult => {
         const r = pendingChecks.get(downloadItem.id);
         if (!r) return;
         r.hostDone   = true;
@@ -656,8 +676,9 @@ chrome.downloads.onChanged.addListener(async delta => {
                                                  // the original URL hinted at a harmless ext (DS-H007)
         };
 
-        // Run host reputation now, including the obfuscation signal
-        record.hostResult = await checkHostReputationFloored(
+        // Run host reputation now, including the obfuscation signal (next version: the OS first)
+        record.os = await userOs();
+        record.hostResult = await checkHostReputation(
             url, fileType, ext, record.mime, record.totalBytes, originalUrl, isScript, lateObfuscation,
             getDoubleExtension(confirmedFilename),            // double extension
             isLinuxLauncher,
@@ -740,7 +761,7 @@ chrome.downloads.onChanged.addListener(async delta => {
         // Re-run host reputation synchronously with the obfuscation and/or
         // confirmed-size signal added. The prior result is discarded.
         const isLinuxLauncher = confirmedExt === "desktop"; // DS-H001
-        record.hostResult = await checkHostReputationFloored(
+        record.hostResult = await checkHostReputation(
             record.url,
             record.fileType,
             confirmedExt,
@@ -765,14 +786,16 @@ chrome.downloads.onChanged.addListener(async delta => {
     // v3.3.0 (item 16) — factored out into computeCombinedScore() below so
     // handleLateVtResult() can recompute the exact same combined score from
     // a record a late VT retry just updated, without duplicating this math.
-    const { combined, scaledHostScore, fpMultiplier, vtUnknown, hostVerdict } = computeCombinedScore(record);
+    const { combined, vtUnknown, hostVerdict } = computeCombinedScore(record);
     record.hostVerdict = hostVerdict;   // v3.5.6 — before warnDecision() and the warning page read it
 
     // ── Auto-proceed check — silent, no notification ────────────────────────
-    // v3.4.0 — an extensionless generic binary (R1) always warns while
-    // APP.EXTENSIONLESS_BINARY_ALWAYS_WARN is on (see that switch's comment).
-    const mustWarn = DownloadShape.mustAlwaysWarn(record);
-    if (!mustWarn && record.autoAllow && combined >= record.autoAllowThreshold) {
+    // Next version (3P Matrix 6.2.0): no "always warn" for an extensionless binary any more (an OS-aware sign); a
+    // level-1 hard fact (known bad, imitation, disguised file) always gets the window, whatever the score.
+    record.confirmedExt = confirmedExt;                  // the decision reads the confirmed extension
+    const decision = warnDecision(record);
+    applyDecision(record, decision);
+    if (!decision.hardFact && record.autoAllow && combined >= record.autoAllowThreshold) {
         pendingChecks.delete(delta.id);
         return;
     }
@@ -781,24 +804,18 @@ chrome.downloads.onChanged.addListener(async delta => {
     // v3.5.2: a late VirusTotal verdict compares against combinedScore too).
     record.confirmedExt      = confirmedExt;
     record.confirmedFilename = confirmedFilename;
-    record.scaledHostScore   = scaledHostScore;
     record.combinedScore     = combined;
-    record.fpMultiplier      = fpMultiplier;
     record.vtUnknown         = vtUnknown;
     record.state             = "complete";
 
-    // ── Window or quiet (v3.5.2, protection/WarnPolicy.js) ─────────────────
-    // Staged by the FP reduction level, with exceptions that always open the
-    // window. Quiet → listed in the popup + toolbar badge (util/QuietLog.js);
-    // releaseDownload() keeps the record while a silent VirusTotal retry still
-    // runs, so a late verdict that now warrants a window still opens one.
-    // v3.5.3 (user request, "Silent when inconclusive"): this whole staged-quiet behaviour is now
-    // its own toggle, separate from "Silent when probably safe" above — off means every download
-    // that reaches this point (not auto-allowed, no exception) always gets the window.
-    if (!mustWarn && record.silentWhenInconclusive && !warnDecision(record, combined).warn) {
+    // ── Window, notice or quiet (protection/WarnPolicy.js, next version: the points rule) ──────────
+    // WARN → the warning window; NOTICE → the small "No issue on this computer" notice (same page, notice look);
+    // QUIET → listed in the popup + toolbar badge (util/QuietLog.js); releaseDownload() keeps the record while a
+    // silent VirusTotal retry still runs, so a late verdict that now warrants a window still opens one.
+    if (decision.outcome === WarnPolicy.OUTCOME.QUIET) {
         record.quiet = true;
         QuietLog.add(quietEntryOf(record, combined));
-        releaseDownload(delta.id, "quiet: below the warning threshold, no exception");
+        releaseDownload(delta.id, `quiet: ${decision.reason}`);
         return;
     }
 
@@ -985,8 +1002,15 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
             // User clicked OK or Check at VT — clean up all resources for this download
             const downloadId = downloadIdFromWarningPageSender(sender);
             if (downloadId === null) { sendResponse({ success: false, error: "not the warning page" }); return true; }
+            // Next version: "don't warn me about this again" — only an APP.DOWNLOAD_SILENCE setting is accepted.
+            const silence = msg.silence;
+            if (silence !== undefined && !Object.values(APP.DOWNLOAD_SILENCE).includes(silence)) {
+                sendResponse({ success: false, error: "unknown silence choice" });
+                return true;
+            }
             releaseDownload(downloadId, "user dismissed");
-            sendResponse({ success: true });
+            if (silence === undefined) { sendResponse({ success: true }); return true; }
+            Settings.set({ [silence]: false }, () => sendResponse({ success: true }));
             return true;
         }
 

@@ -10,21 +10,20 @@
  *
  * Public interface:
  *   DownloadShape.OUTCOME           {Object} frozen enum — see reevaluate()
- *   DownloadShape.contextOf(source) -> { visibleExt, isUnknownBinary, fpLevel }
+ *   DownloadShape.contextOf(source) -> { visibleExt, isUnknownBinary, os, noClick, redirectSites, quietExts }
  *       the trailing `downloadContext` argument of
  *       BrowserProtection.checkHostReputation(); `source` is a
  *       classifyDownload() result or a pending-check record (v3.5.0: renamed
- *       from shapeOf and extended with fpLevel — the record's FP reduction
- *       level, which selects protection/DeliveryContext.js's strategy)
+ *       from shapeOf; next version: no fpLevel / platformDeflator — owner 2026-12-09, the FP level selects only
+ *       the VirusTotal engines and downloads have no deflator; + quietExts, the file types the user silenced)
  *   DownloadShape.reevaluate(record, confirmedFilename)
  *       -> { outcome, classified }
  *       R1 re-check once Chrome knows the real filename (onChanged)
- *   DownloadShape.mustAlwaysWarn(record) -> boolean
- *       true = skip "Silent when probably safe" (autoAllow) for this record
+ *   (6.2.0, 3P Matrix: mustAlwaysWarn() is gone — an extensionless program is an OS-aware sign now, owner
+ *    2026-12-09; no longer an "always warn" reason.)
  *
- * Dependencies: AppConstants.js (switch), FilenameAnalysis.js (classifier).
+ * Dependencies: FilenameAnalysis.js (classifier).
  */
-import { APP } from "./AppConstants.js";
 import { FilenameAnalysis } from "./FilenameAnalysis.js";
 
 export const DownloadShape = (function () {
@@ -48,7 +47,11 @@ export const DownloadShape = (function () {
         return {
             visibleExt:      source?.visibleExt ?? null,
             isUnknownBinary: !!source?.isUnknownBinary,
-            fpLevel:         source?.fpLevel ?? null,
+            // 6.2.0 (3P Matrix): the user's OS and the click flag.
+            os:               source?.os ?? null,
+            noClick:          source?.noClick ?? null,
+            redirectSites:    source?.redirectSites ?? 0,       // next version: sites in the redirect chain
+            quietExts:        Array.isArray(source?.quietExts) ? source.quietExts : [],   // next version
         };
     }
 
@@ -65,9 +68,6 @@ export const DownloadShape = (function () {
         return { outcome: OUTCOME.BECAME_KNOWN, classified };
     }
 
-    function mustAlwaysWarn(record) {
-        return !!(APP.EXTENSIONLESS_BINARY_ALWAYS_WARN && record?.isUnknownBinary);
-    }
 
-    return { OUTCOME, contextOf, reevaluate, mustAlwaysWarn };
+    return { OUTCOME, contextOf, reevaluate };
 })();

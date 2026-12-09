@@ -7,6 +7,11 @@ import { FilenameUrlHeuristics } from "./FilenameUrlHeuristics.js"; // RLO/padde
 import { LookalikeDomainCheck } from "./LookalikeDomainCheck.js";
 import { DeliveryContext } from "./DeliveryContext.js"; // v3.5.0 — explain / cluster / credit step
 import { DeliveryPatterns } from "../util/DeliveryPatterns.js"; // v3.5.0 — Check 27 message origin
+import { DangerousExts } from "../util/DangerousExts.js"; // 6.2.0 — file type × OS (the one extension list)
+import { DangerousMimes } from "../util/DangerousMimes.js"; // next version — the type an extensionless file's MIME names
+import { DeviceVendorHosts } from "../util/DeviceVendorHosts.js"; // next version — a NAS maker's standard ports
+import { RiskyHostingSites } from "../util/RiskyHostingSites.js"; // 6.2.0 — platform kinds
+import { SketchyUrlCheck } from "./SketchyUrlCheck.js"; // 6.2.0 — "www-" domain (level-1 hard fact)
 import { TopSitesFilter } from "../util/TopSitesFilter.js"; // v3.5.0 — established-site credit // 3P Matrix alignment §1, v3.2.0 — see check 23 below
 
 /**
@@ -183,15 +188,15 @@ export const SCORING_CONFIG = {
     CONFIDENCE_HIGH_DAYS:  180,    // > 180 days → High confidence
     CONFIDENCE_MED_DAYS:    30,    // > 30 days  → Medium confidence
 
-    // ── Host reputation: script format ────────────────────────────────────────
-    SCRIPT_FORMAT_SCORE:   -25,    // penalty for script downloads (.ps1, .vbs, etc.)
+    // (6.2.0: SCRIPT_FORMAT_SCORE retired — scripts are judged by the file-type × OS sign, FILE_TYPE_BASE below.)
 
     // ── Host reputation: HTTP / IP penalties ──────────────────────────────────
     // v3.4.0 weight review: −40 → −25. Alone it put 53 of 54 known-good
     // corpus downloads into "Probably Suspicious" when fetched from a plain-HTTP
     // mirror. Still ≤ CombinationScoring STACK_MIN_SIGNAL, so it stacks — a bare
     // IP over HTTP still scores Suspicious (plus combination rule C6).
-    HTTP_PENALTY:          -25,
+    HTTP_PENALTY:          -15,    // 6.2.0 (owner 2026-12-09): −15 like the site check, and no longer only when a
+                                   // DNS check confirms the domain resolves — plain HTTP counts as risky everywhere
     // IP_HOST_PENALTY now covers IPv4, IPv6, and any noncanonical IPv4 form
     // (integer/hex/octal) that the browser's URL parser already canonicalizes
     // to a literal IP before we ever see it — see isIpHost() below (DS-H005).
@@ -209,13 +214,7 @@ export const SCORING_CONFIG = {
     // hostname while the actual destination (url.hostname) is something else.
     URL_CREDENTIALS_SCORE: -45,
 
-    // ── DS-H001 — Linux .desktop launcher file ──────────────────────────────────
-    // A .desktop file can define an Exec= line that runs an arbitrary shell
-    // command when opened from a file manager — comparable risk tier to a
-    // raw script (see SCRIPT_FORMAT_SCORE) but slightly higher because the
-    // "double-click to run a document" affordance makes it easier to trigger
-    // by accident than a visibly-scripty file.
-    LINUX_LAUNCHER_SCORE:  -35,
+    // (6.2.0: LINUX_LAUNCHER_SCORE retired — a .desktop launcher is judged by the file-type × OS sign.)
 
     // ── Double extension in filename ──────────────────────────────────────────
     // e.g. invoice.pdf.exe — the true dangerous extension is hidden behind a
@@ -234,7 +233,7 @@ export const SCORING_CONFIG = {
     // bits.avcdn.net for CCleaner/Avast). Replaying the knownGood corpus with
     // this signal turned 54/54 legit installers Suspicious (11 Malicious);
     // now 42 Inconclusive, the remaining 12 are install scripts (+ScriptFormat).
-    // One step above EXTENSIONLESS_BINARY_SCORE (−15): "still hidden" −15,
+    // One step above the old EXTENSIONLESS_BINARY_SCORE (−15): "still hidden" −15,
     // "was hidden and is a program" −20. Still stacks (≤ STACK_MIN_SIGNAL).
     OBFUSCATION_UNKNOWN_SCORE:         -20,
     // CATEGORY_CHANGED: an extension WAS visible up front, it just switched
@@ -250,7 +249,9 @@ export const SCORING_CONFIG = {
     // phishing lure. Weak on its own (people share real links in chats too);
     // it matters together with other small oddities
     // (protection/DeliveryContext.js weak-signal cluster). Family ORIGIN.
-    MESSAGE_ORIGIN_SCORE:              -10,
+    MESSAGE_ORIGIN_SCORE:              -16,   // 6.2.0 (owner 2026-12-09): just past STACK_MIN_SIGNAL — adds up, never warns alone
+    // (Next version, owner 2026-12-09: the "classic lure" sign is gone — it counted platform + chat link a second
+    //  time; the two signs now count on their own, WarnPolicy's points rule.)
 
     // ── MimeCheck scores (v3.4.0 — moved here from literals in MimeCheck.js) ─
     // MIME_MISMATCH_SCORE: the visible extension and the declared content type
@@ -267,18 +268,8 @@ export const SCORING_CONFIG = {
     VT_MAX_BYTES:                      VT_MAX_MB * BYTES_PER_MB,   // read by MimeCheck.checkSize and Check 26
 
     // ── Extensionless generic binary (v3.4.0, heuristic R1 — Check 26) ──────
-    // No extension anywhere (URL, original URL, filename) AND a generic
-    // binary content type (DangerousMimes.GENERIC_BINARY_MIMES): the server
-    // does not say what the file is. Same FILE_DECEPTION family as
-    // Obfuscation, but deliberately far weaker than OBFUSCATION_UNKNOWN_SCORE:
-    // legitimate Linux release binaries (e.g. a GitHub "tool-linux-amd64"
-    // asset) look exactly like this. Stronger than a young domain (-10) and
-    // equal to CombinationScoring.CONFIG.STACK_MIN_SIGNAL, so it DOES stack
-    // with a risky host — e.g. a Discord CDN attachment is then no longer a
-    // "solo" RiskyHosting hit that gets halved. The warning itself is
-    // guaranteed separately (APP.EXTENSIONLESS_BINARY_ALWAYS_WARN), not by
-    // this score.
-    EXTENSIONLESS_BINARY_SCORE:        -15,
+    // 6.2.0: the NORMAL tier (was EXTENSIONLESS_BINARY_SCORE −15) is the file-type × OS sign now (an extensionless
+    // program: Windows cannot start it, macOS/Linux need it made executable). Only the large/huge tiers stay here.
     // Large extensionless binary on a file-sharing host (3P Matrix 4.5.6, user request after a real case:
     // an 80 MB extensionless blob from cdn.discordapp.com). Droppers are padded this large so virus
     // scanners skip them, and the content cannot be inspected from an extension. Same signal (Check 26),
@@ -368,32 +359,45 @@ export const SCORING_CONFIG = {
     // like -25 lands on the nearer whole number (-13), not always weaker or
     // always stronger.
     RISKY_HOSTING_SOLO_DIVISOR:         2,
-    // v3.5.0 — weak signals that still count as corroboration for the halving
-    // rule above: a file-sharing link clicked in a chat/webmail is the classic
-    // lure, even though MessageOrigin (−10) is below the stacking floor.
-    RISKY_HOSTING_CORROBORATING_SOURCES: Object.freeze(["MessageOrigin"]),
 
-    // ── VT-unknown host-score multipliers ─────────────────────────────────────
-    // Applied in background.js (onChanged) when VT has no data for the URL.
-    // Scales negative host-reputation signals based on FP reduction level:
-    //   HIGH   → no scaling since v3.5.0 (was 0.5, "dampen alarm") — see below
-    //   MEDIUM → neutral (no scaling)
-    //   LOW    → amplify (lean toward warning when VT data is absent)
-    //   NONE   → most aggressive amplification
-    // Positive host scores are never scaled (no free bonus from VT absence).
-    // v3.5.0: HIGH's "fewer alarms" now comes from its reasoning
-    // strategy (protection/DeliveryContext.js: recognised deliveries explained,
-    // 4 weak oddities needed). Also halving every penalty made HIGH lenient
-    // twice: real deception (a script lure from raw GitHub, invoice.pdf that is
-    // a program) stayed "inconclusive". At 1.0 those reach Suspicious at HIGH,
-    // while every legit flow in fp-corpus stays below it (user decision 2026-10-24).
-    FP_UNKNOWN_MULTIPLIERS: Object.freeze({
-        HIGH:   1.0,
-        MEDIUM: 1.0,
-        LOW:    1.5,
-        NONE:   2.0,
-    }),
+    // ── 6.2.0 platform rating (owner 2026-12-09, design doc claude/platform-rating-system-design.md §1) ──────────
+    // The list score of a platform is its rating −(upload barrier + files checked). As a SIGN it counts ×0.5.
+    // (Next version, owner 2026-12-09: no protection-level deflator for downloads — the points rule decides the
+    //  window, so the deflator only moved the label. 3P Matrix's SITE check keeps its own deflator.)
+    PLATFORM_SIGN_FACTOR:               0.5,
+
+    // ── 6.2.0 file type × OS (owner 2026-12-09, design doc §3–4): one sign for programs, scripts, staging files,
+    // launchers, archives (only from a suspicious source) and extensionless programs. Replaces SCRIPT_FORMAT_SCORE
+    // and LINUX_LAUNCHER_SCORE as signs. Base × the OS factor of DangerousExts.runClass(ext, os).
+    // Next version (owner 2026-12-09): this is the BASE VALUE of the points rule (WarnPolicy) — runs directly −25,
+    // runs after an action −15, cannot run here 0 (an explanation line only: "No issue on this computer").
+    FILE_TYPE_BASE:                    -20,
+    FILE_TYPE_OS_FACTOR: Object.freeze({ direct: 1.25, action: 0.75, none: 0, archive: 1.0 }),
+
+    // ── 6.2.0 — the download started without a click on the page (3P Matrix core/download-gesture.js): a real sign
+    // (was a −15 addend). −20: with a platform it warns at the Medium line from every protection level (owner 10:31).
+    NO_CLICK_SCORE:                    -20,
+
+    // ── Next version (owner 2026-12-07 / 2026-12-09) — the download was reached through a redirect chain across
+    // REDIRECT_CHAIN_MIN_SITES or more different sites (3P Matrix core/redirect-chain.js counts them; DS passes none).
+    // Same small sign as the site check: just past the −15 stacking level, so it adds up and never warns alone at
+    // the default lines. 3P Matrix data/constants.js reads both values from here (single source).
+    REDIRECT_CHAIN_SCORE:              -16,
+    REDIRECT_CHAIN_MIN_SITES:            4,
+
+    // ── 6.2.0 — an explicit port outside these is a sign in BOTH checks (3P Matrix data/constants.js USUAL_PORTS
+    // reads this one list). Same weight as the site check had.
+    USUAL_PORTS:                        Object.freeze([443, 8443]),
+    NON_STANDARD_PORT_SCORE:           -15,
+    // (Next version, owner 2026-12-09: FP_UNKNOWN_MULTIPLIERS is gone — the FP reduction level only selects the
+    //  VirusTotal engines, util/FpReductionEngines.js.)
 };
+
+// 6.2.0 — breakdown lines other modules show or look for (single source: 3P Matrix data/constants.js reads these).
+export const SIGN_LABEL = Object.freeze({
+    NO_CLICK: "The download started without a click on the page.",
+    REDIRECTS: (n) => `The download came to you through ${n} different sites.`,
+});
 
 export const ScoringEngineV2 = (function () {
 
@@ -556,26 +560,6 @@ export const ScoringEngineV2 = (function () {
     // Host base scores are now in SCORING_CONFIG (HOST_DOMAIN_BASE_SCORE,
     // HOST_TLD_BASE_SCORE, HOST_SKETCHY_URL_BASE) — no local consts needed.
 
-    /**
-     * v3.5.0 — moved here from background.js's computeCombinedScore() so the
-     * extension and tools/fp-sweep.mjs apply the identical math (single source).
-     * When VirusTotal has no verdict, the NEGATIVE part of the host score is
-     * scaled by the FP reduction level (SCORING_CONFIG.FP_UNKNOWN_MULTIPLIERS);
-     * a positive part is never scaled (no free bonus from VT's absence).
-     *
-     * @param {number} hostScore
-     * @param {string} fpLevel   HIGH | MEDIUM | LOW | NONE (unknown → 1.0)
-     * @param {boolean} vtUnknown
-     * @returns {{ scaled: number, multiplier: number }}
-     */
-    const NO_SCALING = 1.0; // multiplier that leaves a score unchanged (VT known, or MEDIUM)
-    function scaleHostScoreForUnknownVt(hostScore, fpLevel, vtUnknown) {
-        const multiplier = vtUnknown ? (SCORING_CONFIG.FP_UNKNOWN_MULTIPLIERS[fpLevel] ?? NO_SCALING) : NO_SCALING;
-        const scaled = multiplier !== NO_SCALING
-            ? Math.round(Math.min(0, hostScore) * multiplier) + Math.max(0, hostScore)
-            : hostScore;
-        return { scaled, multiplier };
-    }
 
     /**
      * Evaluate host reputation from the four parallel checks.
@@ -590,7 +574,7 @@ export const ScoringEngineV2 = (function () {
      *        a bare `quad9: {...}` continue to work unchanged.
      * @param {object} params.rdap           - result from RdapProtection.check()
      * @param {object|null} params.domainHit  - result from SuspiciousDomains.lookup()
-     * @param {object|null} params.tldHit     - result from SuspiciousTlds.lookup()
+     * @param {object|null} params.tldHit     - result from AbusedTlds.lookup() (next version: HaGeZi TLD with exceptions)
      * @param {object|null} params.hostListHit - result from HostList.lookup()
      *        (v2.7.0 — merged HaGeZi/Kees list; see SCORING_CONFIG.HOST_LIST_BASE_SCORE)
      * @param {object|null} params.stagingKeywords - result from
@@ -600,8 +584,10 @@ export const ScoringEngineV2 = (function () {
      * @param {object|null} params.sketchyUrl - result from SketchyUrlCheck.check()
      * @param {string} params.fileType        - FilenameAnalysis.FILE_TYPE value
      *        ("executable" | "archive" | "unknown-binary" since v3.4.0)
-     * @param {string|null} [params.fpLevel] - v3.5.0: FP reduction level —
-     *        selects DeliveryContext's strategy (null = its default, MEDIUM)
+     * @param {string} [params.mime]        - next version: the server's MIME type — names the file type of a
+     *        download without an extension (extFromMime)
+     * @param {string[]} [params.quietExts]   - next version: extensions the user silenced ("don't warn about .sh");
+     *        they get no base value (the points rule still applies to the other signs)
      * @param {boolean} [params.isUnknownBinary] - v3.4.0 (R1): no extension
      *        anywhere + generic binary MIME type — see Check 26
      * @param {string|null} params.originalUrl - pre-redirect URL, used for the
@@ -621,7 +607,59 @@ export const ScoringEngineV2 = (function () {
         return BINARY_SIZE_TIER.NORMAL;
     }
 
-    function evaluateHostReputation({ dnsChecks = null, quad9 = null, rdap, domainHit, tldHit, hostListHit = null, stagingKeywords = null, stagingFormat = null, sketchyUrl, mimeResult, sizeResult, riskyHosting, url, originalUrl = null, fileType = "executable", isScript = false, obfuscation = null, doubleExt = null, isLinuxLauncher = false, filename = "", referrer = null, isUnknownBinary = false, fpLevel = null, totalBytes = 0 }) {
+    // 6.2.0 — the file-type × OS sign: { score, label, meta } or null. ext "" + isUnknownBinary = extensionless program.
+    // An archive counts only from a suspicious source (a host on a suspicious-domain / host list or an abused TLD),
+    // never on a file-sharing platform ("Download ZIP" on GitHub = the platform alone).
+    // Next version (owner 2026-12-09): this sign is the BASE VALUE of WarnPolicy's points rule.
+    //   meta.runClass   DangerousExts.RUN.* on the user's OS ("none" = cannot run here → "No issue on this computer")
+    //   meta.noFileType true = Windows got a file without any file type (no extension, no telling MIME type)
+    //   meta.quiet      true = the user silenced this file type: no base value, shown as an explanation line
+    const RDAP_STATUS_NO_DATE = "NO_DATE";   // RdapProtection.checkDomainAge(): the registry publishes no date
+    const BASE_SOURCE = "FileType";   // next version — the points rule's base value (WarnPolicy CONFIG.BASE_SOURCE)
+    const OS_NAME = Object.freeze({ win: "Windows", mac: "macOS", linux: "Linux", cros: "ChromeOS", android: "Android" });
+    const NO_FILE_TYPE_OS = Object.freeze(["win"]);   // where a file without any type is strange (owner 2026-12-09)
+    function fileTypeSign(ext, isUnknownBinary, os, suspiciousSource, quietExts = []) {
+        const e = isUnknownBinary ? "" : String(ext || "").toLowerCase();
+        if (!e && !isUnknownBinary) return null;
+        const run = DangerousExts.runClass(e, os);
+        if (run === null) return null;
+        if (run === DangerousExts.RUN.ARCHIVE && !suspiciousSource) return null;
+        const where = OS_NAME[os] ? `your ${OS_NAME[os]} computer` : "this computer";
+        const noFileType = !e && NO_FILE_TYPE_OS.includes(os);
+        const meta = { runClass: run, directThreat: run === DangerousExts.RUN.DIRECT, noFileType, quiet: false };
+        if (noFileType) {
+            return { score: 0, label: `A file without a file type was downloaded — it cannot run on ${where} unless renamed.`, meta };
+        }
+        const shown = e ? `.${e}` : "A file without an extension";
+        const what = e ? `This file type (${shown})` : shown;
+        if (e && Array.isArray(quietExts) && quietExts.includes(e)) {
+            return { score: 0, label: `${what}: you chose not to be warned about this file type.`, meta: { ...meta, quiet: true } };
+        }
+        const otherOs = e ? DangerousExts.directOn(e).map((o) => OS_NAME[o]).filter(Boolean) : [];
+        const needs = e ? DangerousExts.installNote(e) : null;
+        const label = {
+            direct:  `${what} can run directly on ${where}.`,
+            action:  `${what} only runs on ${where} after an extra step (made executable, or another program installed first).`,
+            none:    `${what} cannot run on ${where}${needs ? ` unless ${needs} is installed` : ""}${otherOs.length ? `; it can on ${otherOs.join(" and ")}` : ""}.`,
+            archive: `An archive (${shown}) from a suspicious site — its contents are unknown.`,
+        }[run];
+        return { score: Math.round(SCORING_CONFIG.FILE_TYPE_BASE * SCORING_CONFIG.FILE_TYPE_OS_FACTOR[run]), label, meta };
+    }
+
+    // Next version — the file type a MIME type names, for a download without an extension ("" = none / ambiguous):
+    // the first harmful extension DangerousMimes lists for it (application/x-msdownload → exe).
+    function extFromMime(mime) {
+        const exts = DangerousMimes.MIME_TO_EXTS[DangerousMimes.normalize(mime)] || [];
+        return exts.find((x) => DangerousExts.DANGEROUS.set.has(x)) || "";
+    }
+
+    function evaluateHostReputation({ dnsChecks = null, quad9 = null, rdap, domainHit, tldHit, hostListHit = null, stagingKeywords = null, stagingFormat = null, sketchyUrl, mimeResult, sizeResult, riskyHosting, url, originalUrl = null, fileType = "executable", isScript = false, obfuscation = null, doubleExt = null, isLinuxLauncher = false, filename = "", referrer = null, isUnknownBinary = false, totalBytes = 0, ext = "", os = null, noClick = null, redirectSites = 0, mime = "", quietExts = [] }) {
+        // Next version: redirectSites = the number of different sites the download passed through (0 = unknown);
+        // mime names the type of an extensionless file; quietExts = file types the user silenced.
+        // 6.2.0 inputs: ext (the file's extension), os (chrome.runtime.getPlatformInfo().os), noClick (true = started
+        // without a click). Next version: no fpLevel (VirusTotal only) and no platform deflator (owner 2026-12-09).
+        // isScript / isLinuxLauncher are kept in the signature for older callers; the file-type sign replaces them.
+        void isScript; void isLinuxLauncher;
 
         const results = [];
         const sizeTier = extensionlessSizeTier(isUnknownBinary, riskyHosting, totalBytes);
@@ -696,12 +734,15 @@ export const ScoringEngineV2 = (function () {
             results.push({
                 score:  rdapRaw,
                 label:  `New domain registration: ${rdap.label}`,
-                source: "RDAP"
+                source: "RDAP",
+                // Next version (owner 2026-12-09): "no registration date published" is its own case — 0 points.
+                meta:   { noDate: rdap?.status === RDAP_STATUS_NO_DATE }
             });
         }
 
         // ── Check 3: Suspicious domain list ──────────────────────────────────
-        if (domainHit) {
+        // 6.2.0: one fact, one signal — a host the platform list rates (RiskyHosting, Check 10) is judged there only.
+        if (domainHit && !riskyHosting) {
             const baseScore = Math.round((domainHit.score / 100) * SCORING_CONFIG.HOST_DOMAIN_BASE_SCORE);
             results.push({
                 score:  Math.max(SCORING_CONFIG.SCORE_FLOOR, baseScore),
@@ -813,13 +854,12 @@ export const ScoringEngineV2 = (function () {
         }
 
         // ── Check 8: HTTP protocol ───────────────────────────────────────────
-        // Only penalise when a configured DNS check confirms the domain
-        // resolves (ALLOWED). If blocked or unknown, other signals already
-        // cover the risk.
-        if (isHttp && dnsResolved) {
+        // 6.2.0 (owner 2026-12-09): plain HTTP counts everywhere, same weight as the site check (was: only when a DNS
+        // check confirmed the domain resolves).
+        if (isHttp) {
             results.push({
                 score:  SCORING_CONFIG.HTTP_PENALTY,
-                label:  "Download served over unencrypted HTTP (not HTTPS)",
+                label:  "The file comes over an unencrypted connection (plain HTTP).",
                 source: "ProtocolCheck"
             });
         }
@@ -832,6 +872,16 @@ export const ScoringEngineV2 = (function () {
                 score:  SCORING_CONFIG.IP_HOST_PENALTY,
                 label:  `Download hosted directly on an IP address (${hostname}) rather than a normal domain`,
                 source: "IpAddressCheck"
+            });
+        }
+
+        // ── Check 9b (6.2.0): an explicit port outside the usual ones — same sign as the site check ──────────
+        if (parsedUrl && parsedUrl.port && !SCORING_CONFIG.USUAL_PORTS.includes(Number(parsedUrl.port))
+            && !DeviceVendorHosts.usualPortsFor(hostname).includes(Number(parsedUrl.port))) {   // next version: NAS ports
+            results.push({
+                score:  SCORING_CONFIG.NON_STANDARD_PORT_SCORE,
+                label:  `The link uses an unusual port (:${parsedUrl.port}).`,
+                source: "NonStandardPort"
             });
         }
 
@@ -858,42 +908,33 @@ export const ScoringEngineV2 = (function () {
             });
         }
 
-        // ── Check 16: Linux desktop launcher file ───────────────────────────────
-        // DS-H001 — a .desktop file can define an Exec= line that runs an
-        // arbitrary shell command when opened.
-        if (isLinuxLauncher) {
-            results.push({
-                score:  SCORING_CONFIG.LINUX_LAUNCHER_SCORE,
-                label:  "This file is a Linux desktop launcher and may execute a command when opened",
-                source: "LinuxLauncher"
-            });
-        }
+        // ── Check 16 (Linux desktop launcher) — 6.2.0: replaced by the file-type × OS sign below (Check 11). ──
 
-        // ── Check 10: Risky hosting platform ─────────────────────────────────
-        if (riskyHosting) {
+        // ── Check 10: Risky hosting platform (6.2.0 platform rating) ───────────
+        // The list score is the platform's rating −(upload barrier + files checked); as a sign it counts
+        // ×PLATFORM_SIGN_FACTOR. A known download site (Softonic, FileHippo, CNET — kind
+        // "download-site") counts only when the user arrived from a strange source (a chat or webmail link).
+        const messageOriginEarly = DeliveryPatterns.messageOriginOf(referrer)
+            || (originalUrl && originalUrl !== url ? DeliveryPatterns.messageOriginOf(originalUrl) : null);
+        const platformCounts = !!riskyHosting
+            && (riskyHosting.kind !== RiskyHostingSites.KIND.DOWNLOAD_SITE || !!messageOriginEarly);
+        if (platformCounts) {
             results.push({
-                score:  riskyHosting.score,
+                score:  Math.round(riskyHosting.score * SCORING_CONFIG.PLATFORM_SIGN_FACTOR),
                 label:  riskyHosting.label,
-                source: "RiskyHosting"
+                source: "RiskyHosting",
+                meta:   { lines: riskyHosting.lines || [], rating: riskyHosting.score, kind: riskyHosting.kind }
             });
         }
 
-        // ── Check 11: Script format (LOLBin-style interpreted scripts) ────────
-        // A download that is a raw script (.ps1, .vbs, .sh, .py, etc.) rather
-        // than a compiled binary is a meaningful anomaly: legitimate software
-        // distribution overwhelmingly ships compiled installers, not bare
-        // scripts. Scripts execute via a trusted system interpreter (LOLBin
-        // technique), which is a common malware delivery and evasion pattern.
-        // -25: notable signal on its own, but not enough alone to reach the
-        // "probably malicious" threshold (-60) since legitimate scripts
-        // (setup.sh, install.py, dev tooling) do exist.
-        if (isScript) {
-            results.push({
-                score:  SCORING_CONFIG.SCRIPT_FORMAT_SCORE,
-                label:  "The download is a script, not a program — this is suspicious",
-                source: "ScriptFormat"
-            });
-        }
+        // ── Check 11: file type × OS (6.2.0) — replaces the script-format sign ───────────────────────
+        // One sign for programs, scripts, staging files and launchers ("is this a direct threat on the user's OS?"),
+        // archives (only from a suspicious source) and extensionless programs. The large/huge extensionless tiers
+        // (Check 26) keep their own, heavier sign.
+        const suspiciousSource = !!((domainHit && !riskyHosting) || hostListHit || tldHit);
+        const fileSign = sizeTier === BINARY_SIZE_TIER.LARGE || sizeTier === BINARY_SIZE_TIER.HUGE ? null
+            : fileTypeSign(ext || (isUnknownBinary ? "" : extFromMime(mime)), isUnknownBinary, os, suspiciousSource, quietExts);
+        if (fileSign) results.push({ ...fileSign, source: "FileType" });
 
         // ── Check 12: Extension obfuscation ───────────────────────────────────
         // Fires when the confirmed extension (onChanged) reveals danger that was
@@ -940,18 +981,17 @@ export const ScoringEngineV2 = (function () {
         // The download shows no extension anywhere and the server only says
         // "some bytes" (DangerousMimes.GENERIC_BINARY_MIMES) — what it really
         // is stays hidden until it is opened. See SCORING_CONFIG.
-        // EXTENSIONLESS_BINARY_SCORE for the weight's rationale.
+        // LARGE_/HUGE_EXTENSIONLESS_BINARY_SCORE for the weights' rationale.
         // 3P Matrix 4.5.6/4.5.8: from a file-sharing host (riskyHosting), a large (≥ LARGE_…_MIN_BYTES) or huge
         // (≥ HUGE_…_MIN_BYTES) file gets the heavier score and a label that says why — extensionlessSizeTier().
-        if (sizeTier !== BINARY_SIZE_TIER.NONE) {
+        // 6.2.0: the NORMAL tier is the file-type sign (Check 11, OS-aware); only the large/huge tiers stay here.
+        if (sizeTier === BINARY_SIZE_TIER.LARGE || sizeTier === BINARY_SIZE_TIER.HUGE) {
             const mb = Math.round(totalBytes / SCORING_CONFIG.BYTES_PER_MB);
             const tierSignal = {
                 [BINARY_SIZE_TIER.HUGE]:   { score: SCORING_CONFIG.HUGE_EXTENSIONLESS_BINARY_SCORE,
                                              label: `Very large file (${mb} MB) with no extension from a file-sharing site — large downloads are often used by malware to evade AV detection` },
                 [BINARY_SIZE_TIER.LARGE]:  { score: SCORING_CONFIG.LARGE_EXTENSIONLESS_BINARY_SCORE,
                                              label: `Large file (${mb} MB) with no extension from a file-sharing site — often padded or packed malware` },
-                [BINARY_SIZE_TIER.NORMAL]: { score: SCORING_CONFIG.EXTENSIONLESS_BINARY_SCORE,
-                                             label: "The file has no extension and the server does not say what it is (generic binary)" }
             }[sizeTier];
             results.push({ ...tierSignal, source: "ExtensionlessBinary" });
         }
@@ -1057,15 +1097,29 @@ export const ScoringEngineV2 = (function () {
             });
         }
 
-        // ── Check 27: link opened from webmail / chat (v3.5.0) ────────────────
-        const messageOrigin = DeliveryPatterns.messageOriginOf(referrer)
-            || (originalUrl && originalUrl !== url ? DeliveryPatterns.messageOriginOf(originalUrl) : null);
-        if (messageOrigin) {
-            results.push({
-                score:  SCORING_CONFIG.MESSAGE_ORIGIN_SCORE,
-                label:  `The download link was opened from a webmail or chat page (${messageOrigin})`,
-                source: "MessageOrigin"
-            });
+        // ── Check 27: link opened from webmail / chat ─────────────────────────────────────────────────
+        // Next version (owner 2026-12-09): one sign, MESSAGE_ORIGIN_SCORE — the "classic lure" (platform + chat link
+        // as a second sign) is gone; the platform and the chat link each count on their own (WarnPolicy points).
+        if (messageOriginEarly) {
+            results.push({ score: SCORING_CONFIG.MESSAGE_ORIGIN_SCORE, source: "MessageOrigin",
+                           label: `The link was opened from a chat or webmail page (${messageOriginEarly}).` });
+        }
+
+        // ── Check 29 (6.2.0): the download started without a click on the page ───────────────────────
+        if (noClick === true) {
+            results.push({ score: SCORING_CONFIG.NO_CLICK_SCORE, source: "DownloadNoClick", label: SIGN_LABEL.NO_CLICK });
+        }
+
+        // ── Check 31 (next version): reached through a redirect chain across several sites ────────────
+        if (Number.isInteger(redirectSites) && redirectSites >= SCORING_CONFIG.REDIRECT_CHAIN_MIN_SITES) {
+            results.push({ score: SCORING_CONFIG.REDIRECT_CHAIN_SCORE, source: "RedirectChain", label: SIGN_LABEL.REDIRECTS(redirectSites) });
+        }
+
+        // ── Check 30 (6.2.0, level-1 hard fact): the registered domain starts with "www-" ───────────────
+        const wwwHost = [hostname, UrlUtils.getHostname(originalUrl || "") || ""].find((h) => h && SketchyUrlCheck.wwwDashDomain(h));
+        if (wwwHost) {
+            results.push({ score: SCORING_CONFIG.LOOKALIKE_SITE_SCORE, source: "WwwDomain",
+                           label: `The domain name starts with "www-" to imitate the "www." of a real site (${wwwHost}).` });
         }
 
         // ── Delivery context (v3.5.0) ──────────────────────────────────────────
@@ -1073,12 +1127,14 @@ export const ScoringEngineV2 = (function () {
         // see protection/DeliveryContext.js. `scoring` is what is combined from
         // here on; `display` (explained entries at 0 with their reason) is what
         // the breakdown shows.
-        const context = DeliveryContext.apply({ results, url, originalUrl, fpLevel });
+        const context = DeliveryContext.apply({ results, url, originalUrl });
         results.length = 0;
         results.push(...context.scoring);
         const display = context.display;
 
-        if (!results.some(r => r.score < 0)) {
+        // Next version (owner 2026-12-09, points rule): the file type is only a BASE VALUE — with no other sign it is
+        // dropped (shown at 0 as an explanation line) and the download is Probably Safe.
+        if (!results.some(r => r.score < 0 && r.source !== BASE_SOURCE)) {
             // No negative signal left (none at all, or every one explained) —
             // report as Probably Clean, still listing what was explained.
             if (display.length > 0) {
@@ -1087,7 +1143,8 @@ export const ScoringEngineV2 = (function () {
                     classification:  Classification.PROBABLY_SAFE,
                     label:           "Only ordinary delivery details found — probably safe",
                     hardRuleApplied: null,
-                    breakdown:       [...display].sort((a, b) => a.score - b.score)
+                    breakdown:       display.map(r => (r.source === BASE_SOURCE && r.score < 0 ? { ...r, score: 0, baseDropped: true, rawScore: r.score } : r))
+                                            .sort((a, b) => a.score - b.score)
                 };
             }
         }
@@ -1132,13 +1189,11 @@ export const ScoringEngineV2 = (function () {
             let scoring = results;
             let shown = display;
             if (original) {
-                const corroborated = results.some(r =>
-                    r !== original && (CombinationScoring.canStack(r.score, false)
-                        || (r.score < 0 && SCORING_CONFIG.RISKY_HOSTING_CORROBORATING_SOURCES.includes(r.source))));
+                const corroborated = results.some(r => r !== original && CombinationScoring.canStack(r.score, false));
                 if (!corroborated) {
+                    // 6.2.0: the label stays as it is — users never see the calculation (design §5c level 5).
                     const halved = { ...original,
-                        score: Math.round(original.score / SCORING_CONFIG.RISKY_HOSTING_SOLO_DIVISOR),
-                        label: original.label + " (no other corroborating signal, so halved)" };
+                        score: Math.round(original.score / SCORING_CONFIG.RISKY_HOSTING_SOLO_DIVISOR) };
                     scoring = results.map(r => (r === original ? halved : r));
                     shown   = display.map(r => (r === original ? halved : r));
                 }
@@ -1169,7 +1224,7 @@ export const ScoringEngineV2 = (function () {
             const shownAll = [...shown];
             if (!hardRule) {
                 const credit = DeliveryContext.creditFor({
-                    scoring, url, isHttps: parsedHttps, dnsResolved, fpLevel, isTopSite: topSite,
+                    scoring, url, isHttps: parsedHttps, dnsResolved, isTopSite: topSite,
                 });
                 if (credit) {
                     finalScore = Math.min(finalScore + credit.score, credit.score);
@@ -1329,7 +1384,8 @@ export const ScoringEngineV2 = (function () {
         evaluate,
         evaluateFromAnalysisResults,
         evaluateHostReputation,
-        scaleHostScoreForUnknownVt,
+        fileTypeSign,          // 6.2.0 — the file-type × OS sign (the points rule's base value)
+        extFromMime,           // next version — the file type a MIME type names (extensionless downloads)
         hostVerdict,       // v3.5.6
         classifyByScore,
         heuristicLabel

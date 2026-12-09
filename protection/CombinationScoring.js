@@ -23,8 +23,6 @@
 // (the RiskyHosting solo rule, ScoringEngineV2 Check 10b / 3P Matrix's site
 // platform rule) stays at STACK_MIN_SIGNAL — a small route quirk must not
 // also double a platform's score (FP sweep: 7-Zip via SourceForge).
-// A WeakSignalCluster (DeliveryContext) already sums the small signals in
-// full; when one is present they do not stack a second time individually.
 //
 // Public interface:
 //   CombinationScoring.combineHostResults(results, { heuristicsOnly } = {})
@@ -129,7 +127,6 @@ export const CombinationScoring = (function () {
         // v3.5.0 — route signals, see FAMILY_QUESTION below.
         HiddenExtension:     "DELIVERY",   // extension only visible after the download landed (was Obfuscation/UNKNOWN_REVEALED)
         MessageOrigin:       "ORIGIN",     // link opened from webmail / chat
-        WeakSignalCluster:   "CLUSTER",    // several small oddities together (protection/DeliveryContext.js)
         // v3.5.2 — a brand name in the subdomain of an open platform
         // (paypal-login.vercel.app). URL_SHAPE, not HOST_IDENTITY: it must STACK
         // with the platform's own list hit (HOST_IDENTITY), not be swallowed by it.
@@ -138,7 +135,17 @@ export const CombinationScoring = (function () {
         // a page opened from a WordPress system folder (a kit on a hacked site), and a redirect chain through
         // many different sites. One route family: only the worse of the two counts.
         HackedWordPress:     "DELIVERY",
+        HackedCms:           "DELIVERY",     // next version: the Joomla / Drupal / Magento twin (3P Matrix site check)
         RedirectChain:       "DELIVERY",
+
+        // ── 3P Matrix 6.2.0 (owner 2026-12-09, design doc claude/platform-rating-system-design.md) ──
+        // One OS-aware file-type sign for programs, scripts, staging files, launchers, archives and extensionless
+        // programs (replaces ScriptFormat / LinuxLauncher as signs); "is this a direct threat on the user's OS?".
+        FileType:            "FILE_FORMAT",
+        // The download started without a click on the page — a real sign of its own (was an addend).
+        DownloadNoClick:     "GESTURE",
+        // The registered domain starts with "www-" (level-1 hard fact: an explicit trick to hide something).
+        WwwDomain:           "HOST_IDENTITY",
     });
 
     // ─────────────────────────────────────────────────────────────────────────
@@ -149,7 +156,7 @@ export const CombinationScoring = (function () {
     //   WHAT  — the file itself (disguise, format, content)
     //   WHO   — the sender (identity lists, domain age, TLD)
     //   ROUTE — how it travelled (URL shape, transport, delivery, origin)
-    // NEUTRAL / CLUSTER are not questions (null).
+    // NEUTRAL is not a question (null).
     // ─────────────────────────────────────────────────────────────────────────
     const QUESTION = Object.freeze({ WHAT: "what", WHO: "who", ROUTE: "route" });
     const FAMILY_QUESTION = Object.freeze({
@@ -163,15 +170,14 @@ export const CombinationScoring = (function () {
         TRANSPORT:      QUESTION.ROUTE,
         DELIVERY:       QUESTION.ROUTE,
         ORIGIN:         QUESTION.ROUTE,
+        GESTURE:        QUESTION.ROUTE,     // 6.2.0 — how the download started
     });
 
     function questionOf(source) {
         return FAMILY_QUESTION[FAMILY_MAP[source]] ?? null;
     }
 
-    const HOST_AGE_FAMILY = "HOST_AGE"; // the one family whose standalone case is doubled (see below)
     const NEUTRAL_FAMILY  = "NEUTRAL";
-    const CLUSTER_FAMILY  = "CLUSTER";   // v3.5.6 — DeliveryContext's WeakSignalCluster
 
     // ── v3.5.6 — when do small signals stack? (see header) ────────────────────
     function isCounted(entry) { return !!entry && (entry.score ?? 0) < 0 && !entry.explained; }
@@ -183,8 +189,7 @@ export const CombinationScoring = (function () {
     }
 
     function smallSignalsStack(results, { heuristicsOnly = false } = {}) {
-        return heuristicsOnly && isDubiousSource(results)
-            && !results.some(e => familyOf(e.source) === CLUSTER_FAMILY);   // the cluster already summed them
+        return heuristicsOnly && isDubiousSource(results);
     }
 
     // The one stacking test: a negative signal stacks when it is strong enough,
@@ -203,24 +208,16 @@ export const CombinationScoring = (function () {
     // the CONTENT entry's command/lure split carried in its `meta`). Bonuses
     // are summed, then floored at CONFIG.COMBO_BONUS_CAP as a group.
     // ─────────────────────────────────────────────────────────────────────────
+    // 6.2.0 (owner 2026-12-09): C1 (script from free hosting) and C2 (brand-new domain + script) are covered by the
+    // file-type × OS sign and the very-new-domain rules; C5 (lure name + disguised file) by the level-1 hard fact
+    // (a disguised file always warns); C7 (platform + chat link) became the ClassicLure sign — all four removed.
+    // (Next version, owner 2026-12-09: the ClassicLure sign is gone too — platform and chat link count on their own.)
+    // C3 keeps its meaning with "script" = a program or script that is a direct threat on the user's OS.
     const COMBO_RULES = Object.freeze([
         {
-            id: "C1", bonus: -10,
-            label: "Script or staging file from free/dynamic hosting",
-            test: (ctx) => (ctx.familyScore("HOST_IDENTITY") ?? 0) <= -35 && ctx.hasFamily("FILE_FORMAT"),
-        },
-        {
-            id: "C2", bonus: -10,
-            label: "Brand-new domain serving a script or disguised file",
-            // v3.5.0: DELIVERY added — HiddenExtension left FILE_DECEPTION, and
-            // "young domain + extension hidden until it landed" must keep this bonus.
-            test: (ctx) => (ctx.familyScore("HOST_AGE") ?? 0) <= -20 &&
-                           (ctx.hasFamily("FILE_FORMAT") || ctx.hasFamily("FILE_DECEPTION") || ctx.hasFamily("DELIVERY")),
-        },
-        {
             id: "C3", bonus: -15,
-            label: "Command syntax in the URL of a script download",
-            test: (ctx) => ctx.hasCommandContent() && ctx.hasFamily("FILE_FORMAT"),
+            label: "Command syntax in the URL of a program or script that runs on this computer",
+            test: (ctx) => ctx.hasCommandContent() && ctx.hasDirectThreatFile(),
         },
         {
             id: "C4", bonus: -10,
@@ -228,26 +225,9 @@ export const CombinationScoring = (function () {
             test: (ctx) => (ctx.familyScore("TLD") ?? 0) <= -25 && (ctx.familyScore("HOST_AGE") ?? 0) <= -20,
         },
         {
-            id: "C5", bonus: -10,
-            label: "Lure filename with a disguised extension",
-            test: (ctx) => ctx.hasLureContent() && ctx.hasFamily("FILE_DECEPTION"),
-        },
-        {
             id: "C6", bonus: -10,
             label: "Bare IP over unencrypted HTTP",
             test: (ctx) => ctx.hasSource("IpAddressCheck") && ctx.hasFamily("TRANSPORT"),
-        },
-        {
-            // v3.5.0 — the classic lure: a file on an open upload platform
-            // (RiskyHosting: Discord attachments, MEGA, Dropbox, raw GitHub …)
-            // whose link was clicked in a chat or webmail. Neither alone says
-            // much; together they are the typical "free Nitro / invoice"
-            // delivery. MessageOrigin also counts as corroboration for the
-            // RiskyHosting solo-halving rule (ScoringEngineV2
-            // SCORING_CONFIG.RISKY_HOSTING_CORROBORATING_SOURCES).
-            id: "C7", bonus: -15,
-            label: "File on a file-sharing platform, link opened from a chat or webmail",
-            test: (ctx) => ctx.hasSource("RiskyHosting") && ctx.hasSource("MessageOrigin"),
         },
     ]);
 
@@ -264,6 +244,7 @@ export const CombinationScoring = (function () {
             hasSource:   (source) => bySource.has(source),
             hasCommandContent: () => !!bySource.get("StagingKeywords")?.meta?.hasCommandSignal,
             hasLureContent:    () => !!bySource.get("StagingKeywords")?.meta?.hasLureSignal,
+            hasDirectThreatFile: () => !!bySource.get("FileType")?.meta?.directThreat,   // 6.2.0 (C3)
         };
     }
 
@@ -313,19 +294,11 @@ export const CombinationScoring = (function () {
             };
         }
 
-        // Exactly one family present — identical to v2.8.0's single-signal
-        // output. RDAP is the one case needing a transform: v2.8.0 doubled
-        // RDAP's raw score when it was the ONLY signal available (no other
-        // signal to lean on, so the age signal alone is weighted more
-        // heavily); that doubling is applied here, at output time, rather
-        // than baked into RDAP's stored score, so the same raw score can
-        // also be used un-doubled when it combines with other families below.
+        // Exactly one family present — that signal alone. 6.2.0 (owner 2026-12-09): the old doubling of a very new
+        // domain as the only signal (HOST_AGE ×2) is gone — a single sign must not turn red on its own.
         if (worstPerFamily.size === 1) {
-            const [[family, entry]] = worstPerFamily;
-            const score = family === HOST_AGE_FAMILY
-                ? Math.max(-100, entry.score * 2)
-                : entry.score;
-            return { score, label: entry.label, source: entry.source, signalCount: 1, combined: false, firedRules: [] };
+            const [[, entry]] = worstPerFamily;
+            return { score: entry.score, label: entry.label, source: entry.source, signalCount: 1, combined: false, firedRules: [] };
         }
 
         // Two or more families — combine.

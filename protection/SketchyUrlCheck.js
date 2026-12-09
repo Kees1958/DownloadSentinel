@@ -14,11 +14,13 @@
  *   4a. Fuzzy (typo) brand impersonation           → SCORES.FUZZY_BRAND_IMPERSONATION per matched brand
  *   5. Lookalike character substitution            → SCORES.LOOKALIKE_CHAR (generic + brand normalisation)
  *   6. Opaque/parameterised download path          → SCORES.OPAQUE_PATH
- *   7. Registered domain starting with "www-"       → SCORES.WWW_DASH_DOMAIN (3P Matrix 5.1.3)
+ *   7. (6.2.0: moved out — wwwDashDomain() is a level-1 hard fact of its own, not a score here)
  *   8. Odd domain-name shape (long, many hyphens,   → SCORES.DOMAIN_SHAPE, once (3P Matrix next version)
  *      "--" outside punycode, underscore)
  *   9. A file served from a WordPress system folder → SCORES.WORDPRESS_SYSTEM_FILE (3P Matrix next version)
  *      (downloads; pages use hackedWordPressPage() — 3P Matrix core/site-scorer.js scores that itself)
+ *      Next version (owner 2026-12-09): also a file from a Joomla / Drupal / Magento CODE folder (CMS_FOLDERS);
+ *      pages there: hackedCmsPage().
  *
  * Dropped vs. original sketch:
  *   - Brand name in path  (too much noise)
@@ -56,6 +58,7 @@
  */
 import { UrlUtils } from "../util/UrlUtils.js"; // getHostname()/getRegisteredDomain() — see that file
 import { Brands } from "../util/Brands.js";
+import { DangerousExts } from "../util/DangerousExts.js";   // 6.2.0: the one extension list
 
 export const SketchyUrlCheck = (function () {
 
@@ -72,14 +75,6 @@ export const SketchyUrlCheck = (function () {
                                         // than a coincidental exact substring)
         // LOOKALIKE_CHAR removed v3.2.0 — see check 5's comment in check() below.
         OPAQUE_PATH:            20, // script endpoint / query-param delivery, no visible extension
-        // 3P Matrix 5.1.3 (owner, 2026-11-24; seen on URLhaus: www-featherwallet.com, a fake wallet):
-        // the REGISTERED domain itself starts with "www-" — it imitates "www." of the real site.
-        // Real sites practically never register such a name. Strong enough on its own to reach
-        // "suspicious" in the site check (90 → Math.round(0.9 × HOST_SKETCHY_URL_BASE −35) = −31 ≤ −30).
-        // A SUBDOMAIN like "www-01.ibm.com" is not this pattern (the registered domain is ibm.com).
-        // Measured on CrUX top 1M (2026-11-24): 137 hits, mostly copy-cat download/piracy sites; the one
-        // legitimate family is Google Translate's page proxy (www-<site>-com.translate.goog) — exempt.
-        WWW_DASH_DOMAIN:        90,
         // 3P Matrix next version (owner 2026-12-07): a host name shaped the way throw-away
         // phishing hosts are — very long, many hyphens, "--" outside punycode, or an underscore. Counted ONCE however
         // many shapes match. A small signal: 45 → Math.round(0.45 × HOST_SKETCHY_URL_BASE −35) = −16, just past
@@ -90,6 +85,30 @@ export const SketchyUrlCheck = (function () {
         // real WordPress sites serve their own downloads there. Small signal, same weight as DOMAIN_SHAPE.
         WORDPRESS_SYSTEM_FILE:  45
     });
+    // Next version (owner 2026-12-09, design doc claude/platform-rating-system-design.md §5.10, option A; source
+    // claude/cms-system-folders-research.md) — Joomla, Drupal and Magento folders, ONLY names typical of one CMS (the
+    // check judges the link before the page loads, so it cannot know the CMS). page: a web page there (.php .phtml
+    // .htm .html — never an extensionless route) warns like the WordPress rule. file: a file there is the small
+    // download signal of item 9; upload folders (Drupal /sites/…/files/, Magento /pub/media/, /media/catalog/) are
+    // page-only — real sites serve their own downloads from them. Generic names (/images/, /media/, /modules/ …) stay
+    // out on purpose. Lower-case path; `shown` is the folder named in the explanation line.
+    const CMS_FOLDERS = Object.freeze([
+        { cms: "Joomla",  re: /\/administrator\/(?:components|modules|templates|manifests)\//, page: true,  file: true,  shown: "/administrator/…/" },
+        { cms: "Joomla",  re: /\/components\/com_[a-z0-9_-]+\//,                     page: true,  file: true,  shown: "/components/com_…/" },
+        { cms: "Joomla",  re: /\/media\/com_[a-z0-9_-]+\//,                          page: true,  file: true,  shown: "/media/com_…/" },
+        { cms: "Joomla",  re: /\/modules\/mod_[a-z0-9_-]+\//,                        page: true,  file: true,  shown: "/modules/mod_…/" },
+        { cms: "Joomla",  re: /\/images\/stories\//,                                 page: true,  file: false, shown: "/images/stories/" },
+        { cms: "Drupal",  re: /\/sites\/all\/(?:modules|themes)\//,                 page: true,  file: true,  shown: "/sites/all/…/" },
+        { cms: "Drupal",  re: /\/core\/(?:modules|themes|misc)\//,                   page: true,  file: true,  shown: "/core/…/" },
+        { cms: "Drupal",  re: /\/sites\/[^/]+\/files\//,                            page: true,  file: false, shown: "/sites/…/files/" },
+        { cms: "Magento", re: /\/pub\/static\//,                                     page: true,  file: true,  shown: "/pub/static/" },
+        { cms: "Magento", re: /\/js\/mage\//,                                        page: true,  file: true,  shown: "/js/mage/" },
+        { cms: "Magento", re: /\/skin\/frontend\//,                                  page: true,  file: false, shown: "/skin/frontend/" },
+        { cms: "Magento", re: /\/skin\//,                                             page: false, file: true,  shown: "/skin/" },
+        { cms: "Magento", re: /\/pub\/media\//,                                      page: true,  file: false, shown: "/pub/media/" },
+        { cms: "Magento", re: /\/media\/catalog\/product\//,                        page: true,  file: false, shown: "/media/catalog/product/" },
+    ]);
+    const CMS_PAGE_RE = /\.(?:php|phtml|html?)$/;                                     // a web page, never an extensionless route
     // Item 8 — domain shape thresholds (host name as typed, lower case).
     const DOMAIN_SHAPE = Object.freeze({
         LONG_HOST_CHARS:   60,      // longer host names are rare outside cloud-storage endpoints
@@ -206,7 +225,8 @@ export const SketchyUrlCheck = (function () {
         // Skip check if the path already has a visible dangerous extension —
         // those are caught by the extension classifier, not this heuristic.
         const pathname = url.pathname.toLowerCase();
-        const hasVisibleExt = /\.(exe|msi|bat|cmd|ps1|vbs|sh|py|rb|zip|rar|7z|iso|dmg|pkg|deb|rpm)$/.test(pathname);
+        // 6.2.0: the one extension list (DangerousExts.js) — was a typed copy of 17 extensions here.
+        const hasVisibleExt = hasListedExtension(pathname);
         if (!hasVisibleExt) {
             const opaquePatterns = [
                 /[?&](id|file|dl|download|token|key|hash)=/i,  // query param delivery
@@ -222,14 +242,8 @@ export const SketchyUrlCheck = (function () {
             }
         }
 
-        // ── 7. Registered domain starting with "www-" (3P Matrix 5.1.3) ──────
-        {
-            const registeredDomain = UrlUtils.getRegisteredDomain(host) || host;
-            if (registeredDomain.startsWith(WWW_DASH_PREFIX) && !WWW_DASH_EXEMPT_SUFFIXES.some((s) => host.endsWith(s))) {
-                score += SCORES.WWW_DASH_DOMAIN;
-                signals.push(`Domain name starts with "www-" — imitates the "www." of a real site (+${SCORES.WWW_DASH_DOMAIN})`);
-            }
-        }
+        // ── 7. Registered domain starting with "www-" — 6.2.0: no longer scored here. It is a level-1 hard fact
+        //       ("an explicit trick to hide something", owner 2026-12-09): see wwwDashDomain(), its own signal. ──
 
         // ── 8. Odd domain-name shape (3P Matrix next version) ─────────────────
         {
@@ -246,10 +260,38 @@ export const SketchyUrlCheck = (function () {
             if (folder) {
                 score += SCORES.WORDPRESS_SYSTEM_FILE;
                 signals.push(`File served from a WordPress system folder (${folder}) — where kits on hacked sites drop files (+${SCORES.WORDPRESS_SYSTEM_FILE})`);
+            } else {
+                const cms = cmsFolderOf(pathname, "file");           // next version: Joomla / Drupal / Magento code folder
+                if (cms) {
+                    score += SCORES.WORDPRESS_SYSTEM_FILE;
+                    signals.push(`File served from a ${cms.cms} system folder (${cms.shown}) — where kits on hacked sites drop files (+${SCORES.WORDPRESS_SYSTEM_FILE})`);
+                }
             }
         }
 
         return { score: Math.max(0, Math.min(100, score)), signals };
+    }
+
+    // Path ends in an extension from the one list (harmful or archive)? Lower-case path.
+    function hasListedExtension(pathname) {
+        const last = pathname.slice(pathname.lastIndexOf("/") + 1);
+        const dot = last.lastIndexOf(".");
+        if (dot < 0) return false;
+        const ext = last.slice(dot + 1);
+        return DangerousExts.DANGEROUS.set.has(ext) || DangerousExts.ARCHIVE.set.has(ext);
+    }
+
+    /**
+     * 6.2.0 (level-1 hard fact) — the REGISTERED domain itself starts with "www-": it imitates "www." of the real
+     * site (URLhaus: www-featherwallet.com). A subdomain like "www-01.ibm.com" is not this pattern (the registered
+     * domain is ibm.com); Google Translate's page proxy (www-<site>-com.translate.goog) is exempt.
+     * @param {string} host
+     * @returns {boolean}
+     */
+    function wwwDashDomain(host) {
+        const h = String(host || "").toLowerCase();
+        const registeredDomain = UrlUtils.getRegisteredDomain(h) || h;
+        return registeredDomain.startsWith(WWW_DASH_PREFIX) && !WWW_DASH_EXEMPT_SUFFIXES.some((s) => h.endsWith(s));
     }
 
     // Item 8: the shapes a host name has, as short phrases ([] = none).
@@ -300,6 +342,26 @@ export const SketchyUrlCheck = (function () {
         return null;
     }
 
-    return { check, hackedWordPressPage };
+    // Next version: the CMS_FOLDERS row a path falls in for `use` ("page" | "file"), else null. Lower-cased here.
+    function cmsFolderOf(pathname, use) {
+        const p = String(pathname || "").toLowerCase();
+        return CMS_FOLDERS.find((row) => row[use] && row.re.test(p)) || null;
+    }
+
+    /**
+     * Next version (owner 2026-12-09) — a web PAGE (.php .phtml .htm .html) opened from a Joomla, Drupal or Magento
+     * system or upload folder (CMS_FOLDERS): the CMS twin of hackedWordPressPage(). Extensionless addresses (CMS
+     * routes) and the real Joomla login (/administrator/, /administrator/index.php) never match.
+     * @param {string} pathname
+     * @returns {{cms: string, folder: string}|null}
+     */
+    function hackedCmsPage(pathname) {
+        const p = String(pathname || "").toLowerCase();
+        if (!CMS_PAGE_RE.test(p)) return null;
+        const row = cmsFolderOf(p, "page");
+        return row ? { cms: row.cms, folder: row.shown } : null;
+    }
+
+    return { check, hackedWordPressPage, hackedCmsPage, wwwDashDomain };
 
 })();

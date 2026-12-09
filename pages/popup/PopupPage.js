@@ -160,7 +160,8 @@ window.SentinelPopup = window.SentinelPopup || (function () {
             file.textContent = e.filename || "(no name)";
             const meta = document.createElement("div");
             meta.className   = "quiet-meta";
-            meta.textContent = `${e.host || "unknown host"} · ${e.verdict} (${e.score})`;
+            // Next version (3P Matrix 6.2.0 / owner 2026-12-09): the verdict only — users never see the calculation.
+            meta.textContent = `${e.host || "unknown host"} · ${e.verdict}`;
             li.append(file, meta);
             ul.appendChild(li);
         }

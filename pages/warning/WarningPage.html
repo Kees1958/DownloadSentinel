@@ -60,33 +60,17 @@
                 <ul class="breakdown-list" id="vtDetailsList"></ul>
                 <span class="value details-classification" id="vtClassificationLine" style="display:none;"></span>
             </div>
-
-            <!-- VT confidence score -->
-            <div id="vtScoreRow" class="score-row">
-                Confidence: <span id="vtScoreValue" class="score-row-value"></span>
-            </div>
         </div>
 
         <!-- Heuristics box -->
         <div class="info-box" id="heuristicsBox" style="display:none;">
             <span class="label">Download URL Heuristics</span>
             <ul class="breakdown-list" id="hostDetailsList"></ul>
-            <div id="hostScoreRow" class="score-row">
-                Confidence: <span id="hostConfidenceValue" class="score-row-value"></span>
-            </div>
         </div>
 
-        <!-- Combined risk score bar -->
-        <div class="info-box" id="worstScoreBox" style="display:none;">
-            <span class="label">Overall Risk Score</span>
-            <div class="score-bar-row">
-                <span class="score-bar-value" id="worstScoreValue">—</span>
-                <div class="score-bar-track">
-                    <div class="score-bar-fill" id="worstScoreBarFill"></div>
-                </div>
-            </div>
-            <div class="score-explanation" id="scoreExplanation"></div>
-        </div>
+
+        <!-- Next version: "don't warn me about this again" (shown only when background.js offers one, record.silenceKind) -->
+        <label id="silenceRow" class="silence-row" hidden><input type="checkbox" id="silenceBox"> <span id="silenceText"></span></label>
 
         <!-- Actions -->
         <!-- v3.5.4 button scheme (3P Matrix 4.4.6): risk rises left to right —

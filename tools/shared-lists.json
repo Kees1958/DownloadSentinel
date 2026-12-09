@@ -10,43 +10,32 @@
     "util/RdapCctlds.default.js": "util/RdapCctlds.default.js",
     "util/RiskyHostingSites.default.js": "util/RiskyHostingSites.default.js",
     "util/SuspiciousDomains.default.js": "util/SuspiciousDomains.default.js",
-    "util/SuspiciousTlds.default.js": "util/SuspiciousTlds.default.js",
     "util/TopSitesFilter.default.js": "util/TopSitesFilter.default.js",
     "util/UrlShorteners.default.js": "util/UrlShorteners.default.js",
-    "util/ActiveThreatHostList.js": "data/active-threat-hosts.js"
+    "util/AbusedTlds.default.js": "data/spam-tlds.js"
   },
   "record": {
     "source": "Shared_Extension_Utilities",
-    "version": "2026.12.08",
-    "ref": "88d1b74",
-    "commit": null,
-    "from": "https://raw.githubusercontent.com/Kees1958/Shared_Extension_Utilities/88d1b74",
-    "date": "2026-12-08T05:23:51.019Z",
+    "version": "2026.12.09",
+    "ref": null,
+    "commit": "e5034830624bb9794eb5d4bbdc591a44c558c0c9",
+    "from": "/home/claude/shared_extension_utilities",
+    "date": "2026-12-09T17:11:31.363Z",
     "files": {
-      "util/Brands.default.js": "b1cb80e90d044df50a586e6d110665bae6432e8369254cdfab11b5c8d823f7be",
+      "util/Brands.default.js": "6dab50903129bbb9a69b2d3124277a15a8485c6a368d452240b8745abbea371f",
       "util/GovSuffixes.default.js": "911c0c0c6c3b3905fc9b45c035dadf211f18343340c797a77b6366dfe8ec9003",
-      "util/HostList.default.js": "5c14bd68b967520dfd4567a17a133602610c06514d78902210c64f5763d5f7f7",
-      "util/PlatformSuffixes.default.js": "fc9829fd52bbd514580bddd2ba3fb7dbd599a86c6e75edc6b2b3230fa7d71b9f",
-      "util/PublicSuffixList.default.js": "11176cae2520c2771da0d14029e57c17421612dbc71148741a6892b090976d7e",
-      "util/RdapCctlds.default.js": "c3d42d4dc2d2fb27379c5b11b1bd9493d5b7e8f0a25d3c63913cd921baf5fda2",
-      "util/RiskyHostingSites.default.js": "032e27e13aa67355af9e5735ed257c6082276aba0c8f9dadba264c58e438794e",
-      "util/SuspiciousDomains.default.js": "8f8842d102b975e0dab335a960b97da9b13731384a9bba28e34fb5514fbc6676",
-      "util/SuspiciousTlds.default.js": "ff98333e5a043b76e1766faa38bedbb93cd3e763995a98963f6ca59a39575f03",
-      "util/TopSitesFilter.default.js": "52695367050329a7ca155f165e8b94ef661352d37d8f2b2a42e594b9c113d423",
+      "util/HostList.default.js": "557e154df3ffb2233a434b9a165f1fe42bd9a66fd327f4eca547d64ddeafbabc",
+      "util/PlatformSuffixes.default.js": "a7c7c7abf519c247403e5f17ddb909129a44ac814bf6501e74d321d1ba575a09",
+      "util/PublicSuffixList.default.js": "72b4579496fb81d20a18d58326ab6530fed4cbe164df2a6a20efa7af8b899837",
+      "util/RdapCctlds.default.js": "a3e2aa79f4855c1da99fe0ccef9824a195a7c9a0a96f475027f5de47ee28f797",
+      "util/RiskyHostingSites.default.js": "7be9817b26541c91d9ca692ebe0b1dd3fe8ba4d83e78ca3a2d7146b9fee84907",
+      "util/SuspiciousDomains.default.js": "6c9a232e55f4f7b5457ad95cee3f9ca0ab17fd86d9b78c429f4f4482fad84a29",
+      "util/TopSitesFilter.default.js": "19973220be794f1569192dea4f55da1160d47975eb50d6587f5a8824b0bcbbc4",
       "util/UrlShorteners.default.js": "ddaca56fe466ed3c528369670f3c524696de59080f875d20132498f7ae5d2146",
-      "util/ActiveThreatHostList.js": "eba8ea6cbbf4b9bdcd78c51838872bd1de52562fab42c748d49bf3ac2d87f857"
+      "util/AbusedTlds.default.js": "be721e2fd8de1dcf8aeae2c5ccbdb3b727e648469b731987f9ad2525e32af8e2"
     },
     "review": {
       "util/SuspiciousDomains.default.js": {
-        "reviewOn": "major",
-        "reviewedForMajor": {
-          "3P Matrix": 6,
-          "Safe Surfing Sentinel": 2,
-          "DownloadSentinel": 3,
-          "3D Matrix Evolution": 1
-        }
-      },
-      "util/SuspiciousTlds.default.js": {
         "reviewOn": "major",
         "reviewedForMajor": {
           "3P Matrix": 6,

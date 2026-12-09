@@ -72,7 +72,7 @@ window.SentinelOptions = window.SentinelOptions || (function () {
     // kept as a named function rather than inlined so a future genuinely
     // VT-dependent section has an obvious place to gate instead.
     function unlockSections() {
-        ["silentWhenInconclusiveSection", "autoAllowSection", "domainSection", "dnsSection", "fpSection", "personalizeSection"].forEach(id => {
+        ["warnWhenSection", "autoAllowSection", "domainSection", "dnsSection", "fpSection", "personalizeSection"].forEach(id => {
             const el = document.getElementById(id);
             if (!el) return;
             el.classList.remove("locked");
@@ -224,10 +224,13 @@ window.SentinelOptions = window.SentinelOptions || (function () {
         const span = document.getElementById("builtinDomains");
         if (!span) return;
         const domains = APP.BUILTIN_DO_NOT_CHECK_DOMAINS || [];
-        span.innerHTML = domains.map((d, i) => {
-            const comma = i < domains.length - 1 ? ", " : ".";
-            return `<span class="mono">${d}</span>${comma}`;
-        }).join("");
+        // Next version (review L6, F-SINK-1): built with elements and textContent, never an HTML string.
+        span.replaceChildren(...domains.flatMap((d, i) => {
+            const item = document.createElement("span");
+            item.className = "mono";
+            item.textContent = d;
+            return [item, i < domains.length - 1 ? ", " : "."];
+        }));
     }
 
     // v3.3.0 (3P Matrix alignment item 25) — render the "Trust AI downloads"
@@ -392,8 +395,9 @@ window.SentinelOptions = window.SentinelOptions || (function () {
         labels.forEach(s => s.classList.remove("active"));
         if (labels[idx]) labels[idx].classList.add("active");
         const hint = document.getElementById("fpModeHint");
-        // v3.5.2: + from which score a download gets a warning window at this level (shared WarnPolicy text)
-        if (hint) hint.textContent = `${FP_HINTS[idx] ?? ""} ${WarnPolicy.windowHint(FP_LEVELS[idx])}`.trim();
+        // Next version (owner 2026-12-09): the FP level only selects VirusTotal engines — the window rule has its
+        // own sentence in "When a warning appears" (loadWarnWhen).
+        if (hint) hint.textContent = FP_HINTS[idx] ?? "";
     }
 
     function loadFpSlider(settings) {
@@ -413,12 +417,21 @@ window.SentinelOptions = window.SentinelOptions || (function () {
     }
 
 
-    // ── Silent when inconclusive (v3.5.3, off by default) ───────────────────
+    // ── When a warning appears (next version, owner 2026-12-09) ─────────────
+    // The checkbox ids are the setting names (APP.DOWNLOAD_SILENCE), all on by default.
+    const WARN_WHEN_IDS = Object.freeze(Object.values(APP.DOWNLOAD_SILENCE));
 
-    function loadSilentWhenInconclusive(settings) {
-        const toggle = document.getElementById("silentWhenInconclusiveToggle");
-        if (!toggle) return;
-        toggle.checked = !!settings.silentWhenInconclusive;
+    function loadWarnWhen(settings) {
+        const hint = document.getElementById("windowHint");
+        if (hint) hint.textContent = WarnPolicy.windowHint();
+        for (const id of WARN_WHEN_IDS) {
+            const box = document.getElementById(id);
+            if (box) box.checked = settings[id] !== false;
+        }
+    }
+
+    function readWarnWhen() {
+        return Object.fromEntries(WARN_WHEN_IDS.map(id => [id, document.getElementById(id)?.checked ?? true]));
     }
 
     // ── Auto-allow ────────────────────────────────────────────────────────────
@@ -543,8 +556,8 @@ window.SentinelOptions = window.SentinelOptions || (function () {
             if (!dnsIds.has(dnsSecond)) dnsSecond = DnsDefaults.get().second;
             if (dnsSecond !== APP.DNS_NONE && dnsSecond === dnsFirst) dnsSecond = APP.DNS_NONE;
 
-            // v3.5.3 (user request) — "Silent when inconclusive", off by default
-            const silentWhenInconclusive = document.getElementById("silentWhenInconclusiveToggle")?.checked ?? false;
+            // Next version — the "don't warn me about this again" switches
+            const warnWhen = readWarnWhen();
 
             // Collect auto-allow — clamp to APP-defined bounds
             const autoAllow = document.getElementById("autoAllowToggle")?.checked ?? false;
@@ -566,7 +579,7 @@ window.SentinelOptions = window.SentinelOptions || (function () {
                 warningTitle: title,
                 customDomains: domains,
                 trustAiDownloads,
-                silentWhenInconclusive,
+                ...warnWhen,
                 autoAllow,
                 autoAllowThreshold,
                 dnsFirst,
@@ -616,7 +629,7 @@ window.SentinelOptions = window.SentinelOptions || (function () {
             loadFpSlider(settings);
             loadColorFields(settings);
             loadTitleField(settings);
-            loadSilentWhenInconclusive(settings);
+            loadWarnWhen(settings);
             loadAutoAllow(settings);
             loadPersonalize(settings);
             loadDomainFields(settings);

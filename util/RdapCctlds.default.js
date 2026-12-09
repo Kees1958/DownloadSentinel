@@ -7,7 +7,7 @@
  * Two-letter country-code TLDs that HAVE an RDAP service (IANA RDAP bootstrap dns.json).
  * A ccTLD not listed has no RDAP → no domain age. Every gTLD has RDAP → always asked.
  * Content: 73 entries.
- * Generated: 2026-11-29T12:45:16.622Z
+ * Generated: 2026-12-08T07:26:01.618Z
  *
  * Precompiled format (3P Matrix 4.5.4): the data is ONE JSON string, parsed by util/RdapCctlds.js on its
  * first lookup (util/LazyJson.js) — never at service-worker start. Format: tools/list-modules.mjs.

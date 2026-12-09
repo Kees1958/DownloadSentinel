@@ -50,15 +50,17 @@ describe("CombinationScoring.combineHostResults — single-family invariant", ()
         assert.equal(r.combined, false);
     });
 
-    test("RDAP alone is doubled (standalone rule), capped at -100", () => {
+    // Next version (3P Matrix 6.2.0, owner 2026-12-09): the HOST_AGE doubling is gone — a single sign must not turn red
+    // on its own. A very new domain alone is decided by WarnPolicy.youngDomainOnly() instead.
+    test("RDAP alone is NOT doubled any more (6.2.0)", () => {
         const r = combineHostResults([entry("RDAP", -30)]);
-        assert.equal(r.score, -60);
+        assert.equal(r.score, -30);
         assert.equal(r.combined, false);
     });
 
-    test("RDAP alone doubling is capped at -100, not allowed to overshoot", () => {
+    test("a strong RDAP signal alone keeps its own score (no doubling, no overshoot)", () => {
         const r = combineHostResults([entry("RDAP", -80)]);
-        assert.equal(r.score, -100);
+        assert.equal(r.score, -80);
     });
 
     test("NEUTRAL (SizeCheck) alongside exactly one real family does not count as a second family", () => {
@@ -143,38 +145,32 @@ describe("CombinationScoring.combineHostResults — stacking with decay", () => 
 });
 
 describe("CombinationScoring.combineHostResults — combination rules", () => {
-    test("C1 fires: HOST_IDENTITY <= -35 and FILE_FORMAT present", () => {
-        const withRule = combineHostResults([entry("HostList", -40), entry("ScriptFormat", -25)]);
-        assert.ok(withRule.firedRules.includes("C1"));
+    // Next version (3P Matrix 6.2.0, owner 2026-12-09): only C3, C4 and C6 remain. C1/C2 are covered by the file type ×
+    // OS sign and the very-new-domain rule, C5 by the "disguised file" hard fact, C7 by the ClassicLure sign.
+    test("only C3, C4 and C6 remain (C1, C2, C5, C7 removed)", () => {
+        assert.deepEqual(CombinationScoring.COMBO_RULES.map(r => r.id), ["C3", "C4", "C6"]);
     });
 
-    test("C1 does not fire when HOST_IDENTITY is weaker than -35", () => {
-        const noRule = combineHostResults([entry("HostList", -20), entry("ScriptFormat", -25)]);
-        assert.ok(!noRule.firedRules.includes("C1"));
-    });
-
-    test("C2 fires: HOST_AGE <= -20 and FILE_FORMAT present", () => {
-        const r = combineHostResults([entry("RDAP", -20), entry("StagingFormat", -30)]);
-        assert.ok(r.firedRules.includes("C2"));
-    });
-
-    test("C2 fires via FILE_DECEPTION instead of FILE_FORMAT", () => {
-        const r = combineHostResults([entry("RDAP", -25), entry("DoubleExtension", -50)]);
-        assert.ok(r.firedRules.includes("C2"));
-    });
-
-    test("C3 fires: StagingKeywords command-part meta and FILE_FORMAT present", () => {
+    test("C3 fires: command syntax in the link of a file that is a direct threat on the user's OS", () => {
         const r = combineHostResults([
             entry("StagingKeywords", -40, { meta: { hasCommandSignal: true, hasLureSignal: false } }),
-            entry("ScriptFormat", -25),
+            entry("FileType", -25, { meta: { directThreat: true } }),
         ]);
         assert.ok(r.firedRules.includes("C3"));
+    });
+
+    test("C3 does not fire when the file does not run directly on the user's OS", () => {
+        const r = combineHostResults([
+            entry("StagingKeywords", -40, { meta: { hasCommandSignal: true, hasLureSignal: false } }),
+            entry("FileType", -10, { meta: { directThreat: false } }),
+        ]);
+        assert.ok(!r.firedRules.includes("C3"));
     });
 
     test("C3 does not fire when only the lure part (not command part) is present", () => {
         const r = combineHostResults([
             entry("StagingKeywords", -40, { meta: { hasCommandSignal: false, hasLureSignal: true } }),
-            entry("ScriptFormat", -25),
+            entry("FileType", -25, { meta: { directThreat: true } }),
         ]);
         assert.ok(!r.firedRules.includes("C3"));
     });
@@ -182,14 +178,6 @@ describe("CombinationScoring.combineHostResults — combination rules", () => {
     test("C4 fires: TLD <= -25 and HOST_AGE <= -20", () => {
         const r = combineHostResults([entry("TldList", -30), entry("RDAP", -25)]);
         assert.ok(r.firedRules.includes("C4"));
-    });
-
-    test("C5 fires: StagingKeywords lure-part meta and FILE_DECEPTION present", () => {
-        const r = combineHostResults([
-            entry("StagingKeywords", -20, { meta: { hasCommandSignal: false, hasLureSignal: true } }),
-            entry("DoubleExtension", -50),
-        ]);
-        assert.ok(r.firedRules.includes("C5"));
     });
 
     test("C6 fires: IpAddressCheck specifically (not just any HOST_IDENTITY member) and TRANSPORT", () => {
@@ -203,13 +191,14 @@ describe("CombinationScoring.combineHostResults — combination rules", () => {
     });
 
     test("multiple rules can fire together and their bonuses sum, floored at COMBO_BONUS_CAP", () => {
-        // C1 (HOST_IDENTITY<=-35 & FILE_FORMAT) + C6 (IpAddressCheck & TRANSPORT) should both fire.
+        // C4 (TLD <= -25 & HOST_AGE <= -20) + C6 (IpAddressCheck & TRANSPORT) should both fire.
         const r = combineHostResults([
-            entry("IpAddressCheck", -40),      // HOST_IDENTITY, also satisfies C6's specific-source check
-            entry("ScriptFormat", -25),        // FILE_FORMAT
+            entry("IpAddressCheck", -40),      // HOST_IDENTITY, satisfies C6's specific-source check
             entry("ProtocolCheck", -40),       // TRANSPORT
+            entry("TldList", -30),             // TLD
+            entry("RDAP", -25),                // HOST_AGE
         ]);
-        assert.ok(r.firedRules.includes("C1"));
+        assert.ok(r.firedRules.includes("C4"));
         assert.ok(r.firedRules.includes("C6"));
     });
 
@@ -217,15 +206,15 @@ describe("CombinationScoring.combineHostResults — combination rules", () => {
         // Construct a scenario firing every rule at once and confirm the
         // bonus portion of the delta is clamped to COMBO_BONUS_CAP (-20).
         const r = combineHostResults([
-            entry("IpAddressCheck", -40),                                         // HOST_IDENTITY (C1, C6)
-            entry("RDAP", -25),                                                   // HOST_AGE (C2, C4)
+            entry("IpAddressCheck", -40),                                         // HOST_IDENTITY (C6)
+            entry("RDAP", -25),                                                   // HOST_AGE (C4)
             entry("TldList", -30),                                                // TLD (C4)
-            entry("StagingFormat", -30),                                          // FILE_FORMAT (C1, C2, C3)
-            entry("DoubleExtension", -50),                                        // FILE_DECEPTION (C2, C5)
-            entry("StagingKeywords", -40, { meta: { hasCommandSignal: true, hasLureSignal: true } }), // CONTENT (C3, C5)
+            entry("FileType", -25, { meta: { directThreat: true } }),             // file type × OS (C3)
+            entry("DoubleExtension", -50),                                        // FILE_DECEPTION
+            entry("StagingKeywords", -40, { meta: { hasCommandSignal: true, hasLureSignal: true } }), // CONTENT (C3)
             entry("ProtocolCheck", -40),                                          // TRANSPORT (C6)
         ]);
-        assert.ok(r.firedRules.length >= 4); // several rules genuinely fired
+        assert.equal(r.firedRules.length, 3); // all three remaining rules genuinely fired
         // Whatever the stack math does, overall combination delta (score -
         // base-family score) can never exceed STACK_MAX_DELTA in magnitude.
         const base = -50; // DoubleExtension is the most negative single entry

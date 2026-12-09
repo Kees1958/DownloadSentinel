@@ -40,6 +40,7 @@
  * host" apart from a timeout, an HTTP error, or NXDOMAIN — these are not
  * interchangeable and the UI shows each one differently.
  */
+import { ReadCapped } from "../util/ReadCapped.js";
 import { APP } from "../util/AppConstants.js";
 import { DnsPermissions } from "../util/DnsPermissions.js";
 
@@ -307,7 +308,7 @@ export const DnsThreatProtection = (function () {
 
         let parsed;
         try {
-            parsed = parseDnsResponse(await response.arrayBuffer());
+            parsed = parseDnsResponse(await ReadCapped.bytes(response, ReadCapped.LIMIT.DOH));   // 3P Matrix 6.2.0 (L2): size cap
         } catch {
             return {
                 status:     "UNKNOWN",
